@@ -8,15 +8,15 @@
 2. [ ] 拿到口播的 SRT（每句的开始、结束时间）。
 3. [ ] 把口播分成 8～16 段，每段 4～12 秒，写成表格：开始、结束、这段在说什么。
 4. [ ] 给每段挑一个配方（见 [场景配方](scene-recipes.md) 表格的“管什么口播”那一列）。第一段固定用配方 1。
-5. [ ] 打开 `tools/template.tpl`，把根节点和 `#host`、`#vo` 的 `data-duration` 改成 D。
+5. [ ] 打开 `tools/frame.tpl`，把根节点和 `#host`、`#vo` 的 `data-duration` 改成 D。按你挑的配方改 `tools/scenes.txt`：用不上的场景删掉那一行。
 6. [ ] 逐场改：
-   - 改 section 的 `data-start` 和 `data-duration`（等于这段的开始和时长）；
-   - 改 HTML 块里的文字；
+   - 打开 `tools/scenes/` 里这一场的文件，改 `<!-- html -->` 段里的文字和图片；场景的开始和时长已经跟着 `sN` 这个词走，不用填；
+   - 改 `<!-- js -->` 段第一行 `CHAP(…,'名字')` 里的章节名；
    - **时间点不用改模板**：模板里的时间全写成了 `@{s7a+0.1}` 这种，只改 `cues.txt` 等号右边，换成你口播里触发这个动效的那几个字（对照微软示例的原话，找你稿子里意思相同的那一句）；
    - 跑 `python3 tools/cues.py work/vo.json cues.txt`，再跑 `python3 tools/timing.py`，有 ✗ 就改 `cues.txt`；
    - 你的口播比示例多出或少了一场：删掉或复制一整场时，`cues.txt` 里对应的 `sN` 那几行也一起删或加。
-7. [ ] 用不上的场景，HTML 块和 JS 块一起删掉。
-8. [ ] 改 `chapT` 章节列表、`#bgL` 明暗切换时间、光扫时间列表，都换成你的场景开始时间。
+7. [ ] 确认 `scenes.txt` 里只剩你要的场景，顺序和分镜一致。
+8. [ ] 跑 `python3 tools/timing.py`，0 个问题再往下。
 9. [ ] 图片换成你的，放 `assets/img/`，文件名对上。
 10. [ ] 跑 `bash scripts/qc.sh frames "每场取一个时间点"`，打开联系表逐张看。有字压脸、字超框、空白屏就改。
 11. [ ] 跑 `bash scripts/qc.sh render 成片名`，看最后的联系表，确认没有黑帧、时长对。

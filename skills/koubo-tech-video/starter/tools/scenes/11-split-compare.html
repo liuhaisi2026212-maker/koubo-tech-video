@@ -1,0 +1,25 @@
+<!-- html -->
+  <!-- 11 split -->
+  <section id="sc11" class="clip scene" data-start="@{s11-0.06}" data-duration="@{s12-s11}" data-track-index="1">
+    <div id="s11L" class="half" style="left:0;background:#EAF0FF;">
+      <h2 style="color:var(--blue);">走</h2>
+      <div id="s11l1" class="item" style="top:380px;color:var(--ink);">有钱拿<small>遣散费 + 6–12个月股票</small></div>
+      <div id="s11l2" class="item" style="top:560px;color:var(--ink);">名声好听<small>简历上写的是「主动离职」</small></div>
+    </div>
+    <div id="s11R" class="half" style="left:960px;background:#1A1013;">
+      <h2 style="color:var(--coral);">不走</h2>
+      <div id="s11r1" class="item" style="top:380px;color:#fff;">为啥我在名单上？</div>
+      <div id="s11r2" class="item" style="top:540px;color:#fff;">以后强制遣散<br>怎么办？</div>
+    </div>
+    <div id="s11line" class="abs front" style="left:956px;top:0;width:8px;height:1080px;background:#fff;"></div>
+  </section>
+
+<!-- js -->
+  // 11 split
+  CHAP(@{s11-0.06},'11 · 走还是不走'); MODE('dark',@{s11-0.21}); SWEEP(@{s11-0.06});
+  host('pip',@{s11-0.26},@{s1a+0.34});
+  tl.fromTo('#s11L',{xPercent:-100},{xPercent:0,duration:0.6,ease:E},@{s11-0.06});
+  tl.fromTo('#s11R',{xPercent:100},{xPercent:0,duration:0.6,ease:E},@{s11-0.06});
+  tl.fromTo('#s11line',{scaleY:0},{scaleY:1,duration:0.5,ease:E},@{s11+0.24});
+  IN('#s11l1',@{s11a-0.02},{y:30}); IN('#s11l2',@{s11a+0.78},{y:30});
+  IN('#s11r1',@{s11b-0.1},{y:30}); IN('#s11r2',@{s11c+0.06},{y:30});

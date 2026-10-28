@@ -1,4 +1,4 @@
-"""Build index.html from tools/template.tpl.
+"""Build index.html from tools/frame.tpl + tools/scenes/ (see assemble.py).
 
 Usage (run from the project root):
     python3 tools/build.py                      # no burned-in captions (default)
@@ -81,7 +81,9 @@ def fill_cues(text):
     return CUE.sub(value, text), len(exprs)
 
 
-src = (ROOT / 'tools' / 'template.tpl').read_text(encoding='utf-8')
+sys.path.insert(0, str(ROOT / 'tools'))
+from assemble import assemble
+src = assemble(ROOT)
 src, cue_count = fill_cues(src)
 caps = []
 if '--captions' in sys.argv:

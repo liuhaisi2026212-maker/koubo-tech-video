@@ -1,0 +1,27 @@
+<!-- html -->
+  <!-- 4 hook2 -->
+  <section id="sc4" class="clip scene" data-start="@{s4-0.03}" data-duration="@{s5-s4+0.06}" data-track-index="1">
+    <div id="s4h1" class="hd" style="left:780px;top:150px;">跟你<span class="b">没关系</span>？</div>
+    <div id="s4h2" class="hd" style="left:780px;top:150px;">混得<span class="c">不行</span>了？</div>
+    <div id="s4logo" class="abs front" style="left:790px;top:360px;width:150px;height:150px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <i style="background:#F25022;"></i><i style="background:#7FBA00;"></i><i style="background:#00A4EF;"></i><i style="background:#FFB900;"></i></div>
+    <div id="s4tk" class="abs front" style="left:980px;top:372px;font-family:'Geist';font-weight:800;font-size:64px;color:#fff;">MSFT</div>
+    <div id="s4tk2" class="abs front" style="left:982px;top:452px;font-family:'GeistMono';font-size:26px;color:#8A93AD;">业绩 · 两年走势？</div>
+    <svg id="s4svg" class="abs front" style="left:780px;top:560px;" width="1000" height="360" viewBox="0 0 1000 360">
+      <line x1="0" y1="340" x2="1000" y2="340" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <path id="s4path" d="M10 60 L180 90 L320 70 L470 160 L600 140 L760 260 L900 300" fill="none" stroke="#FF4A2E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 16"/>
+      <text id="s4q" x="930" y="300" fill="#FF4A2E" font-family="Anton" font-size="120">?</text>
+    </svg>
+  </section>
+
+<!-- js -->
+  // 4 hook2
+  CHAP(@{s4-0.03},'04 · 反问'); MODE('dark',@{s4-0.18}); SWEEP(@{s4-0.03});
+  host('stage',@{s4-0.2},@{s1a+0.44});
+  tl.fromTo('#s4h1',{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:E},@{s4});
+  IN('#s4logo',@{s4+0.2},{s:0.6}); IN('#s4tk',@{s4+0.4},{y:20}); IN('#s4tk2',@{s4+0.6},{y:10});
+  OUT('#s4h1',@{s4a+0.06},@{s1a+0.04});
+  tl.fromTo('#s4h2',{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:E},@{s4a+0.21});
+  tl.fromTo('#s4path',{strokeDashoffset:1400,opacity:1},{strokeDashoffset:0,duration:1.2,ease:'power2.in'},@{s4a+0.26});
+  tl.set('#s4path',{attr:{'stroke-dasharray':'2000'}},@{s4a+0.26});
+  IN('#s4q',@{s4a+1.36},{y:-30});

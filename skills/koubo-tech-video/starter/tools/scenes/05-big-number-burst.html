@@ -1,0 +1,41 @@
+<!-- html -->
+  <!-- 5 profit -->
+  <section id="sc5" class="clip scene" data-start="@{s5+0.03}" data-duration="@{s6-s5+0.01}" data-track-index="1">
+    <canvas id="s5c" class="abs back" width="1200" height="760" style="left:640px;top:100px;width:1200px;height:760px;z-index:2;"></canvas>
+    <div id="s5stamp" class="abs front" style="left:780px;top:120px;font-weight:900;font-size:56px;color:#fff;background:var(--ink);padding:10px 28px;border-radius:12px;">恰恰相反</div>
+    <div id="s5k" class="label" style="left:780px;top:235px;">微软 2026 财年 · 截至 6 月 · 净利润</div>
+    <div id="s5num" class="abs front num" style="left:770px;top:270px;font-size:250px;line-height:1;color:var(--ink);"><span id="s5cnt">0</span><span style="font-family:'NSC';font-weight:900;font-size:80px;margin-left:16px;">亿美元</span></div>
+    <div id="s5b1" class="abs front" style="left:790px;top:620px;height:56px;width:540px;background:#CFCBC0;border-radius:8px;transform-origin:0 50%;"></div>
+    <div id="s5b2" class="abs front" style="left:790px;top:700px;height:56px;width:710px;background:var(--blue);border-radius:8px;transform-origin:0 50%;"></div>
+    <div id="s5l1" class="label" style="left:790px;top:582px;font-size:26px;">上一财年 1018 亿</div>
+    <div id="s5l2" class="label" style="left:790px;top:762px;font-size:26px;color:var(--blue);">本财年 1337 亿</div>
+    <div id="s5p" class="pill" style="left:1530px;top:690px;">+31%</div>
+  </section>
+
+<!-- js -->
+  // 5 profit
+  CHAP(@{s5+0.03},'05 · 业绩'); MODE('light',@{s5-0.12}); SWEEP(@{s5+0.03});
+  host('left',@{s5-0.15},@{s1a+0.49});
+  tl.fromTo('#s5stamp',{opacity:0,scale:1.6,rotation:-6},{opacity:1,scale:1,rotation:-3,duration:0.4,ease:'back.out(2)'},@{s5+0.05});
+  IN('#s5k',@{s5+0.7},{y:20});
+  IN('#s5num',@{s5a-0.06},{y:40}); COUNT('s5cnt',1337,@{s5a+0.04},@{s1a+1.44});
+  tl.fromTo('#s5b1',{scaleX:0},{scaleX:1,duration:0.7,ease:E},@{s5a+1.04}); IN('#s5l1',@{s5a+1.14},{y:10});
+  tl.fromTo('#s5b2',{scaleX:0},{scaleX:1,duration:0.9,ease:E},@{s5b-0.28}); IN('#s5l2',@{s5b-0.08},{y:10});
+  tl.fromTo('#s5p',{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.45,ease:'back.out(2.2)'},@{s5b+1.57});
+
+<!-- three -->
+/* ---------- S5: particle burst behind 1337 ---------- */
+const s5={r:new THREE.WebGLRenderer({canvas:document.getElementById('s5c'),alpha:true,antialias:true})};
+s5.r.setPixelRatio(1); s5.r.setSize(1200,760,false);
+s5.scene=new THREE.Scene(); s5.cam=new THREE.OrthographicCamera(-600,600,380,-380,0.1,1000); s5.cam.position.z=10;
+{const N=520,rnd=W(11); s5.v=new Float32Array(N*2); s5.lag=new Float32Array(N);
+ const pos=new Float32Array(N*3), col=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const a=rnd()*Math.PI*2, sp=180+rnd()*620; s5.v.set([Math.cos(a)*sp,Math.sin(a)*sp*0.6],i*2); s5.lag[i]=rnd()*0.15;
+  const cc=new THREE.Color(rnd()<.7?'#2F6BFF':(rnd()<.5?'#FF4A2E':'#121417')); col.set([cc.r,cc.g,cc.b],i*3);}
+ s5.geo=new THREE.BufferGeometry(); s5.geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); s5.geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ s5.mat=new THREE.PointsMaterial({size:13,sizeAttenuation:false,map:DOT,vertexColors:true,transparent:true,alphaTest:.3});
+ s5.scene.add(new THREE.Points(s5.geo,s5.mat));}
+function s5At(t){const T=t-@{s5a+0.04}; const p=s5.geo.attributes.position.array; const cx=-60, cy=40;
+ for(let i=0;i<520;i++){const u=Math.max(0,T-s5.lag[i]); const d=(1-Math.exp(-2.6*u))/2.6; p[i*3]=cx+s5.v[i*2]*d; p[i*3+1]=cy+s5.v[i*2+1]*d+(u>0?u*u*-18:0); p[i*3+2]=0;}
+ s5.geo.attributes.position.needsUpdate=true; s5.mat.opacity=T<0?0:Math.max(0,1-Math.max(0,T-1.2)/1.4); s5.r.render(s5.scene,s5.cam);}
+HF.push(t=>{ if(t>=@{s5a-0.16}&&t<=@{s6+0.14}) s5At(t); });

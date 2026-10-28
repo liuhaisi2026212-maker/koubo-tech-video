@@ -1,0 +1,22 @@
+<!-- html -->
+  <!-- 9 old business -->
+  <section id="sc9" class="clip scene" data-start="@{s9+0.03}" data-duration="@{s10-s9-0.03}" data-track-index="1">
+    <div class="abs back" style="left:0;top:0;width:958px;height:1080px;overflow:hidden;"><div id="s9p1" style="position:absolute;left:-40px;top:-30px;width:1040px;height:1140px;background:url(assets/img/01.jpg) center/cover;"></div></div>
+    <div class="abs back" style="left:962px;top:0;width:958px;height:1080px;overflow:hidden;"><div id="s9p2" style="position:absolute;left:-40px;top:-30px;width:1040px;height:1140px;background:url(assets/img/03.jpg) center/cover;"></div></div>
+    <div class="abs back" style="inset:0;background:linear-gradient(0deg, rgba(7,10,22,.85) 0%, rgba(7,10,22,.1) 55%);"></div>
+    <div id="s9k" class="kicker" style="left:110px;top:560px;color:#fff;">这次名单的目标</div>
+    <div id="s9a" class="abs front" style="left:110px;top:610px;font-family:'Geist';font-weight:800;font-size:150px;color:#fff;letter-spacing:-3px;">Xbox</div>
+    <div id="s9b" class="abs front" style="left:1060px;top:610px;font-family:'Geist';font-weight:800;font-size:150px;color:#fff;letter-spacing:-3px;">Windows</div>
+    <div id="s9c" class="pill" style="left:110px;top:820px;background:var(--coral);">老业务</div>
+    <div id="s9d" class="abs front" style="left:1060px;top:830px;font-weight:700;font-size:30px;color:#C9D3F5;">数据中心、销售团队 不在名单</div>
+  </section>
+
+<!-- js -->
+  // 9 old business
+  CHAP(@{s9+0.03},'09 · 名单'); MODE('dark',@{s9-0.12}); SWEEP(@{s9+0.03});
+  host('pip',@{s9-0.2},@{s1a+0.34});
+  tl.fromTo('#s9p1',{scale:1.0,x:0},{scale:1.08,x:-20,duration:5.2,ease:'none'},@{s9+0.03});
+  tl.fromTo('#s9p2',{scale:1.08,x:-20},{scale:1.0,x:0,duration:5.2,ease:'none'},@{s9+0.03});
+  IN('#s9k',@{s9+0.2},{y:15}); IN('#s9a',@{s9a+0.02},{y:40}); IN('#s9b',@{s9a+1.02},{y:40});
+  tl.fromTo('#s9c',{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},@{s9b+0.1});
+  IN('#s9d',@{s9c-0.08},{y:10});

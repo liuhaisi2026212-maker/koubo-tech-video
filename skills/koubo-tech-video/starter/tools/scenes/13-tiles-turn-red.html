@@ -1,0 +1,20 @@
+<!-- html -->
+  <!-- 13 not isolated -->
+  <section id="sc13" class="clip scene" data-start="@{s13-0.05}" data-duration="@{s14-s13-0.02}" data-track-index="1">
+    <div id="s13t" class="title" style="left:110px;top:110px;">AI 时代，微软<span style="color:var(--coral);">不是个例</span></div>
+    <div id="tiles"></div>
+    <div id="s13r" class="abs front" style="left:110px;top:840px;display:flex;gap:16px;align-items:center;font-weight:900;font-size:52px;color:var(--ink);"><span id="s13bar" style="display:inline-block;width:380px;height:56px;background:var(--ink);transform-origin:0 50%;"></span>只是没爆出来</div>
+  </section>
+
+<!-- js -->
+  // 13 not isolated
+  CHAP(@{s13-0.05},'13 · 不是个例'); MODE('light',@{s13-0.20}); SWEEP(@{s13-0.05});
+  const tiles=document.getElementById('tiles');
+  for(let i=0;i<40;i++){const d=document.createElement('i'); d.id='t'+i; if(i===0) d.className='first'; tiles.appendChild(d);}
+  IN('#s13t',@{s13+0.02},{y:30});
+  IN('#tiles',@{s13+0.32},{y:30});
+  tl.to('#t0',{scale:1.12,duration:0.3,yoyo:true,repeat:1},@{s13a-0.04});
+  const order=[5,12,3,19,26,8,33,14,22,37,1,29,17,10,31,24,6,38,15,27];
+  order.forEach((k,i)=>tl.to('#t'+k,{backgroundColor:'#FF4A2E',duration:0.15},@{s13b-0.1}+i*0.12));
+  tl.fromTo('#s13r',{opacity:0},{opacity:1,duration:0.3},@{s13c-0.02});
+  tl.fromTo('#s13bar',{scaleX:0},{scaleX:1,duration:0.4,ease:'power2.out'},@{s13c+0.08});

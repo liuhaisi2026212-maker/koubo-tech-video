@@ -1,0 +1,26 @@
+<!-- html -->
+  <!-- 15 path + github -->
+  <section id="sc15" class="clip scene" data-start="@{s15+0.02}" data-duration="@{s16-s15-0.02}" data-track-index="1">
+    <div id="s15t" class="label" style="left:150px;top:150px;color:var(--ink);font-size:34px;">柳爷这两年</div>
+    <div id="st1" class="step" style="top:240px;"><b>1</b><span>自媒体操盘手</span></div>
+    <div id="st2" class="step hot" style="top:420px;"><b>2</b><span>用 AI 做开源项目</span></div>
+    <div id="st3" class="step" style="top:600px;"><b>3</b><span>帮企业解决 AI 落地</span></div>
+    <div id="s15g" class="card" style="left:90px;top:150px;width:1100px;height:619px;z-index:5;"><img src="assets/img/taishang.png" alt="">
+      <div id="s15ring" class="ring" style="left:892px;top:124px;width:84px;height:38px;"></div>
+    </div>
+    <div id="s15gl" class="abs front" style="left:92px;top:800px;z-index:5;font-weight:800;font-size:34px;color:var(--ink);">太上老君 · AI 炼丹炉 <span style="color:var(--mute);font-weight:600;">GitHub 开源</span></div>
+  </section>
+
+<!-- js -->
+  // 15 path + github
+  CHAP(@{s15+0.02},'15 · 柳爷的路'); MODE('light',@{s15-0.13}); SWEEP(@{s15+0.02});
+  host('right',@{s15-0.18},@{s1a+0.44});
+  IN('#s15t',@{s15+0.07},{y:15});
+  IN('#st1',@{s15+0.22},{y:30});
+  tl.fromTo('#s15g',{opacity:0,rotationY:-30,rotationX:10,y:80,transformPerspective:1800},{opacity:1,rotationY:0,rotationX:0,y:0,duration:0.8,ease:E},@{s15a-0.2});
+  tl.to('#s15g',{scale:1.04,duration:3.2,ease:'none'},@{s15a+0.6});
+  IN('#s15gl',@{s15a+0.1},{y:15});
+  tl.fromTo('#s15ring',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},@{s15a+1.2});
+  tl.to(['#s15g','#s15gl'],{opacity:0,y:-40,duration:0.4,ease:'power2.in'},@{s15b-0.28});
+  IN('#st2',@{s15b+0.02},{y:30});
+  IN('#st3',@{s15b+0.32},{y:30});

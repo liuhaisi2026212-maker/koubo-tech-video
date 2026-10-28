@@ -1,0 +1,21 @@
+<!-- html -->
+  <!-- 8 salary vs gpu -->
+  <section id="sc8" class="clip scene" data-start="@{s8-0.05}" data-duration="@{s9-s8+0.08}" data-track-index="1">
+    <div id="s8t" class="title" style="left:120px;top:130px;">说白了</div>
+    <div id="salary"><div style="position:absolute;left:30px;top:26px;font-weight:700;font-size:28px;color:var(--mute);">工资条 · 12个月</div><div style="position:absolute;left:30px;top:80px;font-weight:900;font-size:56px;color:var(--ink);white-space:nowrap;">你一年的工资</div></div>
+    <div id="gpu"><div class="fan" style="left:50px;"></div><div class="fan" style="left:290px;"></div><div style="position:absolute;right:20px;bottom:12px;font-family:'GeistMono';font-size:20px;color:#7F95E8;">GPU</div></div>
+    <div id="s8lt" class="abs front" style="left:604px;top:385px;font-family:'Anton';font-size:120px;color:var(--coral);">&lt;</div>
+    <div id="s8c" class="abs front" style="left:120px;top:690px;font-weight:900;font-size:80px;color:var(--ink);">不如买块<span style="color:var(--blue);">显卡</span></div>
+  </section>
+
+<!-- js -->
+  // 8 salary vs gpu
+  CHAP(@{s8-0.05},'08 · 说白了'); MODE('light',@{s8-0.20}); SWEEP(@{s8-0.05});
+  host('right',@{s8-0.27},@{s1a+0.44});
+  IN('#s8t',@{s8-0.02},{y:20});
+  IN('#salary',@{s8+0.18},{y:30});
+  tl.fromTo('#gpu',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.6,ease:'back.out(1.6)'},@{s8a-0.28});
+  tl.to('#salary',{scale:0.82,opacity:0.45,filter:'grayscale(1)',duration:0.5},@{s8a-0.28});
+  IN('#s8lt',@{s8a+0.02},{y:0,s:0.5});
+  IN('#s8c',@{s8a+0.32},{y:30});
+  tl.to('#gpu .fan',{rotation:360,duration:2,ease:'none'},@{s8a-0.28});

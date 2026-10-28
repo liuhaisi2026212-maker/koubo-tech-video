@@ -1,0 +1,74 @@
+<!-- html -->
+  <!-- 1 hook -->
+  <section id="sc1" class="clip scene" data-start="0" data-duration="6.43" data-track-index="1">
+    <div id="s1space" class="abs back" style="left:0;top:0;width:1920px;height:1080px;perspective:1000px;perspective-origin:60% 30%;">
+      <div id="s1plane" style="position:absolute;left:380px;top:80px;width:1500px;height:1500px;display:grid;grid-template-columns:repeat(24,1fr);gap:16px;transform-style:preserve-3d;"></div>
+    </div>
+    <div id="s1scan" class="abs back" style="left:0;top:0;width:1920px;height:8px;background:linear-gradient(90deg,rgba(110,155,255,0),rgba(110,155,255,.9),rgba(110,155,255,0));box-shadow:0 0 30px rgba(110,155,255,.9);"></div>
+    <div id="s1cnt" class="abs front" style="left:780px;top:560px;white-space:nowrap;">
+      <div class="num" style="font-size:180px;line-height:1;color:#fff;"><span id="s1n">0</span></div>
+      <div style="font-weight:900;font-size:46px;color:#fff;margin-top:6px;">名员工收到离职邀请 · <span style="color:var(--coral);">约 1/4</span></div></div>
+    <div id="s1logo" class="abs front" style="left:1240px;top:150px;width:300px;height:300px;perspective:900px;">
+      <i id="lg1" style="position:absolute;left:0;top:0;width:144px;height:144px;background:#F25022;"></i>
+      <i id="lg2" style="position:absolute;left:156px;top:0;width:144px;height:144px;background:#7FBA00;"></i>
+      <i id="lg3" style="position:absolute;left:0;top:156px;width:144px;height:144px;background:#00A4EF;"></i>
+      <i id="lg4" style="position:absolute;left:156px;top:156px;width:144px;height:144px;background:#FFB900;"></i></div>
+    <div id="s1k" class="kicker" style="left:780px;top:120px;">MICROSOFT · 2026.10.26</div>
+    <div id="s1gr" class="hd" style="left:780px;top:170px;color:#FF2E4D;mix-blend-mode:screen;">这招挺阴</div>
+    <div id="s1gb" class="hd" style="left:780px;top:170px;color:#2EE6FF;mix-blend-mode:screen;">这招挺阴</div>
+    <div id="s1h1" class="hd" style="left:780px;top:170px;">这招<span class="c">挺阴</span></div>
+    <div id="s1h2" class="hd" style="left:780px;top:170px;">中国企业<span class="c">千万别学</span></div>
+    <div id="s1cam" class="abs front" style="left:0;top:0;width:1920px;height:1080px;">
+      <div id="s1mail" class="glass" style="left:780px;top:340px;width:960px;height:430px;"><div class="mail-h"><div class="av">AC</div><div>Amy Coleman · 首席人事官<small>发给：约 60,000 名微软员工 · 2026.10.26</small></div></div>
+      <div class="mail-s">Voluntary Exit Offer<span>自愿离职方案</span></div>
+      <div class="ln" style="top:220px;width:760px;"></div><div class="ln" style="top:252px;width:690px;"></div><div class="ln" style="top:284px;width:720px;"></div>
+        <div class="quote" style="top:330px;">“The Voluntary Exit Offer is new for us.”</div></div>
+      <div id="s1stamp" class="stamp" style="left:1440px;top:640px;">挺阴</div>
+    </div>
+    <div id="s1c1" class="ncard glass" style="left:780px;top:380px;"><b style="color:#6E9BFF;">01</b><span>微软在干什么</span></div>
+    <div id="s1c2" class="ncard glass" style="left:1240px;top:380px;"><b style="color:var(--coral);">02</b><span>跟你有什么关系</span></div>
+  </section>
+
+<!-- js -->
+  // 1 hook — 3D crowd plane, logo assembly, glitch title, slam
+  CHAP(0,'01 · 钩子');
+  const plane=document.getElementById('s1plane');
+  for(let i=0;i<576;i++){const d=document.createElement('i'); d.className='pt'+(((i*37)%100)<25?' q':''); plane.appendChild(d);}
+  host('stage',@{s1a+0.29},@{s1a+0.64});
+  tl.fromTo('#s1plane',{rotationX:64,rotationZ:-18,z:-900,y:260},{rotationX:58,rotationZ:-8,z:120,y:40,duration:6.4,ease:'power2.out'},0);
+  tl.fromTo('#s1plane i',{opacity:0},{opacity:1,duration:0.25,stagger:{grid:[24,24],from:'center',amount:0.7}},0);
+  tl.to('#s1plane i',{backgroundColor:'#2F6BFF',duration:0.2,stagger:{grid:[24,24],from:'center',amount:0.6}},@{s1a+0.09});
+  tl.to('#s1plane i.q',{backgroundColor:'#FF4A2E',boxShadow:'0 0 14px rgba(255,74,46,.9)',duration:0.2,stagger:{each:0.002,from:'random'}},@{s1a+0.59});
+  tl.to('#s1space',{opacity:0.28,duration:0.6},@{s1a+1.29});
+  tl.fromTo('#s1scan',{y:-20,opacity:1},{y:1100,opacity:1,duration:0.9,ease:'power1.in'},@{s1a-0.06});
+  tl.to('#s1scan',{opacity:0,duration:0.1},@{s1a+0.82});
+  tl.set('#s1scan',{opacity:0},@{s1a+0.94});
+  // counter flash
+  tl.fromTo('#s1cnt',{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:E},@{s1a+0.04}); COUNT('s1n',60000,@{s1a+0.04},@{s1a+0.59});
+  tl.to('#s1cnt',{opacity:0,y:-30,duration:0.2},@{s1a+0.72});
+  tl.set('#s1cnt',{opacity:0},@{s1a+0.94});
+  // logo: four squares fly in from 3D and lock
+  [['#lg1',-420,-260,-500,-180],['#lg2',380,-300,-400,160],['#lg3',-360,320,-600,140],['#lg4',420,260,-300,-200]].forEach(([id,x,y,z,r],i)=>
+    tl.fromTo(id,{x,y,z,rotationX:r,rotationY:-r,opacity:0},{x:0,y:0,z:0,rotationX:0,rotationY:0,opacity:1,duration:0.55,ease:'power4.out'},@{s1a-0.11}+i*0.06));
+  tl.fromTo('#s1logo',{filter:'drop-shadow(0 0 0px rgba(110,155,255,0))'},{filter:'drop-shadow(0 0 40px rgba(110,155,255,.9))',duration:0.3},@{s1a+0.44});
+  tl.to('#s1logo',{x:260,y:-260,scale:0.4,opacity:0,duration:0.3,ease:'power3.in'},@{s1a+0.74});
+  tl.set('#s1logo',{opacity:0},@{s1a+1.04});
+  // glitch title
+  IN('#s1k',@{s1a-0.06},{y:15});
+  tl.fromTo('#s1h1',{opacity:0},{opacity:1,duration:0.05},@{s1a+0.14});
+  tl.fromTo('#s1gr',{opacity:0,x:0},{opacity:0.9,x:-10,duration:0.05,repeat:5,yoyo:true},@{s1a+0.12});
+  tl.fromTo('#s1gb',{opacity:0,x:0},{opacity:0.9,x:12,duration:0.05,repeat:5,yoyo:true},@{s1a+0.14});
+  tl.set(['#s1gr','#s1gb'],{opacity:0},@{s1a+0.46});
+  OUT('#s1h1',@{s1a+0.79},@{s1a-0.04});
+  tl.fromTo('#s1h2',{opacity:0,y:40},{opacity:1,y:0,duration:0.4,ease:E},@{s1a+0.96});
+  // mail + stamp slam with camera shake
+  tl.fromTo('#s1mail',{opacity:0,rotationY:-35,rotationX:10,x:120,z:-200,transformPerspective:1800},{opacity:1,rotationY:0,rotationX:0,x:0,z:0,duration:0.7,ease:E},@{s1a+0.89});
+  tl.fromTo('#s1mail .ln',{scaleX:0},{scaleX:1,duration:0.45,stagger:0.1,ease:E},@{s1a+1.24});
+  tl.fromTo('#s1stamp',{opacity:0,scale:2.6,rotation:-30},{opacity:1,scale:1,rotation:-12,duration:0.3,ease:'power4.in'},@{s1a+1.59});
+  tl.to('#s1cam',{x:-14,y:10,duration:0.05,repeat:5,yoyo:true,ease:'none'},@{s1b-0.03});
+  tl.set('#s1cam',{x:0,y:0},@{s1b+0.27});
+  tl.to('#s1mail',{scale:1.02,duration:1.4,ease:'none'},@{s1b+0.12});
+  tl.to(['#s1mail','#s1stamp'],{opacity:0,y:-60,duration:0.4,ease:'power2.in'},@{s1c-0.08});
+  OUT('#s1h2',@{s1c+0.02},@{s1a+0.04});
+  tl.fromTo('#s1c1',{opacity:0,rotationY:90,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.55,ease:'back.out(1.4)'},@{s1c+0.22});
+  tl.fromTo('#s1c2',{opacity:0,rotationY:90,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.55,ease:'back.out(1.4)'},@{s1c+0.52});

@@ -11,7 +11,7 @@ cues.txt has one cue per line:
     bar1   = 六百四十六亿
     again  = 翻了一倍 #2
 
-In tools/template.tpl write @{profit} instead of a number: it becomes the second the phrase starts.
+In the scene files write @{profit} instead of a number: it becomes the second the phrase starts.
 @{profit+0.2} and @{profit-0.3} shift it; @{profit.end} is when the phrase ends;
 @{next-profit} is the time between two cues (use it for a scene's data-duration).
 tools/build.py fills these in from cues.json every time it builds index.html.

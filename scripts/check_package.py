@@ -10,7 +10,7 @@ errors = []
 
 for rel in ['README.md', 'LICENSE', 'LICENSE-CODE', 'THIRD-PARTY-NOTICES.md', 'AGENTS.md', 'CLAUDE.md',
             'docs/install-guide.md', 'docs/validation.md', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json',
-            'skills/koubo-tech-video/SKILL.md', 'skills/koubo-tech-video/starter/tools/template.tpl',
+            'skills/koubo-tech-video/SKILL.md', 'skills/koubo-tech-video/starter/tools/frame.tpl', 'skills/koubo-tech-video/starter/tools/scenes.txt', 'skills/koubo-tech-video/starter/tools/assemble.py', 'skills/koubo-tech-video/starter/cues.txt',
             'skills/koubo-tech-video/starter/tools/build.py', 'skills/koubo-tech-video/scripts/setup.sh',
             'skills/koubo-tech-video/scripts/prepare_media.sh', 'skills/koubo-tech-video/scripts/qc.sh']:
     if not (ROOT / rel).is_file():

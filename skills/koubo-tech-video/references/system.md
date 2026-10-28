@@ -1,6 +1,6 @@
 # 画面系统
 
-起步模板 `starter/tools/template.tpl` 是一个 HyperFrames 合成：一个 HTML 文件、一条暂停的 GSAP 时间线、一个 Three.js 模块。`tools/build.py` 把它变成 `index.html`。
+起步工程是一个 HyperFrames 合成：一条暂停的 GSAP 时间线、一个 Three.js 模块。源文件是 `tools/frame.tpl`（公共部分）加 `tools/scenes/` 里的场景文件，按 `tools/scenes.txt` 的顺序拼起来；`tools/build.py` 拼好、填上词锚的秒数，写成 `index.html`。
 
 ## 画布和图层（z-index 从下到上）
 

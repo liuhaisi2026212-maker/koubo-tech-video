@@ -1,0 +1,13 @@
+<!-- html -->
+  <!-- 12 quote -->
+  <section id="sc12" class="clip scene" data-start="@{s12-0.06}" data-duration="@{s13-s12+0.01}" data-track-index="1">
+    <div id="s12q" class="abs front" style="left:120px;top:250px;font-weight:900;font-size:120px;line-height:1.25;color:#fff;">玩心态<br>这一套</div>
+    <div id="s12b" class="abs front" style="left:120px;top:590px;font-weight:900;font-size:120px;color:var(--coral);">老板们别学</div>
+    <div id="s12m" class="abs front" style="left:96px;top:80px;font-family:'Anton';font-size:200px;line-height:1;color:rgba(255,255,255,.12);">“</div>
+  </section>
+
+<!-- js -->
+  // 12 quote
+  CHAP(@{s12-0.06},'12 · 金句'); MODE('dark',@{s12-0.21}); SWEEP(@{s12-0.06});
+  host('right',@{s12-0.26},@{s1a+0.44});
+  IN('#s12m',@{s12-0.01},{y:0}); IN('#s12q',@{s12+0.04},{y:40}); tl.fromTo('#s12b',{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.4,ease:'power4.out'},@{s12a-0.08});

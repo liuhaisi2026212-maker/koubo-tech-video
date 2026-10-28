@@ -1,0 +1,21 @@
+<!-- html -->
+  <!-- 2 news -->
+  <section id="sc2" class="clip scene" data-start="@{s2+0.03}" data-duration="@{s3-s2-0.07}" data-track-index="1">
+    <div id="s2tc" class="card" style="left:220px;top:250px;width:980px;height:551px;"><img src="assets/img/news-tc.png" alt=""></div>
+    <div id="s2cn" class="card" style="left:90px;top:160px;width:1150px;height:647px;"><img src="assets/img/news-cnbc.png" alt="">
+      <div id="s2m" class="marker" style="left:187px;top:251px;width:426px;height:43px;"></div>
+      <div id="s2m2" class="marker" style="left:187px;top:215px;width:660px;height:40px;"></div>
+    </div>
+    <div id="s2k" class="label" style="left:112px;top:110px;color:var(--ink);">2026.10.26 · CNBC / TechCrunch</div>
+  </section>
+
+<!-- js -->
+  // 2 news
+  CHAP(@{s2+0.03},'02 · 新闻'); MODE('light',@{s2-0.12}); SWEEP(@{s2+0.03});
+  host('right',@{s2-0.2},@{s1a+0.54});
+  tl.fromTo('#s2cn',{opacity:0,rotationY:-28,rotationX:8,x:-120,transformPerspective:1600},{opacity:1,rotationY:0,rotationX:0,x:0,duration:0.9,ease:E},@{s2+0.05});
+  tl.to('#s2cn',{scale:1.03,duration:2.9,ease:'none'},@{s2+1});
+  tl.fromTo('#s2tc',{opacity:0,x:200,rotation:4},{opacity:0.85,x:60,rotation:3,duration:0.8,ease:E},@{s2a+0.04});
+  tl.fromTo('#s2m2',{scaleX:0},{scaleX:1,duration:0.5,ease:'power2.inOut'},@{s2+1});
+  tl.fromTo('#s2m',{scaleX:0},{scaleX:1,duration:0.45,ease:'power2.inOut'},@{s2+1.6});
+  IN('#s2k',@{s2+0.2},{y:20});

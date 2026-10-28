@@ -1,0 +1,61 @@
+<!-- html -->
+  <!-- 7 spending -->
+  <section id="sc7" class="clip scene" data-start="@{s7-0.06}" data-duration="@{s8-s7+0.01}" data-track-index="1">
+    <div id="s7ph" class="abs back" style="left:-60px;top:-40px;width:2040px;height:1160px;background:url(assets/img/04.jpg) center/cover;"></div>
+    <div class="abs back" style="inset:0;background:linear-gradient(90deg, rgba(7,10,22,.95) 0%, rgba(7,10,22,.86) 50%, rgba(7,10,22,.75) 100%);"></div>
+    <div id="s7t" class="abs front" style="left:110px;top:110px;font-weight:900;font-size:76px;color:#fff;">钱花在哪？<span style="color:#6E9BFF;">机房和芯片</span></div>
+    <div id="s7k" class="kicker" style="left:112px;top:225px;">CAPEX · 购置房产与设备（亿美元）</div>
+    <canvas id="s7c" class="abs back" width="1920" height="1080" style="left:0;top:0;width:1920px;height:1080px;z-index:2;"></canvas>
+    <div id="s7v1" class="barv" style="left:200px;top:540px;"><span id="s7c1">0</span></div>
+    <div id="s7v2" class="barv" style="left:560px;top:376px;"><span id="s7c2">0</span></div>
+    <div id="s7v3" class="barv" style="left:920px;top:186px;color:var(--coral);"><span id="s7c3">0</span></div>
+    <div id="s7l1" class="barl" style="left:200px;top:845px;">上一财年</div>
+    <div id="s7l2" class="barl" style="left:560px;top:845px;">本财年</div>
+    <div id="s7l3" class="barl" style="left:920px;top:845px;color:#FF8A75;">下一财年 · 预计</div>
+    <div id="s7x" class="abs front" style="left:112px;top:285px;font-weight:900;font-size:52px;color:#fff;white-space:nowrap;line-height:1.4;">一年翻了<span style="color:var(--coral);">一倍</span><br>明年再涨<span style="color:var(--coral);">五成</span></div>
+  </section>
+
+<!-- js -->
+  // 7 spending
+  CHAP(@{s7-0.06},'07 · 钱去哪了'); MODE('dark',@{s7-0.21}); SWEEP(@{s7-0.06});
+  host('pip',@{s7-0.26},@{s1a+0.44});
+  tl.fromTo('#s7ph',{scale:1.0},{scale:1.08,duration:12.2,ease:'none'},@{s7-0.06});
+  IN('#s7t',@{s7+0.04},{y:30}); IN('#s7k',@{s7+0.44},{y:15});
+  IN('#s7v1',@{s7a-0.02},{y:20}); COUNT('s7c1',646,@{s7a-0.12},@{s1a+0.84}); IN('#s7l1',@{s7+0.84},{y:10}); IN('#s7l2',@{s7+1.04},{y:10}); IN('#s7l3',@{s7+1.24},{y:10});
+  IN('#s7v2',@{s7a+1.38},{y:20}); COUNT('s7c2',1159,@{s7a+1.28},@{s1a+0.94});
+  IN('#s7x',@{s7b-0.03},{y:30});
+  IN('#s7v3',@{s7b+1.02},{y:20}); COUNT('s7c3',1750,@{s7b+0.82},@{s1a+1.04});
+
+<!-- three -->
+/* ---------- S7: 3D capex bars, particle streams, orbiting camera, projected labels ---------- */
+const s7={r:new THREE.WebGLRenderer({canvas:document.getElementById('s7c'),alpha:true,antialias:true})};
+s7.r.setPixelRatio(1); s7.r.setSize(1920,1080,false);
+s7.scene=new THREE.Scene(); s7.cam=new THREE.PerspectiveCamera(32,1920/1080,0.1,200);
+s7.scene.add(new THREE.HemisphereLight(0xbfd4ff,0x0a0f1f,1.4)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(4,9,6); s7.scene.add(dl);
+const pl=new THREE.PointLight(0x2f6bff,30,20); pl.position.set(0,3,3); s7.scene.add(pl);
+const grid=new THREE.GridHelper(30,60,0x2f6bff,0x1b2550); grid.material.transparent=true; grid.material.opacity=.55; s7.scene.add(grid);
+const H=[646,1159,1750].map(v=>v/1750*4.6), X=[-2.6,0,2.6], T0=[@{s7a-0.22},@{s7a+1.18},@{s7b+0.72}], DUR=[0.9,1.0,1.1];
+s7.bars=[]; const mats=[new THREE.MeshStandardMaterial({color:0x5a6896,metalness:.5,roughness:.3}),
+ new THREE.MeshStandardMaterial({color:0x2f6bff,emissive:0x1a3cff,emissiveIntensity:.55,metalness:.4,roughness:.25}),
+ new THREE.MeshStandardMaterial({color:0xff4a2e,transparent:true,opacity:.18,emissive:0xff4a2e,emissiveIntensity:.25})];
+for(let i=0;i<3;i++){const g=new THREE.BoxGeometry(1.5,1,1.5); g.translate(0,.5,0); const m=new THREE.Mesh(g,mats[i]); m.position.x=X[i]; s7.scene.add(m);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:i===2?0xff4a2e:0x9fb4ff,transparent:true,opacity:i===2?1:.6})); e.position.x=X[i]; s7.scene.add(e); s7.bars.push([m,e]);}
+{const N=1800,rnd=W(23); s7.ph=new Float32Array(N); s7.off=new Float32Array(N*2); s7.bi=new Uint8Array(N); s7.sp=new Float32Array(N);
+ const pos=new Float32Array(N*3), col=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const b=i%3; s7.bi[i]=b; s7.ph[i]=rnd(); s7.sp[i]=0.25+rnd()*0.35; const r=0.6+rnd()*2.2, a=rnd()*Math.PI*2; s7.off.set([Math.cos(a)*r,Math.sin(a)*r],i*2); s7.rr=s7.rr||new Float32Array(N); s7.rr[i]=r;
+  const cc=new THREE.Color(b===2?'#FF6A4E':(rnd()<.5?'#6E9BFF':'#BFD0FF')); col.set([cc.r,cc.g,cc.b],i*3);}
+ s7.geo=new THREE.BufferGeometry(); s7.geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); s7.geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ s7.mat=new THREE.PointsMaterial({size:0.24,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+ s7.scene.add(new THREE.Points(s7.geo,s7.mat));}
+const v3=new THREE.Vector3(); const lab=(id,x,y,z,dx,dy)=>{const el=document.getElementById(id); if(!el) return; v3.set(x,y,z).project(s7.cam); el.style.left=((v3.x+1)/2*1920+dx)+'px'; el.style.top=((1-v3.y)/2*1080+dy)+'px';};
+function s7At(t){const T=t-@{s7-0.06}, k=clamp(T/12.2); const ang=-0.42+0.28*eio(k);
+ s7.cam.position.set(Math.sin(ang)*13.5+0.6,4.4+1.2*(1-eio(k)),Math.cos(ang)*13.5); s7.cam.lookAt(1.2,2.0,0);
+ const g=[0,1,2].map(i=>eo((t-T0[i])/DUR[i]));
+ for(let i=0;i<3;i++){const h=Math.max(0.001,H[i]*g[i]); s7.bars[i][0].scale.y=h; s7.bars[i][1].scale.y=h; s7.bars[i][0].visible=s7.bars[i][1].visible=g[i]>0.001;}
+ const p=s7.geo.attributes.position.array;
+ for(let i=0;i<1800;i++){const b=s7.bi[i]; const top=Math.max(0.5,H[b]*g[b]-0.05); const f=((T*s7.sp[i]+s7.ph[i])%1); const conv=eo(f*1.4);
+  const fac=1-conv*(1-0.55/s7.rr[i]); p[i*3]=X[b]+s7.off[i*2]*fac; p[i*3+1]=f*top; p[i*3+2]=s7.off[i*2+1]*fac;}
+ s7.geo.attributes.position.needsUpdate=true; s7.mat.opacity=clamp(T/0.8)*0.9;
+ s7.r.render(s7.scene,s7.cam);
+ for(let i=0;i<3;i++){lab('s7v'+(i+1),X[i],H[i]*g[i]+0.45,0,-160,-115); lab('s7l'+(i+1),X[i],0,1.4,-160,0);} }
+HF.push(t=>{ if(t>=@{s7-0.26}&&t<=@{s8+0.18}) s7At(t); });

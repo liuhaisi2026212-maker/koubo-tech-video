@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 cues = json.loads((ROOT / 'cues.json').read_text(encoding='utf-8'))
-tpl = (ROOT / 'tools' / 'template.tpl').read_text(encoding='utf-8')
+sys.path.insert(0, str(ROOT / 'tools'))
+from assemble import assemble
+tpl = assemble(ROOT)
 TERM = re.compile(r'([+-]?)\s*([A-Za-z_]\w*(?:\.end)?|[0-9]*\.?[0-9]+)')
 
 uses = {}      # cue -> list of offsets (animation time - word time)
