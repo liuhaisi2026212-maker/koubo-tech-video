@@ -2,7 +2,7 @@
 
 **手机拍了一条口播，想要 AI 科技博主那种画面的，把它丢给你的 AI。**
 
-当前版本 **0.1.0** · [更新记录](docs/validation.md) · [所有发布](https://github.com/liuhaisi2026212-maker/koubo-tech-video/releases)
+当前版本 **0.2.0** · [更新记录](docs/validation.md) · [所有发布](https://github.com/liuhaisi2026212-maker/koubo-tech-video/releases)
 
 你给它一条口播视频和字幕，它会查清楚你讲的事实，写好分镜，然后用代码把画面一屏屏做出来：你在镜头框里讲，旁边的图解跟着你说的话一步步长出来，数据做成 3D 柱子和粒子，开头有 3D 科技开场。最后渲染成 60 帧的横屏 MP4。
 
@@ -38,6 +38,7 @@ npx -y skills add liuhaisi2026212-maker/koubo-tech-video -g --all
 - 横屏 16:9 成片，60 帧，时长和口播一致；
 - 人物的五种位置：左侧大框、更大的框、右侧框、左侧框、右上角圆形头像；
 - 16 种现成场景：3D 开场、新闻证据卡、粒子聚合、3D 柱状图、邮件点按钮、左右对比、神经网络加盾牌、关注卡等；
+- 动效卡在口播的词上：写下“这个动效等哪句话”，时间点由脚本从逐字转写里算出来；口播重录、语速变了，重跑一下就全部对上；
 - 渲染前截帧检查、渲染后查黑帧、时长、帧率、音量。
 
 **做不到或没测过：**
@@ -50,7 +51,7 @@ npx -y skills add liuhaisi2026212-maker/koubo-tech-video -g --all
 
 ## 它和别的有什么不一样
 
-- **不是套模板**：每场画面跟着你口播里的词出现，数字、截图、原话都要查到来源。
+- **不是套模板**：每场画面跟着你口播里的词出现（模板里写的是词，不是秒数），数字、截图、原话都要查到来源。
 - **人一直在画面里**：讲观点时是大镜头框，讲数据时缩成右上角的圆形头像，不会出现“只有图没有人”的画面。
 - **数据是真 3D**：柱状图、比例、金额用 Three.js 做 3D 和粒子，不是平面 PPT。
 - **强模型、一般模型都能用**：强模型照完整流程，可以写新的场景；一般模型照清单只换文字和数据，也能出一条像样的片子。
@@ -74,7 +75,7 @@ skills/koubo-tech-video/
 │   ├── system.md            画面系统：图层、人物位置、圆形头像、Three.js 层
 │   ├── scene-recipes.md     16 种场景配方
 │   └── pitfalls.md          踩坑记录
-├── starter/tools/           起步工程：完整模板 + 构建脚本
+├── starter/tools/           起步工程：完整模板、构建脚本、词锚定脚本 cues.py
 ├── scripts/                 建工程、处理口播、检查渲染、截新闻页
 └── examples/microsoft-buyout/  示例分镜、设计说明、素材来源、完整模板
 ```
@@ -82,7 +83,7 @@ skills/koubo-tech-video/
 ## 方法来源与维护
 
 - 创作者：柳爷（抖音“柳爷不迷糊”）。方法来自他一条真实口播的 8 轮返工。
-- 参考了这些项目的思路（没有使用它们的代码）：阿杜Next（MotionGit）公开的口播模板演示、[video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) 的动效画廊。渲染用 [HyperFrames](https://github.com/heygen-com/hyperframes)，3D 用 [Three.js](https://github.com/mrdoob/three.js)。
+- 参考了这些项目的思路（没有使用它们的代码）：阿杜Next（MotionGit）公开的口播模板演示、[video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) 的动效画廊。“动效绑在词上、不绑在秒上”的做法借鉴自 [Hypit](https://github.com/hypit-ai/hypit)（只借思路，没有使用它的代码）。渲染用 [HyperFrames](https://github.com/heygen-com/hyperframes)，3D 用 [Three.js](https://github.com/mrdoob/three.js)。
 - 维护者改完运行：`python3 scripts/check_package.py`。
 
 ## 许可

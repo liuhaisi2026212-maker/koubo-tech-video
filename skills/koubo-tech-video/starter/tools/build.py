@@ -5,8 +5,12 @@ Usage (run from the project root):
     python3 tools/build.py --captions talk.srt  # optional: burn the SRT in as captions
 
 Captions are off by default: most creators add their own subtitles in their editor.
+
+Word cues: wherever the template says @{name}, @{name+0.2} or @{name.end-0.1}, the time comes from
+cues.json (made by tools/cues.py from the talk's per-character times). Plain numbers still work.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -43,9 +47,44 @@ def captions(srt_path):
     return out
 
 
+CUE = re.compile(r'@\{([^}]+)\}')
+TERM = re.compile(r'\s*([+-]?)\s*([A-Za-z_]\w*(?:\.end)?|[0-9]*\.?[0-9]+)\s*')
+
+
+def fill_cues(text):
+    """@{name}, @{name.end+0.1}, @{next-name} (a duration): sums of cue times and plain numbers."""
+    exprs = CUE.findall(text)
+    if not exprs:
+        return text, 0
+    path = ROOT / 'cues.json'
+    if not path.exists():
+        sys.exit('template uses @{...} word cues but cues.json is missing: run python3 tools/cues.py first')
+    cues = json.loads(path.read_text(encoding='utf-8'))
+
+    def value(m):
+        expr, total, pos = m.group(1), 0.0, 0
+        while pos < len(expr):
+            term = TERM.match(expr, pos)
+            if not term or term.end() == pos:
+                sys.exit(f'cannot read word cue @{{{expr}}}')
+            sign, item = term.groups()
+            if item[0].isdigit() or item[0] == '.':
+                amount = float(item)
+            else:
+                name, _, edge = item.partition('.')
+                if name not in cues:
+                    sys.exit(f'cues.json has no cue named {name} (in @{{{expr}}})')
+                amount = cues[name]['end' if edge else 'start']
+            total += -amount if sign == '-' else amount
+            pos = term.end()
+        return f'{total:.3f}'
+    return CUE.sub(value, text), len(exprs)
+
+
 src = (ROOT / 'tools' / 'template.tpl').read_text(encoding='utf-8')
+src, cue_count = fill_cues(src)
 caps = []
 if '--captions' in sys.argv:
     caps = captions(sys.argv[sys.argv.index('--captions') + 1])
 (ROOT / 'index.html').write_text(src.replace('<!--CAPTIONS-->', '\n  '.join(caps)), encoding='utf-8')
-print('index.html written,', len(caps), 'captions')
+print('index.html written,', len(caps), 'captions,', cue_count, 'word cues')

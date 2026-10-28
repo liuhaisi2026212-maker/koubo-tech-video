@@ -44,4 +44,6 @@ description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博
 - [踩坑记录](references/pitfalls.md)：lint 报错、首帧闪、粒子挡字、抖音视频下不来等
 - [示例工程](examples/microsoft-buyout/storyboard.md)：微软“主动离职”成片的分镜、设计和完整模板
 
+卡点：`tools/cues.py` 把口播里的词变成时间点，模板里写 `@{名字}`，动效跟着词走，口播重录也不用重填秒数（见 [工作流程](references/workflow.md) 的“词锚定”）。
+
 脚本：`scripts/setup.sh`（建工程、下载字体和运行库）、`scripts/prepare_media.sh`（处理口播视频）、`scripts/qc.sh`（检查、截帧、渲染、质检）、`scripts/shot.mjs`（截新闻页）。
