@@ -1,0 +1,17 @@
+{
+  "name": "koubo-tech-video",
+  "owner": {
+    "name": "柳爷"
+  },
+  "plugins": [
+    {
+      "name": "koubo-tech-video",
+      "source": "./",
+      "description": "把真人口播包装成 AI 科技博主风格成片",
+      "version": "0.1.0"
+    }
+  ],
+  "metadata": {
+    "description": "口播科技片：镜头框人物 + 动态图解 + 3D 与粒子数据可视化"
+  }
+}

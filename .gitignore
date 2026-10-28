@@ -1,0 +1,14 @@
+node_modules/
+renders/
+work/
+snapshots/
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.wav
+.DS_Store
+# runtime downloads (fetched by scripts/setup.sh)
+skills/koubo-tech-video/starter/assets/fonts/
+skills/koubo-tech-video/starter/assets/three/
+skills/koubo-tech-video/starter/assets/gsap.min.js
