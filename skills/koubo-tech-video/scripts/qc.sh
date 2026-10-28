@@ -4,6 +4,10 @@
 #   bash qc.sh render [name]           -> lint + 60fps render + duration/size/fps + black-frame check
 set -euo pipefail
 MODE="${1:?frames|render}"
+if [ -f cues.txt ] && [ -f work/vo.json ]; then
+  python3 tools/cues.py work/vo.json cues.txt | tail -1 || { echo "fix cues.txt first"; exit 1; }
+  python3 tools/timing.py | tail -4 || { echo "fix the timing problems above (python3 tools/timing.py shows the full table)"; exit 1; }
+fi
 python3 tools/build.py >/dev/null
 hyperframes lint 2>&1 | grep -E "✗|◇" -A1 || true
 if hyperframes lint 2>&1 | grep -q "✗"; then echo "fix lint errors first"; exit 1; fi
