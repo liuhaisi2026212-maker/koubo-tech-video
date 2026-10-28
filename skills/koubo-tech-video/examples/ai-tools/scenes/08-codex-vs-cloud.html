@@ -1,0 +1,36 @@
+<!-- html -->
+  <!-- 8 why not Codex for this: it takes over my computer -->
+  <section id="sc8" class="clip scene" data-start="@{s8}" data-duration="@{s9-s8-0.08}" data-track-index="1">
+    <style>
+      .a8m { position:absolute; left:110px; top:330px; width:740px; height:440px; border-radius:18px; background:#11182F; border:1.5px solid rgba(255,255,255,.14); overflow:hidden; }
+      .a8m .a8bar { height:44px; background:#1A2242; } .a8m .ln { position:absolute; left:30px; height:22px; border-radius:6px; background:rgba(255,255,255,.08); }
+      #a8lock { position:absolute; left:250px; top:150px; width:240px; height:150px; border-radius:18px; background:rgba(255,74,46,.18); border:3px solid #FF4A2E; color:#FF8A75; font-weight:900; font-size:34px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+      #a8run { position:absolute; left:30px; right:30px; top:200px; height:18px; border-radius:9px; background:rgba(255,255,255,.1); } #a8runf { width:100%; height:100%; border-radius:9px; background:#10A37F; transform-origin:0 50%; }
+    </style>
+    <div id="a8L" class="half" style="left:0;background:#160E14;">
+      <h2 style="color:#FF8A75;font-size:96px;top:110px;">Codex</h2>
+      <div class="label" style="left:110px;top:230px;color:#C9D3F5;">在我自己的电脑上干活</div>
+      <div class="a8m"><div class="a8bar"></div><div class="ln" style="top:80px;width:500px;"></div><div class="ln" style="top:120px;width:420px;"></div><div class="ln" style="top:160px;width:560px;"></div>
+        <div id="a8lock"><span>🔒</span>操控权被占用</div></div>
+    </div>
+    <div id="a8R" class="half" style="left:960px;background:#0B1730;">
+      <h2 style="color:#6E9BFF;font-size:96px;top:110px;">Grok Bot</h2>
+      <div class="label" style="left:110px;top:230px;color:#C9D3F5;">在它自己的云电脑上干活</div>
+      <div class="a8m"><div class="a8bar"></div><div class="ln" style="top:80px;width:520px;"></div><div class="ln" style="top:120px;width:380px;"></div><div id="a8run"><div id="a8runf"></div></div>
+        <div id="a8ok" style="position:absolute;left:30px;top:280px;color:#7FE3C4;font-weight:900;font-size:44px;">✓ 不妨碍我工作</div></div>
+    </div>
+    <div id="a8line" class="abs front" style="left:956px;top:0;width:8px;height:1080px;background:#fff;"></div>
+  </section>
+
+<!-- js -->
+  // 8 split: Codex locks my machine, Grok Bot runs beside me
+  CHAP(@{s8},'08 · 为什么不用 Codex'); MODE('dark',@{s8-0.15}); SWEEP(@{s8}); DOCK(1,@{s8});
+  host('pip',@{s8-0.2},0.5);
+  tl.fromTo('#a8L',{xPercent:-100},{xPercent:0,duration:0.6,ease:E},@{s8});
+  tl.fromTo('#a8R',{xPercent:100},{xPercent:0,duration:0.6,ease:E},@{s8});
+  tl.fromTo('#a8line',{scaleY:0},{scaleY:1,duration:0.5,ease:E},@{s8+0.3});
+  tl.fromTo('#a8lock',{opacity:0,scale:2},{opacity:1,scale:1,duration:0.35,ease:'power4.in'},@{s8a});
+  tl.to('#a8lock',{x:6,duration:0.05,repeat:5,yoyo:true},@{s8a+0.35});
+  DOCK(2,@{s8b});
+  tl.fromTo('#a8runf',{scaleX:0},{scaleX:1,duration:4,ease:'none'},@{s8b});
+  tl.fromTo('#a8ok',{opacity:0,y:20},{opacity:1,y:0,duration:0.4,ease:E},@{s8c});

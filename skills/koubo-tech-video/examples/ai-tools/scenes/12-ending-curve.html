@@ -1,0 +1,27 @@
+<!-- html -->
+  <!-- 12 AI on real work: learning takes off -->
+  <section id="sc12" class="clip scene" data-start="@{s12}" data-duration="@{148.03-s12}" data-track-index="1">
+    <style>
+      #a12svg { position:absolute; left:760px; top:250px; z-index:4; }
+    </style>
+    <div id="a12h" class="hd" style="left:790px;top:120px;font-size:84px;">AI 用在<span class="b">生产力</span>上</div>
+    <svg id="a12svg" width="1060" height="560" viewBox="0 0 1060 560">
+      <line x1="40" y1="520" x2="1020" y2="520" stroke="rgba(255,255,255,.2)" stroke-width="3"/><line x1="40" y1="520" x2="40" y2="20" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+      <path id="a12p" d="M40 510 C 400 505, 640 470, 780 360 S 960 80, 1010 30" fill="none" stroke="#6E9BFF" stroke-width="10" stroke-linecap="round"/>
+      <circle id="a12d" cx="1010" cy="30" r="18" fill="#FFD93B"/>
+      <text x="60" y="550" fill="#8A93AD" font-family="NSC" font-size="24">只是玩玩</text><text x="830" y="550" fill="#8A93AD" font-family="NSC" font-size="24">用在工作里</text>
+    </svg>
+    <div id="a12big" class="hd" style="left:800px;top:330px;font-size:110px;">学 AI <span class="y">突飞猛进</span></div>
+    <div id="follow" style="left:1180px;top:800px;"><img src="assets/img/avatar.jpg" alt=""><div><div class="nm">柳爷不迷糊</div><div class="sub">每周拆一个 AI 用法</div></div><div id="followBtn">+ 关注</div></div>
+  </section>
+
+<!-- js -->
+  // 12 the curve takes off; follow card
+  CHAP(@{s12},'12 · 结尾'); MODE('dark',@{s12-0.15}); SWEEP(@{s12}); DOCK(-1,@{s12});
+  host('stage',@{s12-0.2},0.7);
+  IN('#a12h',@{s12+0.1},{y:30});
+  tl.fromTo('#a12p',{strokeDasharray:1500,strokeDashoffset:1500},{strokeDashoffset:0,duration:2.4,ease:'power2.in'},@{s12a-0.3});
+  tl.fromTo('#a12d',{opacity:0,scale:0,svgOrigin:'1010 30'},{opacity:1,scale:1,svgOrigin:'1010 30',duration:0.4,ease:'back.out(3)'},@{s12a+2.0});
+  tl.to('#a12svg',{opacity:0.25,duration:0.4},@{s12c-0.5});
+  tl.fromTo('#a12big',{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.45,ease:'power4.out'},@{s12c-0.4});
+  tl.fromTo('#follow',{opacity:0,y:80},{opacity:1,y:0,duration:0.6,ease:'back.out(1.4)'},@{s12b});

@@ -1,0 +1,35 @@
+<!-- html -->
+  <!-- 1 hook: 3D carousel of AI tools -->
+  <section id="sc1" class="clip scene" data-start="0" data-duration="@{s2-0.04}" data-track-index="1">
+    <style>
+      #a1stage { position:absolute; left:700px; top:300px; width:1080px; height:560px; perspective:1500px; z-index:4; }
+      #a1car { position:absolute; left:440px; top:200px; width:200px; height:120px; transform-style:preserve-3d; }
+      .a1c { position:absolute; left:0; top:0; width:200px; height:120px; border-radius:18px; display:flex; align-items:center; justify-content:center; gap:12px; font-family:"Geist","NSC"; font-weight:800; font-size:30px; color:#fff; background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05)); border:1.5px solid rgba(255,255,255,.25); box-shadow:0 20px 50px rgba(0,0,0,.45); backface-visibility:hidden; }
+      .a1c i { width:16px; height:16px; border-radius:50%; display:block; }
+      #a1core { position:absolute; left:470px; top:200px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle, rgba(110,155,255,.9), rgba(47,107,255,.15) 60%, rgba(47,107,255,0) 72%); z-index:3; }
+    </style>
+    <div id="a1k" class="kicker" style="left:780px;top:118px;">AI AGENT · 你的工具箱</div>
+    <div id="a1h1" class="hd" style="left:780px;top:160px;">意想不到的<span class="b">效果</span></div>
+    <div id="a1h2" class="hd" style="left:780px;top:160px;">这么多工具，哪个<span class="c">适合你</span>？</div>
+    <div id="a1stage"><div id="a1core"></div><div id="a1car"><div class="a1c" id="a1c0"><i style="background:#3D7BFF"></i>豆包</div><div class="a1c" id="a1c1"><i style="background:#10A37F"></i>Codex</div><div class="a1c" id="a1c2"><i style="background:#FF4A2E"></i>Grok Bot</div><div class="a1c" id="a1c3"><i style="background:#FFD93B"></i>反重力</div><div class="a1c" id="a1c4"><i style="background:#D97757"></i>Claude</div><div class="a1c" id="a1c5"><i style="background:#74AA9C"></i>ChatGPT</div><div class="a1c" id="a1c6"><i style="background:#9B8CFF"></i>Kimi</div><div class="a1c" id="a1c7"><i style="background:#4D6BFE"></i>DeepSeek</div></div></div>
+    <div id="a1stamp" class="stamp" style="left:1460px;top:330px;font-size:84px;">¥0 不花钱</div>
+  </section>
+
+<!-- js -->
+  // 1 hook — tools orbit in 3D, "free" stamp, question, then 4 of them fly up into the dock
+  CHAP(0,'01 · 开场'); MODE('dark',0.01);
+  for(let i=0;i<8;i++) gsap.set('#a1c'+i,{rotationY:i*45,transformOrigin:'50% 50% -300px'});
+  host('stage',@{s1+0.12},0.7);
+  IN('#a1k',@{s1+0.1},{y:15});
+  tl.fromTo('#a1car',{rotationY:40,rotationX:-12},{rotationY:-250,rotationX:-6,duration:7.3,ease:'power1.inOut'},@{s1+0.05});
+  tl.fromTo('.a1c',{opacity:0},{opacity:1,duration:0.3,stagger:0.06},@{s1+0.1});
+  tl.fromTo('#a1core',{scale:0.2,opacity:0},{scale:1.6,opacity:1,duration:1.2,ease:'power2.out'},@{s1+0.2});
+  tl.fromTo('#a1h1',{opacity:0,x:-40},{opacity:1,x:0,duration:0.45,ease:E},@{s1a-0.05});
+  tl.fromTo('#a1stamp',{opacity:0,scale:2.6,rotation:-28},{opacity:1,scale:1,rotation:-10,duration:0.3,ease:'power4.in'},@{s1b+0.25});
+  OUT('#a1h1',@{s1c-0.15},0.15);
+  tl.fromTo('#a1h2',{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:E},@{s1c});
+  tl.to('#a1stamp',{opacity:0,duration:0.3},@{s1d-0.6});
+  tl.to(['#a1c4','#a1c5','#a1c6','#a1c7','#a1core'],{opacity:0,duration:0.35},@{s1d-0.2});
+  tl.to(['#a1c0','#a1c1','#a1c2','#a1c3'],{opacity:0,y:-380,duration:0.5,ease:'power3.in',stagger:0.05},@{s1d});
+  tl.fromTo('#dock',{opacity:0,y:-30},{opacity:1,y:0,duration:0.5,ease:'back.out(1.6)'},@{s1d+0.35});
+  DOCK(-1,@{s1d+0.35});

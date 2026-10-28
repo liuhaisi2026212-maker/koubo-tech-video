@@ -113,6 +113,15 @@ python3 tools/review.py renders/<名字>.mp4
 
 生成 `work/review.html`，让创作者用浏览器打开：看到哪一秒不满意就暂停，写一句意见，点“记下”；看完点“导出意见文件”，把 `review-notes.json` 存进项目的 `work/`。每条意见带着秒数、所在场景和章节名，照着找到对应的场景文件去改，改完重新渲染。
 
+## 6.6 竖屏版（实验）
+
+```bash
+python3 tools/vertical.py
+cd vertical && hyperframes render -f 60 -q high -o ../renders/<名字>-竖屏.mp4
+```
+
+把整幅 16:9 画面缩到手机宽、放在上半部分，人一直在下面的大框里。这是实验版，画面区域偏小；要做专门的竖屏，得按 9:16 重新排每一场的布局。
+
 ## 7. 交付时说清楚
 
 - 文件在哪、多长、什么规格；

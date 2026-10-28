@@ -1,0 +1,39 @@
+<!-- html -->
+  <!-- 6 scenario 2: at the desk -> Codex computer use -->
+  <section id="sc6" class="clip scene" data-start="@{s6}" data-duration="@{s7-s6-0.06}" data-track-index="1">
+    <style>
+      #a6w { position:absolute; left:110px; top:230px; width:1160px; height:640px; border-radius:18px; z-index:4; background:#11182F; border:1.5px solid rgba(255,255,255,.14); box-shadow:0 40px 90px rgba(0,0,0,.55); overflow:hidden; }
+      #a6w .a6bar { height:56px; background:#1A2242; display:flex; align-items:center; gap:10px; padding:0 20px; }
+      #a6w .a6bar i { width:14px; height:14px; border-radius:50%; display:block; } #a6w .url { margin-left:18px; flex:1; height:32px; border-radius:8px; background:#0B1024; color:#8A93AD; font-family:"GeistMono"; font-size:18px; display:flex; align-items:center; padding-left:14px; }
+      .a6r { position:absolute; left:40px; width:600px; height:36px; border-radius:8px; background:rgba(255,255,255,.08); }
+      #a6tb { position:absolute; left:700px; top:96px; width:420px; height:500px; border-radius:14px; background:rgba(16,163,127,.12); border:1.5px solid rgba(16,163,127,.6); padding:18px; box-sizing:border-box; }
+      #a6tb h4 { margin:0 0 12px; color:#7FE3C4; font-size:24px; }
+      .a6d { display:flex; justify-content:space-between; padding:10px 6px; border-bottom:1px dashed rgba(255,255,255,.15); color:#C9D3F5; font-size:22px; font-weight:700; } .a6d b { font-family:"Geist"; color:#fff; }
+      #a6cur { position:absolute; left:300px; top:500px; width:46px; height:46px; z-index:6; }
+      #a6hl { position:absolute; left:36px; width:608px; height:44px; border-radius:10px; border:3px solid #10A37F; z-index:5; opacity:0; }
+    </style>
+    <div id="a6h" class="hd" style="left:110px;top:110px;font-size:84px;">回到家，坐在<span class="b">电脑</span>前</div>
+    <div id="a6w"><div class="a6bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url">https://资料 · 信息 · 数据</div></div>
+      <div class="a6r" id="a6r0" style="top:110px;"></div><div class="a6r" id="a6r1" style="top:168px;"></div><div class="a6r" id="a6r2" style="top:226px;"></div><div class="a6r" id="a6r3" style="top:284px;"></div><div class="a6r" id="a6r4" style="top:342px;"></div><div class="a6r" id="a6r5" style="top:400px;"></div><div class="a6r" id="a6r6" style="top:458px;"></div><div class="a6r" id="a6r7" style="top:516px;"></div><div id="a6hl"></div>
+      <div id="a6tb"><h4>Codex 抓到的数据</h4><div class="a6d" id="a6d0"><span>数据 01</span><b>12,480</b></div><div class="a6d" id="a6d1"><span>数据 02</span><b>3,915</b></div><div class="a6d" id="a6d2"><span>数据 03</span><b>86.2%</b></div><div class="a6d" id="a6d3"><span>数据 04</span><b>7,204</b></div><div class="a6d" id="a6d4"><span>数据 05</span><b>1,058</b></div><div class="a6d" id="a6d5"><span>数据 06</span><b>64.7%</b></div></div>
+      <svg id="a6cur" viewBox="0 0 54 54"><path d="M6 4 L6 44 L17 34 L25 50 L32 47 L24 31 L40 31 Z" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+    </div>
+    <div id="a6p" class="pill" style="left:900px;top:120px;background:#10A37F;">computer use</div>
+    <div id="a6s" class="stamp" style="left:820px;top:800px;font-size:66px;border-color:#10A37F;color:#7FE3C4;">全都交给 Codex</div>
+  </section>
+
+<!-- js -->
+  // 6 Codex drives the browser and fills a data table
+  CHAP(@{s6},'06 · 场景二 电脑'); MODE('dark',@{s6-0.15}); SWEEP(@{s6}); DOCK(1,@{s6b});
+  host('right',@{s6-0.2},0.7);
+  IN('#a6h',@{s6+0.1},{y:30});
+  tl.fromTo('#a6w',{opacity:0,y:100,scale:0.94},{opacity:1,y:0,scale:1,duration:0.7,ease:E},@{s6a-0.3});
+  tl.fromTo('.a6r',{scaleX:0,transformOrigin:'0 50%'},{scaleX:1,duration:0.4,stagger:0.08,ease:E},@{s6a});
+  tl.fromTo('#a6p',{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},@{s6c});
+  [[1,0],[3,0.9],[5,1.8],[2,2.7],[6,3.6],[4,4.5]].forEach(([r,dt])=>{
+    tl.to('#a6cur',{x:80+r*30,y:-380+r*58,duration:0.55,ease:'power2.inOut'},@{s6c+0.3}+dt);
+    tl.set('#a6hl',{top:106+r*58,opacity:1},@{s6c+0.85}+dt);
+    tl.to('#a6cur',{scale:0.8,duration:0.08,yoyo:true,repeat:1},@{s6c+0.85}+dt); });
+  tl.fromTo('#a6tb',{opacity:0,x:60},{opacity:1,x:0,duration:0.5,ease:E},@{s6d});
+  tl.fromTo('.a6d',{opacity:0,x:30},{opacity:1,x:0,duration:0.25,stagger:0.25},@{s6e});
+  tl.fromTo('#a6s',{opacity:0,scale:2.4,rotation:-22},{opacity:1,scale:1,rotation:-7,duration:0.3,ease:'power4.in'},@{s6f+0.1});

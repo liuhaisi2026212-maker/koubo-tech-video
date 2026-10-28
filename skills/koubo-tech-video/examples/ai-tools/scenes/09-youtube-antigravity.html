@@ -1,0 +1,35 @@
+<!-- html -->
+  <!-- 9 scenario 4: YouTube creators -> Google Antigravity + NotebookLM -->
+  <section id="sc9" class="clip scene" data-start="@{s9-0.08}" data-duration="@{s10-s9+0.08}" data-track-index="1">
+    <style>
+      .a9v { position:absolute; width:170px; height:150px; border-radius:14px; z-index:4; background:linear-gradient(160deg,#2A1C2E,#14101E); border:1.5px solid rgba(255,80,80,.35); }
+      .a9v i { position:absolute; left:62px; top:30px; width:46px; height:46px; border-radius:50%; background:#FF0033; color:#fff; font-style:normal; font-size:20px; display:flex; align-items:center; justify-content:center; }
+      .a9v s { position:absolute; left:16px; bottom:34px; width:80%; height:10px; border-radius:5px; background:rgba(255,255,255,.18); } .a9v s+s { bottom:16px; }
+      #a9n { position:absolute; left:820px; top:430px; width:250px; height:250px; border-radius:50%; z-index:5; background:radial-gradient(circle,#FFE680 0%,#FFB800 40%,rgba(255,184,0,.1) 70%); box-shadow:0 0 90px rgba(255,200,40,.6); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#2A1C00; font-weight:900; font-size:34px; text-align:center; line-height:1.2; }
+      #a9n small { font-size:20px; font-weight:800; }
+      .a9o { position:absolute; left:1080px; width:270px; height:100px; border-radius:16px; z-index:4; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,217,59,.5); display:flex; align-items:center; gap:18px; padding:0 22px; box-sizing:border-box; color:#fff; font-weight:800; font-size:26px; }
+      .a9o b { font-family:"Anton"; color:#FFD93B; font-size:40px; }
+      #a9svg { position:absolute; left:0; top:0; z-index:3; }
+    </style>
+    <div id="a9h" class="hd" style="left:110px;top:120px;font-size:84px;">油管干货多，<span class="c">时间不够</span></div>
+    <div class="a9v" id="a9v0" style="left:110px;top:280px;"><i>▶</i><s></s><s style="width:60%"></s></div><div class="a9v" id="a9v1" style="left:300px;top:280px;"><i>▶</i><s></s><s style="width:60%"></s></div><div class="a9v" id="a9v2" style="left:490px;top:280px;"><i>▶</i><s></s><s style="width:60%"></s></div><div class="a9v" id="a9v3" style="left:110px;top:450px;"><i>▶</i><s></s><s style="width:60%"></s></div><div class="a9v" id="a9v4" style="left:300px;top:450px;"><i>▶</i><s></s><s style="width:60%"></s></div><div class="a9v" id="a9v5" style="left:490px;top:450px;"><i>▶</i><s></s><s style="width:60%"></s></div>
+    <svg id="a9svg" width="1920" height="1080"><g id="a9lines" stroke="#FFD93B" stroke-width="3" fill="none" opacity=".75">
+      <path class="a9p" d="M280 350 C 600 350, 700 520, 945 555"/><path class="a9p" d="M470 350 C 700 360, 760 520, 945 555"/><path class="a9p" d="M660 350 C 800 380, 840 520, 945 555"/>
+      <path class="a9p" d="M280 520 C 600 520, 700 560, 945 555"/><path class="a9p" d="M470 520 C 700 530, 780 556, 945 555"/><path class="a9p" d="M660 520 C 800 530, 860 556, 945 555"/>
+      <path class="a9q" d="M1070 555 C 1075 470, 1075 350, 1080 350"/><path class="a9q" d="M1070 555 C 1075 520, 1075 480, 1080 480"/><path class="a9q" d="M1070 555 C 1075 610, 1075 610, 1080 610"/></g></svg>
+    <div id="a9n">反重力<small>+ NotebookLM</small></div>
+    <div class="a9o" id="a9o0" style="top:300px;"><b>01</b>讲了什么</div><div class="a9o" id="a9o1" style="top:430px;"><b>02</b>对我最重要的</div><div class="a9o" id="a9o2" style="top:560px;"><b>03</b>适合海外创作</div>
+  </section>
+
+<!-- js -->
+  // 9 many videos -> one golden node -> three takeaways
+  CHAP(@{s9-0.08},'09 · 场景四 油管'); MODE('dark',@{s9-0.23}); SWEEP(@{s9-0.08}); DOCK(3,@{s9c});
+  host('right',@{s9-0.28},0.7);
+  IN('#a9h',@{s9+0.1},{y:30});
+  tl.fromTo('.a9v',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.35,stagger:0.12,ease:'back.out(2)'},@{s9+0.5});
+  tl.to('.a9v',{y:-6,duration:0.6,yoyo:true,repeat:5,stagger:0.1,ease:'sine.inOut'},@{s9b-0.5});
+  tl.fromTo('#a9n',{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.6,ease:'back.out(1.8)'},@{s9c});
+  tl.fromTo('.a9p',{strokeDasharray:900,strokeDashoffset:900},{strokeDashoffset:0,duration:0.8,stagger:0.08,ease:'power2.inOut'},@{s9d});
+  tl.fromTo('.a9q',{strokeDasharray:400,strokeDashoffset:400},{strokeDashoffset:0,duration:0.5,stagger:0.15},@{s9e-0.2});
+  for(let i=0;i<3;i++) tl.fromTo('#a9o'+i,{opacity:0,x:40},{opacity:1,x:0,duration:0.4,ease:E},(i<2?@{s9e}:@{s9f})+i*0.5);
+  tl.set(['.a9p','.a9q'],{opacity:0},@{s10});

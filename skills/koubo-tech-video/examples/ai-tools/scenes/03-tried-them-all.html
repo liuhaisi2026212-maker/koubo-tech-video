@@ -1,0 +1,25 @@
+<!-- html -->
+  <!-- 3 credibility: wall of tools lights up and gets ticked -->
+  <section id="sc3" class="clip scene" data-start="@{s3}" data-duration="@{s4-s3}" data-track-index="1">
+    <style>
+      #a3g { position:absolute; left:110px; top:250px; width:1160px; z-index:4; display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+      .a3c { position:relative; height:82px; border-radius:14px; background:#E4E0D6; color:#8A8478; font-family:"Geist","NSC"; font-weight:800; font-size:26px; display:flex; align-items:center; justify-content:center; }
+      .a3c i { position:absolute; right:-8px; top:-10px; width:34px; height:34px; border-radius:50%; background:#10A37F; color:#fff; font-style:normal; font-size:20px; display:flex; align-items:center; justify-content:center; opacity:0; }
+    </style>
+    <div id="a3t1" class="title" style="left:110px;top:110px;">所有 AI 工具，我<span style="color:var(--blue);">都试过</span></div>
+    <div id="a3t2" class="title" style="left:110px;top:110px;">而且是<span style="color:var(--blue);">深度使用</span></div>
+    <div id="a3g"><div class="a3c" id="a3c0">豆包<i>✓</i></div><div class="a3c" id="a3c1">Codex<i>✓</i></div><div class="a3c" id="a3c2">Grok Bot<i>✓</i></div><div class="a3c" id="a3c3">反重力<i>✓</i></div><div class="a3c" id="a3c4">Claude<i>✓</i></div><div class="a3c" id="a3c5">ChatGPT<i>✓</i></div><div class="a3c" id="a3c6">Kimi<i>✓</i></div><div class="a3c" id="a3c7">DeepSeek<i>✓</i></div><div class="a3c" id="a3c8">Gemini<i>✓</i></div><div class="a3c" id="a3c9">通义<i>✓</i></div><div class="a3c" id="a3c10">文心<i>✓</i></div><div class="a3c" id="a3c11">即梦<i>✓</i></div><div class="a3c" id="a3c12">Midjourney<i>✓</i></div><div class="a3c" id="a3c13">Cursor<i>✓</i></div><div class="a3c" id="a3c14">Manus<i>✓</i></div><div class="a3c" id="a3c15">Perplexity<i>✓</i></div><div class="a3c" id="a3c16">NotebookLM<i>✓</i></div><div class="a3c" id="a3c17">剪映<i>✓</i></div><div class="a3c" id="a3c18">可灵<i>✓</i></div><div class="a3c" id="a3c19">海螺<i>✓</i></div><div class="a3c" id="a3c20">Suno<i>✓</i></div><div class="a3c" id="a3c21">Runway<i>✓</i></div><div class="a3c" id="a3c22">Trae<i>✓</i></div><div class="a3c" id="a3c23">扣子<i>✓</i></div></div>
+    <div id="a3s" class="stamp" style="left:860px;top:760px;font-size:72px;background:rgba(244,242,237,.8);">有资格说这句话</div>
+  </section>
+
+<!-- js -->
+  // 3 the tool wall
+  CHAP(@{s3},'03 · 都试过'); MODE('light',@{s3-0.15}); SWEEP(@{s3}); DOCK(-1,@{s3});
+  host('right',@{s3-0.2},0.7);
+  IN('#a3t1',@{s3+0.1},{y:30});
+  tl.fromTo('.a3c',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,stagger:0.03},@{s3+0.3});
+  tl.to('.a3c',{backgroundColor:'#2F6BFF',color:'#ffffff',duration:0.2,stagger:{each:0.04,from:'random'}},@{s3a});
+  OUT('#a3t1',@{s3b-0.2},0.15);
+  IN('#a3t2',@{s3b-0.05},{y:30});
+  tl.fromTo('.a3c i',{opacity:0,scale:0},{opacity:1,scale:1,duration:0.25,stagger:{each:0.025,from:'start'},ease:'back.out(2)'},@{s3b+0.05});
+  tl.fromTo('#a3s',{opacity:0,scale:2.4,rotation:-24},{opacity:1,scale:1,rotation:-6,duration:0.3,ease:'power4.in'},@{s3c+0.1});

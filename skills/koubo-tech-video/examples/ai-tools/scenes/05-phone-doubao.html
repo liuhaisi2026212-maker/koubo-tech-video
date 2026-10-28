@@ -1,0 +1,40 @@
+<!-- html -->
+  <!-- 5 scenario 1: outside, phone only -> Doubao -->
+  <section id="sc5" class="clip scene" data-start="@{s5}" data-duration="@{s6-s5}" data-track-index="1">
+    <style>
+      #a5ph { position:absolute; left:150px; top:150px; width:430px; height:840px; border-radius:58px; z-index:4; background:#0E1430; border:10px solid #2A3358; box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08); overflow:hidden; }
+      #a5ph .top { position:absolute; left:0; right:0; top:0; height:90px; background:rgba(61,123,255,.18); display:flex; align-items:flex-end; justify-content:center; padding-bottom:14px; box-sizing:border-box; color:#fff; font-weight:800; font-size:26px; }
+      .a5b { position:absolute; max-width:310px; padding:14px 18px; border-radius:20px; font-size:22px; font-weight:700; line-height:1.35; }
+      .a5u { right:22px; background:#3D7BFF; color:#fff; border-bottom-right-radius:6px; }
+      .a5a { left:22px; background:#E9EDFB; color:#121417; border-bottom-left-radius:6px; }
+      .a5k { position:absolute; left:680px; width:560px; height:96px; border-radius:16px; z-index:4; display:flex; align-items:center; gap:18px; padding:0 26px; box-sizing:border-box; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.16); color:#fff; font-weight:800; font-size:36px; }
+      .a5k b { width:44px; height:44px; border-radius:50%; background:#10A37F; display:flex; align-items:center; justify-content:center; font-size:26px; }
+    </style>
+    <div id="a5h" class="hd" style="left:660px;top:140px;font-size:68px;">人在外面，只有<span class="b">手机</span></div>
+    <div id="a5ph"><div class="top">豆包</div>
+      <div id="a5m1" class="a5b a5u" style="top:120px;">[抖音链接] 帮我提取逐字稿</div>
+      <div id="a5m2" class="a5b a5a" style="top:210px;">✓ 逐字稿已提取</div>
+      <div id="a5m3" class="a5b a5a" style="top:276px;">拆解：开头钩子 → 冲突 → 结论</div>
+      <div id="a5m4" class="a5b a5u" style="top:380px;">港澳通行证怎么办？</div>
+      <div id="a5m5" class="a5b a5u" style="top:450px;">附近打疫苗哪里不用排队？</div>
+      <div id="a5m6" class="a5b a5a" style="top:540px;">✓ 已帮你查好，步骤和地点如下</div>
+    </div>
+    <div id="a5k1" class="a5k" style="top:300px;"><b>✓</b>提取逐字稿</div>
+    <div id="a5k2" class="a5k" style="top:420px;"><b>✓</b>拆一拆内容</div>
+    <div id="a5k3" class="a5k" style="top:540px;"><b>✓</b>办港澳通行证</div>
+    <div id="a5k4" class="a5k" style="top:660px;"><b>✓</b>打疫苗不排队</div>
+    <div id="a5t" class="pill" style="left:680px;top:800px;background:#3D7BFF;">一部手机 · 豆包全搞定</div>
+  </section>
+
+<!-- js -->
+  // 5 the phone chat fills in as he talks; the dock lights Doubao
+  CHAP(@{s5},'05 · 场景一 手机'); MODE('dark',@{s5-0.15}); SWEEP(@{s5}); DOCK(0,@{s5a});
+  host('right',@{s5-0.2},0.7);
+  tl.fromTo('#a5ph',{opacity:0,y:120},{opacity:1,y:0,duration:0.7,ease:E},@{s5+0.2});
+  IN('#a5h',@{s5a},{y:30});
+  IN('#a5m1',@{s5b},{y:20}); IN('#a5m2',@{s5c+0.1},{y:20}); IN('#a5m3',@{s5d},{y:20});
+  IN('#a5k1',@{s5c+0.3},{y:20}); IN('#a5k2',@{s5d+0.2},{y:20});
+  IN('#a5m4',@{s5e},{y:20}); IN('#a5k3',@{s5e+0.3},{y:20});
+  IN('#a5m5',@{s5f},{y:20}); IN('#a5k4',@{s5f+0.3},{y:20});
+  IN('#a5m6',@{s5g},{y:20});
+  tl.fromTo('#a5t',{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},@{s5g+0.4});

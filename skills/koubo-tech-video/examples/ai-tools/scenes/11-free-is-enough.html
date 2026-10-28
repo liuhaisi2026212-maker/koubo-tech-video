@@ -1,0 +1,25 @@
+<!-- html -->
+  <!-- 11 if Doubao does the job, why pay -->
+  <section id="sc11" class="clip scene" data-start="@{s11-0.3}" data-duration="@{s12-s11+0.3}" data-track-index="1">
+    <style>
+      #a11tag { position:absolute; left:110px; top:300px; width:520px; height:300px; border-radius:30px; z-index:4; background:#2F6BFF; color:#fff; display:flex; flex-direction:column; justify-content:center; padding-left:50px; box-sizing:border-box; box-shadow:0 30px 70px rgba(47,107,255,.35); }
+      #a11tag b { font-family:"Anton"; font-size:170px; line-height:1; } #a11tag span { font-weight:900; font-size:40px; }
+      #a11c { position:absolute; left:720px; top:330px; z-index:4; font-weight:900; font-size:76px; color:var(--ink); white-space:nowrap; }
+      #a11c i { position:absolute; left:-8px; right:-8px; top:50%; height:12px; background:var(--coral); transform-origin:0 50%; }
+    </style>
+    <div id="a11h" class="title" style="left:110px;top:130px;">用<span style="color:var(--blue);">豆包</span>就能干好？</div>
+    <div id="a11tag"><b>¥0</b><span>豆包 · 够用</span></div>
+    <div id="a11c">何必多花一分钱<i id="a11x"></i></div>
+    <div id="a11n" class="label" style="left:724px;top:470px;color:var(--mute);font-size:32px;">我用这么多，是因为工作需要</div>
+    <div id="a11p" class="pill" style="left:720px;top:600px;background:var(--ink);font-size:46px;padding:14px 34px;">按你的实际产出来选</div>
+  </section>
+
+<!-- js -->
+  // 11 free tag vs paying more
+  CHAP(@{s11-0.3},'11 · 别多花钱'); MODE('light',@{s11-0.45}); SWEEP(@{s11-0.3});
+  host('right',@{s11-0.5},0.7);
+  IN('#a11h',@{s11},{y:30});
+  tl.fromTo('#a11tag',{opacity:0,rotation:-8,scale:0.7},{opacity:1,rotation:-3,scale:1,duration:0.5,ease:'back.out(1.8)'},@{s11+0.3});
+  IN('#a11c',@{s11a-0.2},{y:30}); tl.fromTo('#a11x',{scaleX:0},{scaleX:1,duration:0.3,ease:'power3.out'},@{s11a+0.7});
+  IN('#a11n',@{s11b},{y:15});
+  tl.fromTo('#a11p',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},@{s11c});

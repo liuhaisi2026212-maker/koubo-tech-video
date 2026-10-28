@@ -1,0 +1,46 @@
+<!-- html -->
+  <!-- 7 scenario 3: courses in the cloud drive -> Grok Bot on its own cloud computer -->
+  <section id="sc7" class="clip scene" data-start="@{s7-0.06}" data-duration="@{s8-s7+0.06}" data-track-index="1">
+    <style>
+      #a7d { position:absolute; left:110px; top:300px; width:380px; height:380px; border-radius:22px; z-index:4; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.18); }
+      #a7d h4 { margin:22px 24px 0; color:#fff; font-size:28px; }
+      .a7f { position:absolute; left:22px; right:22px; height:50px; border-radius:10px; background:rgba(255,255,255,.07); display:flex; align-items:center; gap:14px; color:#C9D3F5; font-size:22px; font-weight:700; }
+      .a7f b { width:64px; height:34px; border-radius:7px; color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; margin-left:10px; }
+      #a7c { position:absolute; left:640px; top:250px; width:700px; height:470px; border-radius:24px; z-index:4; background:linear-gradient(160deg,#1C2A5C,#0B1024); border:2px solid rgba(255,74,46,.7); box-shadow:0 0 90px rgba(255,74,46,.35); overflow:hidden; }
+      #a7c .cap { position:absolute; left:28px; top:22px; color:#FF8A75; font-family:"GeistMono"; font-size:22px; letter-spacing:3px; }
+      #a7c h3 { position:absolute; left:28px; top:52px; margin:0; color:#fff; font-size:44px; font-weight:900; }
+      #a7pb { position:absolute; left:28px; right:28px; top:150px; height:18px; border-radius:9px; background:rgba(255,255,255,.1); } #a7pf { height:100%; width:100%; border-radius:9px; background:linear-gradient(90deg,#FF4A2E,#FFD93B); transform-origin:0 50%; }
+      #a7pt { position:absolute; right:28px; top:176px; color:#FFD93B; font-family:"Geist"; font-weight:800; font-size:26px; }
+      .a7s { position:absolute; left:28px; right:28px; height:16px; border-radius:8px; background:rgba(255,255,255,.08); }
+      #a7scan { position:absolute; left:0; right:0; top:230px; height:4px; background:#FFD93B; box-shadow:0 0 20px #FFD93B; opacity:0; }
+      .a7y { position:absolute; left:250px; top:470px; z-index:6; padding:8px 14px; border-radius:8px; background:#FF4A2E; color:#fff; font-weight:800; font-size:22px; opacity:0; }
+      #a7r { position:absolute; left:1400px; top:420px; width:420px; z-index:4; border-radius:18px; background:#F4F2ED; color:var(--ink); padding:24px 28px; box-sizing:border-box; box-shadow:0 30px 70px rgba(0,0,0,.5); }
+      #a7r h4 { margin:0 0 10px; font-size:30px; } #a7r div { font-size:24px; font-weight:700; padding:9px 0; border-bottom:2px dashed #CFCBC0; }
+    </style>
+    <div id="a7h" class="hd" style="left:110px;top:120px;font-size:84px;">课程太多，<span class="c">根本没空看</span></div>
+    <div id="a7d"><h4>我的网盘 · 课程</h4><div class="a7f" id="a7f0" style="top:80px;"><b style="background:#FF4A2E">视频</b>运营课 · 32 节</div><div class="a7f" id="a7f1" style="top:142px;"><b style="background:#FFB800">PPT</b>增长方法论</div><div class="a7f" id="a7f2" style="top:204px;"><b style="background:#3D7BFF">PDF</b>行业报告合集</div><div class="a7f" id="a7f3" style="top:266px;"><b style="background:#10A37F">文档</b>训练营笔记</div></div>
+    <div class="a7y" id="a7y0">视频</div><div class="a7y" id="a7y1">PPT</div><div class="a7y" id="a7y2">PDF</div><div class="a7y" id="a7y3">文档</div>
+    <div id="a7c"><div class="cap">CLOUD PC · 不占我的电脑</div><h3>Grok Bot 的云电脑</h3>
+      <div id="a7pb"><div id="a7pf"></div></div><div id="a7pt"><span id="a7pn">0</span>%</div>
+      <div class="a7s" style="top:240px;width:560px;"></div><div class="a7s" style="top:276px;width:610px;"></div><div class="a7s" style="top:312px;width:480px;"></div><div class="a7s" style="top:348px;width:590px;"></div><div class="a7s" style="top:384px;width:420px;"></div>
+      <div id="a7scan"></div></div>
+    <div id="a7r"><h4>学完了，重点是：</h4><div>① 这门课的核心方法</div><div>② 能直接用的步骤</div><div>③ 我该先做哪件事</div></div>
+    <div id="a7t" class="hd" style="left:640px;top:780px;font-size:72px;">节省<span class="y">大量</span>学习时间</div>
+  </section>
+
+<!-- js -->
+  // 7 files fly from the cloud drive into Grok Bot's cloud PC, which keeps working (hold) until the summary arrives
+  CHAP(@{s7-0.06},'07 · 场景三 云电脑'); MODE('dark',@{s7-0.21}); SWEEP(@{s7-0.06}); DOCK(2,@{s7c});
+  host('pip',@{s7-0.3},0.6);
+  IN('#a7h',@{s7+0.1},{y:30});
+  tl.fromTo('#a7d',{opacity:0,x:-60},{opacity:1,x:0,duration:0.5,ease:E},@{s7+0.3});
+  tl.fromTo('.a7f',{opacity:0,x:-20},{opacity:1,x:0,duration:0.3,stagger:0.35},@{s7a-0.1});
+  tl.fromTo('#a7c',{opacity:0,scale:0.85,y:40},{opacity:1,scale:1,y:0,duration:0.7,ease:'back.out(1.4)'},@{s7c});
+  for(let i=0;i<4;i++){ tl.fromTo('#a7y'+i,{opacity:0,x:0,y:-i*62},{opacity:1,x:520,y:-180+i*20,duration:0.7,ease:'power2.inOut'},@{s7e}+i*0.35); tl.to('#a7y'+i,{opacity:0,duration:0.2},@{s7e+0.7}+i*0.35); }
+  tl.fromTo('#a7pf',{scaleX:0},{scaleX:1,duration:4.5,ease:'power1.inOut'},@{s7e});
+  COUNT('a7pn',100,@{s7e},4.5);
+  tl.fromTo('#a7scan',{opacity:1,y:0},{opacity:1,y:190,duration:0.9,ease:'sine.inOut',yoyo:true,repeat:5},@{s7f-0.2});
+  tl.to('#a7scan',{opacity:0,duration:0.2},@{s7f+5.3});
+  tl.fromTo('#a7r',{opacity:0,x:80},{opacity:1,x:0,duration:0.6,ease:E},@{s7g});
+  tl.fromTo('#a7r div',{opacity:0,x:20},{opacity:1,x:0,duration:0.3,stagger:0.3},@{s7g+0.3});
+  IN('#a7t',@{s7h},{y:30});
