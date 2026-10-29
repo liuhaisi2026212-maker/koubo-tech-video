@@ -14,7 +14,7 @@
 <!-- js -->
   // 9 old business
   CHAP(@{s9+0.03},'09 · 名单'); MODE('dark',@{s9-0.12}); SWEEP(@{s9+0.03});
-  host('pip',@{s9-0.2},@{s1a+0.34});
+  host('pip',@{s9-0.2},0.5);
   tl.fromTo('#s9p1',{scale:1.0,x:0},{scale:1.08,x:-20,duration:5.2,ease:'none'},@{s9+0.03});
   tl.fromTo('#s9p2',{scale:1.08,x:-20},{scale:1.0,x:0,duration:5.2,ease:'none'},@{s9+0.03});
   IN('#s9k',@{s9+0.2},{y:15}); IN('#s9a',@{s9a+0.02},{y:40}); IN('#s9b',@{s9a+1.02},{y:40});

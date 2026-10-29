@@ -73,13 +73,15 @@ body { margin:0; background:var(--night); font-family:"NSC", sans-serif; }
 #dock { position:absolute; left:640px; top:22px; z-index:7; display:flex; gap:14px; opacity:0; }
 .dk { display:flex; align-items:center; gap:10px; padding:10px 18px; border-radius:14px; background:rgba(16,22,48,.82); border:1.5px solid rgba(255,255,255,.16); color:#fff; font-weight:800; font-size:24px; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.35); }
 .dk i { width:14px; height:14px; border-radius:50%; display:block; } .dk small { font-weight:600; font-size:16px; color:#9FB4FF; }
+.glass { border-color: rgba(127,178,255,.55) !important; box-shadow: 0 0 0 1px rgba(127,178,255,.25), 0 0 28px rgba(47,107,255,.45), 0 40px 90px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+.hd { text-shadow: 0 0 28px rgba(110,155,255,.35); }
 /* captions */
 .cap { position:absolute; left:0; right:0; bottom:58px; z-index:6; display:flex; justify-content:center; }
 .cap span.t { display:inline-block; max-width:1500px; padding:8px 26px; border-radius:12px; background:rgba(8,10,20,.62); color:#fff; font-weight:700; font-size:40px; line-height:1.25; letter-spacing:1px; }
 .cap em { font-style:normal; color:var(--hl); }
 /* host */
 #hostwrap { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:3; transform-origin:0 0; }
-#frame { position:absolute; inset:0; border-radius:44px; overflow:hidden; background:#111; box-shadow:0 0 0 6px rgba(255,255,255,.14), 0 60px 120px rgba(0,0,0,.45); }
+#frame { position:absolute; inset:0; border-radius:44px; overflow:hidden; background:#111; box-shadow:0 0 0 7px #7FB2FF, 0 0 40px 10px rgba(47,107,255,.9), 0 0 140px 40px rgba(47,107,255,.45), 0 60px 120px rgba(0,0,0,.45); }
 #host { width:100%; height:100%; display:block; object-fit:cover; }
 #ring { position:absolute; left:140px; top:320px; width:800px; height:800px; border-radius:50%; box-sizing:border-box; border:20px solid rgba(255,255,255,.92); box-shadow:0 0 0 14px rgba(47,107,255,.55), 0 30px 80px rgba(0,0,0,.5); opacity:0; }
 .fr-top { position:absolute; left:48px; right:48px; top:40px; display:flex; justify-content:space-between; font-family:"GeistMono"; font-size:40px; letter-spacing:6px; color:rgba(255,255,255,.85); text-shadow:0 2px 8px rgba(0,0,0,.5); }
@@ -134,7 +136,7 @@ body { margin:0; background:var(--night); font-family:"NSC", sans-serif; }
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="148.03">
 
-  <div id="bgD" class="bg dark"><div id="stage"><div id="glowA"></div><div id="glowB"></div><div id="floor"></div><div id="floorFade"></div></div></div>
+  <div id="bgD" class="bg dark"><canvas id="bg3d" width="1920" height="1080" style="position:absolute;inset:0;width:1920px;height:1080px;"></canvas><div id="stage" style="display:none"><div id="glowA"></div><div id="glowB"></div><div id="floor"></div><div id="floorFade"></div></div></div>
   <div id="bgL" class="bg light" style="opacity:0"></div>
   <div id="grain" class="grain"></div>
 
@@ -178,7 +180,7 @@ body { margin:0; background:var(--night); font-family:"NSC", sans-serif; }
     hostMode=m;
   };
   const hide=(t,d=0.45)=>tl.to('#hostwrap',{opacity:0,duration:d,ease:'power2.inOut'},t);
-  gsap.set('#hostwrap',{...H.stage,x:-700,transformPerspective:2600});
+  gsap.set('#hostwrap',{...H.stage,transformPerspective:2600});
   // chrome
   const chapEl=document.getElementById('chap'); const chapT=[]; const CHAP=(t,n)=>chapT.push([t,n]);
   const tcEl=document.getElementById('tc'); const clock={t:0};
@@ -200,7 +202,7 @@ body { margin:0; background:var(--night); font-family:"NSC", sans-serif; }
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"./assets/three/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/three/three.module.js","three/addons/":"./assets/three/addons/"}}</script>
 <script type="module">
 import * as THREE from "three";
 const W=(a,b)=>{let t=a>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};};
@@ -210,6 +212,38 @@ function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;
 const DOT=dotTex(), GLOW=glowTex();
 
 const HF=[];
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+/* ---------- neon stage: dark glossy floor, glowing rings, light pillars, bloom ---------- */
+{
+  const r=new THREE.WebGLRenderer({canvas:document.getElementById('bg3d'),antialias:true,preserveDrawingBuffer:true});
+  r.setPixelRatio(1); r.setSize(1920,1080,false); r.toneMapping=THREE.ACESFilmicToneMapping;
+  const sc=new THREE.Scene(); sc.background=new THREE.Color(0x03050c); sc.fog=new THREE.Fog(0x03050c,12,46);
+  const cam=new THREE.PerspectiveCamera(38,1920/1080,0.1,200);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x070b18,metalness:0.85,roughness:0.32}));
+  floor.rotation.x=-Math.PI/2; sc.add(floor);
+  const grid=new THREE.GridHelper(120,120,0x16306e,0x0b1838); grid.position.y=0.005; grid.material.transparent=true; grid.material.opacity=.35; sc.add(grid);
+  const glow=(c)=>new THREE.MeshBasicMaterial({color:c});
+  const rings=[[3.4,0x2f6bff,0.045],[4.9,0x5ad1ff,0.03],[6.6,0x2f6bff,0.02]].map(([rad,c,w])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(rad,w,8,240),glow(c)); m.rotation.x=Math.PI/2; m.position.set(2.4,0.02,-7); sc.add(m); return m;});
+  const arc=new THREE.Mesh(new THREE.TorusGeometry(4.1,0.06,8,200,Math.PI*0.6),glow(0xbfe0ff)); arc.rotation.x=Math.PI/2; arc.position.set(2.4,0.03,-7); sc.add(arc);
+  const pillars=[]; for(let i=0;i<9;i++){const h=5+((i*37)%5); const m=new THREE.Mesh(new THREE.BoxGeometry(0.06,h,0.06),glow(i%3?0x2f6bff:0x5ad1ff)); m.position.set(-14+i*3.6,h/2,-18-(i%2)*4); sc.add(m); pillars.push(m);}
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(60,0.05,0.05),glow(0x2f6bff)); strip.position.set(0,6.5,-22); sc.add(strip);
+  const pl=new THREE.PointLight(0x2f6bff,60,30); pl.position.set(2.4,2.5,-6); sc.add(pl);
+  sc.add(new THREE.AmbientLight(0x223366,0.6));
+  const comp=new EffectComposer(r); comp.setPixelRatio(1); comp.setSize(1920,1080);
+  comp.addPass(new RenderPass(sc,cam));
+  comp.addPass(new UnrealBloomPass(new THREE.Vector2(1920,1080),1.0,0.6,0.15));
+  comp.addPass(new OutputPass());
+  HF.push(t=>{
+    cam.position.set(Math.sin(t*0.045)*2.2+1.0,2.3+Math.sin(t*0.03)*0.3,7.5); cam.lookAt(1.6,1.1,-7);
+    rings.forEach((m,i)=>{m.rotation.z=t*(0.12+i*0.05)*(i%2?-1:1); m.scale.setScalar(1+0.02*Math.sin(t*1.3+i));});
+    arc.rotation.z=-t*0.6;
+    pillars.forEach((m,i)=>{m.material.color.setHSL(0.6+0.02*Math.sin(t+i),1,0.45+0.15*Math.sin(t*1.7+i*1.3));});
+    comp.render();
+  });
+}
 <!--SCENE_THREE-->
 function renderAt(t){ for(const f of HF) f(t); }
 window.addEventListener('hf-seek',(e)=>renderAt(e.detail.time));

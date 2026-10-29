@@ -52,6 +52,8 @@ tl.to('#bgL',{opacity:0,duration:0.3}, 结束-0.15);
 
 ## 暗场舞台
 
+`#bg3d` 是一块全屏 Three.js 画布：反光地面、发光光圈、光柱，加 UnrealBloom 泛光后期，镜头缓慢漂移。颜色和泛光强度在 `frame.tpl` 里 `neon stage` 那一段改（`UnrealBloomPass(…, 强度, 半径, 阈值)`）。泛光需要 `assets/three/addons/`，由 `setup.sh` 下载。下面是旧的 CSS 舞台说明，现在默认隐藏：
+
 `#stage` 里有：透视网格地面 `#floor`（整片缓慢前移）、蓝光 `#glowA`、红光 `#glowB`。不用改，换颜色改 CSS 就行。
 
 ## 节目感小部件

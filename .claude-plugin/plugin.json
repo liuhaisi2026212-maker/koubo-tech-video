@@ -1,6 +1,6 @@
 {
   "name": "koubo-tech-video",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "口播科技片：把真人口播包装成 AI 科技博主风格的横屏成片（镜头框人物、动态图解、3D 柱状图、粒子、3D 开场）。",
   "author": {
     "name": "柳爷"

@@ -17,7 +17,7 @@
 <!-- js -->
   // 11 split
   CHAP(@{s11-0.06},'11 · 走还是不走'); MODE('dark',@{s11-0.21}); SWEEP(@{s11-0.06});
-  host('pip',@{s11-0.26},@{s1a+0.34});
+  host('pip',@{s11-0.26},0.5);
   tl.fromTo('#s11L',{xPercent:-100},{xPercent:0,duration:0.6,ease:E},@{s11-0.06});
   tl.fromTo('#s11R',{xPercent:100},{xPercent:0,duration:0.6,ease:E},@{s11-0.06});
   tl.fromTo('#s11line',{scaleY:0},{scaleY:1,duration:0.5,ease:E},@{s11+0.24});

@@ -34,7 +34,7 @@
   CHAP(0,'01 · 钩子');
   const plane=document.getElementById('s1plane');
   for(let i=0;i<576;i++){const d=document.createElement('i'); d.className='pt'+(((i*37)%100)<25?' q':''); plane.appendChild(d);}
-  host('stage',@{s1a+0.29},@{s1a+0.64});
+  host('stage',@{s1a+0.29},0.8);
   tl.fromTo('#s1plane',{rotationX:64,rotationZ:-18,z:-900,y:260},{rotationX:58,rotationZ:-8,z:120,y:40,duration:6.4,ease:'power2.out'},0);
   tl.fromTo('#s1plane i',{opacity:0},{opacity:1,duration:0.25,stagger:{grid:[24,24],from:'center',amount:0.7}},0);
   tl.to('#s1plane i',{backgroundColor:'#2F6BFF',duration:0.2,stagger:{grid:[24,24],from:'center',amount:0.6}},@{s1a+0.09});
@@ -44,7 +44,7 @@
   tl.to('#s1scan',{opacity:0,duration:0.1},@{s1a+0.82});
   tl.set('#s1scan',{opacity:0},@{s1a+0.94});
   // counter flash
-  tl.fromTo('#s1cnt',{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:E},@{s1a+0.04}); COUNT('s1n',60000,@{s1a+0.04},@{s1a+0.59});
+  tl.fromTo('#s1cnt',{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:E},@{s1a+0.04}); COUNT('s1n',60000,@{s1a+0.04},0.75);
   tl.to('#s1cnt',{opacity:0,y:-30,duration:0.2},@{s1a+0.72});
   tl.set('#s1cnt',{opacity:0},@{s1a+0.94});
   // logo: four squares fly in from 3D and lock
@@ -59,7 +59,7 @@
   tl.fromTo('#s1gr',{opacity:0,x:0},{opacity:0.9,x:-10,duration:0.05,repeat:5,yoyo:true},@{s1a+0.12});
   tl.fromTo('#s1gb',{opacity:0,x:0},{opacity:0.9,x:12,duration:0.05,repeat:5,yoyo:true},@{s1a+0.14});
   tl.set(['#s1gr','#s1gb'],{opacity:0},@{s1a+0.46});
-  OUT('#s1h1',@{s1a+0.79},@{s1a-0.04});
+  OUT('#s1h1',@{s1a+0.79},0.12);
   tl.fromTo('#s1h2',{opacity:0,y:40},{opacity:1,y:0,duration:0.4,ease:E},@{s1a+0.96});
   // mail + stamp slam with camera shake
   tl.fromTo('#s1mail',{opacity:0,rotationY:-35,rotationX:10,x:120,z:-200,transformPerspective:1800},{opacity:1,rotationY:0,rotationX:0,x:0,z:0,duration:0.7,ease:E},@{s1a+0.89});
@@ -69,6 +69,6 @@
   tl.set('#s1cam',{x:0,y:0},@{s1b+0.27});
   tl.to('#s1mail',{scale:1.02,duration:1.4,ease:'none'},@{s1b+0.12});
   tl.to(['#s1mail','#s1stamp'],{opacity:0,y:-60,duration:0.4,ease:'power2.in'},@{s1c-0.08});
-  OUT('#s1h2',@{s1c+0.02},@{s1a+0.04});
+  OUT('#s1h2',@{s1c+0.02},0.2);
   tl.fromTo('#s1c1',{opacity:0,rotationY:90,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.55,ease:'back.out(1.4)'},@{s1c+0.22});
   tl.fromTo('#s1c2',{opacity:0,rotationY:90,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.55,ease:'back.out(1.4)'},@{s1c+0.52});

@@ -12,7 +12,7 @@
 <!-- js -->
   // 2 news
   CHAP(@{s2+0.03},'02 · 新闻'); MODE('light',@{s2-0.12}); SWEEP(@{s2+0.03});
-  host('right',@{s2-0.2},@{s1a+0.54});
+  host('right',@{s2-0.2},0.7);
   tl.fromTo('#s2cn',{opacity:0,rotationY:-28,rotationX:8,x:-120,transformPerspective:1600},{opacity:1,rotationY:0,rotationX:0,x:0,duration:0.9,ease:E},@{s2+0.05});
   tl.to('#s2cn',{scale:1.03,duration:2.9,ease:'none'},@{s2+1});
   tl.fromTo('#s2tc',{opacity:0,x:200,rotation:4},{opacity:0.85,x:60,rotation:3,duration:0.8,ease:E},@{s2a+0.04});

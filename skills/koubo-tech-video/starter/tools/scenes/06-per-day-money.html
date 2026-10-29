@@ -17,9 +17,9 @@
   CHAP(@{s6+0.04},'06 · 每天净赚'); MODE('dark',@{s6-0.11}); SWEEP(@{s6+0.04});
   const notes=document.getElementById('s6notes');
   for(let i=0;i<14;i++){const n=document.createElement('i'); n.className='note'; n.style.left=(40+(i%7)*135)+'px'; n.style.top=(170-Math.floor(i/7)*64)+'px'; notes.appendChild(n);}
-  host('big',@{s6-0.16},@{s1a+0.54});
+  host('big',@{s6-0.16},0.7);
   IN('#s6k',@{s6+0.09},{y:15});
-  IN('#s6usd',@{s6+1.14},{y:40}); COUNT('s6cnt',370000000,@{s6+1.24},@{s1a+1.44});
+  IN('#s6usd',@{s6+1.14},{y:40}); COUNT('s6cnt',370000000,@{s6+1.24},1.6);
   tl.fromTo('#s6arc',{attr:{'stroke-dashoffset':603}},{attr:{'stroke-dashoffset':0},duration:4.5,ease:'none'},@{s6+1.24});
   IN('#s6ring',@{s6+1.19},{s:0.6});
   tl.fromTo('#s6eq',{opacity:0,x:-60},{opacity:1,x:0,duration:0.5,ease:E},@{s6a+0.02});
