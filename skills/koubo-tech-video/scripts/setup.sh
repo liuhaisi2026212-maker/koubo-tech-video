@@ -19,8 +19,8 @@ get() { curl -sSL --fail -o "$2" "$1" && echo "ok  $(basename "$2")"; }
 get https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js "$DEST/assets/gsap.min.js"
 get https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js "$DEST/assets/three/three.module.js"
 get https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.core.js "$DEST/assets/three/three.core.js"
-mkdir -p "$DEST/assets/three/addons/postprocessing" "$DEST/assets/three/addons/shaders"
-for f in postprocessing/EffectComposer.js postprocessing/RenderPass.js postprocessing/UnrealBloomPass.js postprocessing/OutputPass.js postprocessing/ShaderPass.js postprocessing/MaskPass.js postprocessing/Pass.js shaders/CopyShader.js shaders/LuminosityHighPassShader.js shaders/OutputShader.js; do
+mkdir -p "$DEST/assets/three/addons/postprocessing" "$DEST/assets/three/addons/shaders" "$DEST/assets/three/addons/objects" "$DEST/assets/three/addons/environments"
+for f in postprocessing/EffectComposer.js postprocessing/RenderPass.js postprocessing/UnrealBloomPass.js postprocessing/OutputPass.js postprocessing/ShaderPass.js postprocessing/MaskPass.js postprocessing/Pass.js shaders/CopyShader.js shaders/LuminosityHighPassShader.js shaders/OutputShader.js postprocessing/BokehPass.js shaders/BokehShader.js objects/Reflector.js environments/RoomEnvironment.js; do
   get "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/$f" "$DEST/assets/three/addons/$f"
 done
 F=https://raw.githubusercontent.com/google/fonts/main/ofl

@@ -11,7 +11,14 @@
 | [Anton](https://fonts.google.com/specimen/Anton) | 大数字 | SIL Open Font License 1.1 |
 | [Geist / Geist Mono](https://github.com/vercel/geist-font) | 英文和标签 | SIL Open Font License 1.1 |
 
+## 嵌入示例模板的代码
+
+`skills/koubo-tech-video/examples/microsoft-v14/template.tpl` 里嵌了 [HyperFrames](https://github.com/heygen-com/hyperframes) 官方组件库的两段脚本：`motion-blur`（运动模糊）和 `extended-keyframe`（缓动曲线），许可为 Apache-2.0，原注释保留在模板里。
+
 ## 思路参考（只学思路，没有复制代码和画面）
+
+- [FredTalk](https://github.com/njrhts2kvv-star/FredTalk)（MIT）：逐句先想“观众要看懂什么变化”、真实素材当证据、段与段用同一个对象交接。只学了方法，没有使用其代码和画面。
+- MotionAIVideo 收录的 Opus 动效视频：变形接力、超大字等审美规律，经对比测试后采纳。
 
 - 阿杜Next（MotionGit）公开的口播模板演示：人物放在带标签的镜头框里、每屏一句话加一张图解、章节号和进度条的“节目感”。模板代码为 MIT 许可，本项目没有使用其代码。
 - [video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) 的动效画廊：新闻卡划重点、点阵比例、数字滚动等动效类别的命名思路。该项目为非商用许可，本项目没有使用其代码。
