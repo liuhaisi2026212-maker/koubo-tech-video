@@ -1,0 +1,183 @@
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="117.8" data-fps="60">
+<div id="world">
+  <canvas id="bg3d" width="1920" height="1080"></canvas>
+  <div id="vig"></div>
+  <div id="fxWarm" class="fxbg nofade" style="background:radial-gradient(circle at 45% 55%, #FFE45C 0%, #FF9EC4 55%, #FF5FA2 100%);"><div id="varRays" style="position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.35) 0deg 7deg, rgba(255,255,255,0) 7deg 16deg);"></div></div>
+  <div id="fxSynth" class="fxbg nofade" style="background:linear-gradient(#12002B 0%, #5B0A6E 38%, #FF2F8F 56%, #12002B 56.2%);">
+    <div id="synSun" style="position:absolute;left:330px;top:260px;width:440px;height:440px;border-radius:50%;background:linear-gradient(#FFE45C,#FF7A3D 55%,#FF2FD0);-webkit-mask:linear-gradient(#000 0 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 68%, #000 68% 74%, transparent 74% 81%, #000 81% 86%, transparent 86%);mask:linear-gradient(#000 0 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 68%, #000 68% 74%, transparent 74% 81%, #000 81% 86%, transparent 86%);box-shadow:0 0 120px rgba(255,80,180,.6);"></div>
+    <div style="position:absolute;left:-600px;right:-600px;top:605px;height:900px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 0;overflow:hidden;">
+      <div id="synGrid" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,47,208,.95) 3px, transparent 3px),linear-gradient(90deg, rgba(255,47,208,.95) 3px, transparent 3px);background-size:80px 80px;filter:drop-shadow(0 0 8px #FF2FD0);"></div></div>
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px);"></div>
+    <div id="synPlay" style="position:absolute;left:84px;top:110px;font-family:GeistMono;font-weight:700;font-size:44px;color:#fff;text-shadow:-3px 0 #3FF7FF,3px 0 #FF2F6E;">PLAY ▶</div>
+    <div id="synTitle" style="position:absolute;left:70px;top:420px;width:1000px;text-align:center;font-weight:900;font-style:italic;font-size:150px;line-height:1;transform:skewX(-8deg);white-space:nowrap;background:linear-gradient(#FFFFFF 0%,#9FE6FF 42%,#1B1440 50%,#FFB3E6 58%,#FF5FA2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #2A0B4A;filter:drop-shadow(0 0 24px rgba(255,47,208,.8)) drop-shadow(-4px 0 0 rgba(63,247,255,.7)) drop-shadow(4px 0 0 rgba(255,47,110,.7));">指数时间假设</div>
+    <div id="synSign" style="position:absolute;left:560px;top:600px;font-family:Geist;font-weight:800;font-style:italic;font-size:64px;color:#3FF7FF;text-shadow:0 0 8px #3FF7FF,0 0 30px #3FF7FF;transform:rotate(-8deg);">scary name!</div>
+  </div>
+  <div id="fxKraft" class="fxbg nofade" style="background:radial-gradient(circle at 40% 40%, #D7B68A, #B88E5E 80%);"></div>
+  <div id="fxQ" class="fxbg"><div class="fxpat" id="fxQPat"></div></div>
+  <div id="hostbgw"><video id="hostbg" class="clip" src="assets/host.mp4" muted playsinline data-start="0" data-duration="117.8" data-track-index="4"></video></div>
+  <audio id="vo" src="assets/vo.m4a" data-start="0" data-duration="117.8" data-track-index="9" data-volume="1"></audio>
+
+  <div id="floorGlow"></div>
+  <div id="hostwrap"><div id="glow"></div><div id="frame"><video id="host" class="clip" src="assets/host.mp4" muted playsinline data-start="0" data-duration="117.8" data-track-index="3"></video></div>
+    <svg id="edge" viewBox="0 0 1092 1932"><rect id="edgeR" x="6" y="6" width="1080" height="1920" rx="42" ry="42" pathLength="1000"/></svg><div id="ring"></div></div>
+
+  <!-- 0.0 七道世纪难题 / 6.7 都跟它有关 / 101 回到卡牌阵 -->
+  <div class="scene" id="sc1">
+    <div class="ttl" id="c1t" style="left:80px;top:120px;font-size:84px;"><span class="gold">7</span> 道世纪难题</div>
+    <div class="sub2" id="c1s" style="left:84px;top:232px;">每道悬赏 <span class="gold" style="font-family:Geist;font-weight:800;">$1,000,000</span></div>
+    <div class="sub2" id="c1one" style="left:84px;top:690px;font-size:44px;color:var(--ink);opacity:0;">只解出来 <span class="ok" style="font-family:Geist;font-weight:800;font-size:60px;">1</span> 道</div>
+    <svg class="big" id="city" style="opacity:0"></svg><svg class="big" id="c1lines"></svg>
+    <div id="cards"></div>
+    <div class="ico" id="ic0" style="left:250px;top:170px;"><svg viewBox="0 0 80 80"><path d="M24 36 V24 a16 16 0 0 1 32 0 V36" fill="none" stroke="#CFE0FF" stroke-width="7"/><rect x="14" y="34" width="52" height="38" rx="8" fill="#4D8DFF"/><circle cx="40" cy="50" r="5" fill="#0A0E18"/></svg><b>密码</b></div>
+    <div class="ico" id="ic1" style="left:250px;top:720px;"><svg viewBox="0 0 80 80"><path d="M6 30 L40 8 L74 30 Z" fill="#4D8DFF"/><rect x="14" y="34" width="9" height="26" fill="#CFE0FF"/><rect x="35" y="34" width="9" height="26" fill="#CFE0FF"/><rect x="56" y="34" width="9" height="26" fill="#CFE0FF"/><rect x="8" y="62" width="64" height="9" fill="#4D8DFF"/></svg><b>银行</b></div>
+    <div class="ico" id="ic2" style="left:1090px;top:170px;"><svg viewBox="0 0 80 80"><path d="M40 6 L68 16 V38 C68 56 56 68 40 74 C24 68 12 56 12 38 V16 Z" fill="#4D8DFF"/><path d="M28 40 L37 49 L54 30" fill="none" stroke="#fff" stroke-width="6"/></svg><b>国防</b></div>
+    <div class="ico" id="ic3" style="left:1090px;top:720px;"><svg viewBox="0 0 80 80"><rect x="8" y="54" width="30" height="16" fill="#4D8DFF"/><rect x="42" y="54" width="30" height="16" fill="#4D8DFF"/><rect x="24" y="34" width="32" height="16" fill="#CFE0FF"/><rect x="8" y="34" width="12" height="16" fill="#4D8DFF"/><rect x="60" y="34" width="12" height="16" fill="#4D8DFF"/><rect x="18" y="14" width="44" height="16" fill="#4D8DFF"/></svg><b>地基</b></div>
+    <div class="tag" id="ethChip" style="left:640px;top:740px;font-size:40px;padding:16px 28px;background:rgba(var(--acc-rgb),.12);border:2.5px solid var(--acc);color:#EEF4FF;">ETH 指数时间假设 <em style="color:#8FB8FF;font-size:32px;">· OpenAI 称已推翻</em></div>
+    <div class="tag r" id="noAns" style="left:140px;top:740px;font-size:44px;">P vs NP：仍然没有答案</div>
+  </div>
+
+  <!-- 11.7 两个问题 -->
+  <div class="scene" id="sc3">
+    <div class="qcard glass" id="q1" style="top:300px;"><i>?</i><b>这道难题到底是什么</b></div>
+    <div class="qcard glass" id="q2" style="top:560px;"><i>?</i><b>OpenAI 到底解决了什么</b></div>
+  </div>
+
+  <!-- 14.6 约会聚餐也能聊 -->
+  <div class="scene" id="sc4">
+    <div id="varBoard" style="position:absolute;left:90px;top:96px;display:flex;align-items:center;gap:0;transform:rotate(-4deg);">
+      <span style="padding:12px 30px;border-radius:99px;background:#FFE45C;border:6px solid #1543B8;font-weight:900;font-size:48px;color:#1543B8;">小白课堂</span>
+      <span style="margin-left:-14px;padding:8px 20px;border-radius:99px;background:#FF4FA0;border:5px solid #1543B8;font-weight:900;font-size:32px;color:#fff;">第 1 课</span></div>
+    <div id="varTitle" class="fancy" style="left:100px;top:200px;font-size:96px;">也能听懂！</div>
+    <div id="varBig" class="fancy" style="left:200px;top:400px;font-size:150px;transform:rotate(-6deg);opacity:0;">头头是道！</div>
+    <div id="dinner">
+      <div class="guy stk2" id="g1" style="left:120px;"><svg viewBox="0 0 220 300" width="220" height="300"><circle cx="110" cy="80" r="62" fill="#CFE0FF"/><circle cx="90" cy="76" r="7" fill="#0A0E18"/><circle cx="132" cy="76" r="7" fill="#0A0E18"/><path d="M92 104 Q112 122 132 104" stroke="#0A0E18" stroke-width="6" fill="none"/><path d="M20 300 C20 190 60 160 110 160 C160 160 200 190 200 300 Z" fill="#4D8DFF"/></svg></div>
+      <div class="guy stk2" id="g2" style="left:620px;"><svg viewBox="0 0 220 300" width="220" height="300"><circle cx="110" cy="80" r="62" fill="#FFD9C2"/><text x="88" y="88" font-size="34" text-anchor="middle" fill="#FFC04D">★</text><text x="132" y="88" font-size="34" text-anchor="middle" fill="#FFC04D">★</text><ellipse cx="110" cy="112" rx="16" ry="12" fill="#0A0E18"/><path d="M20 300 C20 190 60 160 110 160 C160 160 200 190 200 300 Z" fill="#FF7A9A"/></svg></div>
+      <div class="tablet"></div><div class="tleg" style="left:200px;"></div><div class="tleg" style="left:740px;"></div>
+      <div class="bub" id="bub1" style="left:40px;top:90px;">P 到底等不等于 NP？</div>
+      <div id="bub2" style="position:absolute;left:560px;top:30px;width:300px;height:240px;opacity:0;"><div style="position:absolute;inset:0;background:#FF4FA0;clip-path:polygon(50% 0,61% 28%,92% 12%,76% 42%,100% 58%,70% 66%,80% 100%,52% 76%,26% 100%,30% 68%,0 60%,24% 42%,8% 12%,38% 28%);"></div><div style="position:absolute;inset:26px;background:#FFE45C;clip-path:polygon(50% 0,61% 28%,92% 12%,76% 42%,100% 58%,70% 66%,80% 100%,52% 76%,26% 100%,30% 68%,0 60%,24% 42%,8% 12%,38% 28%);"></div><div class="fancy" style="left:70px;top:70px;font-size:80px;transform:rotate(-10deg);">哇！</div></div>
+      <div class="spark" id="sp1" style="left:860px;top:220px;">✦</div><div class="spark" id="sp2" style="left:580px;top:260px;">✦</div><div class="spark" id="sp3" style="left:900px;top:380px;font-size:40px;">✦</div>
+    </div>
+  </div>
+
+  <!-- 24.5 一把锁 -->
+  <div class="scene" id="sc6">
+    <div class="ttl" id="l6t" style="left:100px;top:90px;font-size:56px;">拿一把<span class="a">密码锁</span>举例</div>
+    <div id="lockW"><div id="lockGlow"></div><div id="shk"></div><div id="body"><div id="digits"><b id="lk0">0</b><b id="lk1">0</b><b id="lk2">0</b><b id="lk3">0</b></div></div><div id="slipN">3815</div></div>
+    <div class="tag g" id="tagFast" style="left:760px;top:380px;"><span style="font-size:70px;">✓</span>检查答案：<em class="ok" style="font-size:80px;">1 秒</em></div>
+    <div id="hud6" style="position:absolute;left:740px;top:160px;width:780px;height:790px;opacity:0;">
+      <i class="hc" style="left:0;top:0;border-width:4px 0 0 4px;"></i><i class="hc" style="right:0;top:0;border-width:4px 4px 0 0;"></i><i class="hc" style="left:0;bottom:0;border-width:0 0 4px 4px;"></i><i class="hc" style="right:0;bottom:0;border-width:0 4px 4px 0;"></i>
+      <div class="hlab" style="left:200px;top:-22px;">BRUTE FORCE · 一个一个试</div>
+      <div id="triesN" style="left:30px;top:40px;">已经试了 <b id="tryCount">0</b> 次</div>
+      <div class="hmono" style="right:30px;top:48px;">4 位密码 = <b style="color:#EEF1F6;">10,000</b> 种可能</div>
+      <div class="hmono" style="left:30px;bottom:72px;">每个点 = 一个可能的密码　<span style="color:#FF9A8C;">● 试过不对</span></div>
+      <div style="position:absolute;left:30px;right:30px;bottom:36px;height:10px;border-radius:5px;background:#1A2030;"><div id="hbar" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:5px;background:#FF4A36;transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(255,74,54,.8);"></div></div>
+      <div id="hpct" class="hmono" style="right:30px;bottom:60px;color:#FF9A8C;">0.0%</div>
+    </div>
+    <div class="tag r" id="tagLong" style="left:120px;top:890px;font-size:48px;">自己找答案：<em style="color:#FF9A8C;font-size:70px;">很久</em></div>
+    <div id="clock" style="left:610px;top:880px;opacity:0;width:120px;height:120px;"><div id="hand"></div></div>
+  </div>
+
+  <!-- 37.8 P / NP -->
+  <div class="scene" id="sc7">
+    <div class="ttl" style="left:100px;top:80px;font-size:52px;">简单说</div>
+    <div class="pn glass" id="pnP" style="left:90px;"><div class="L a">P</div>
+      <svg viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="#4D8DFF" stroke-width="8"/><path d="M61 61 L86 86" stroke="#4D8DFF" stroke-width="10" stroke-linecap="round"/><text x="42" y="52" font-family="Geist" font-weight="800" font-size="26" text-anchor="middle" fill="#CFE0FF">?</text></svg>
+      <div class="t1">自己找答案</div><div class="t2">也很快</div></div>
+    <div class="pn glass" id="pnNP" style="left:630px;"><div class="L">NP</div>
+      <svg viewBox="0 0 100 100"><rect x="14" y="18" width="56" height="70" rx="6" fill="#F6F3EC" transform="rotate(-8 42 53)"/><path d="M50 60 L64 74 L92 40" fill="none" stroke="#3DDC97" stroke-width="10" stroke-linecap="round"/></svg>
+      <div class="t1">别人给你答案</div><div class="t2">你检查得很快</div></div>
+  </div>
+
+  <!-- 44.8 圆圈图 -->
+  <div class="scene" id="sc8">
+    <div class="ttl" style="left:100px;top:80px;font-size:52px;">P vs NP 问的是</div>
+    <svg class="big" id="venn"><circle id="vNP" cx="560" cy="590" r="330" fill="rgba(142,166,216,.08)" stroke="#8EA6D8" stroke-width="4"/>
+      <circle id="vP" cx="560" cy="700" r="130" fill="rgba(77,141,255,.25)" stroke="#4D8DFF" stroke-width="5" style="filter:drop-shadow(0 0 20px rgba(77,141,255,.8))"/></svg>
+    <div class="vl" id="vlNP" style="left:380px;top:300px;font-size:42px;color:#CFE0FF;">NP：答案<span class="a">容易检查</span></div>
+    <div class="vl" id="vlP" style="left:470px;top:675px;font-size:40px;color:#fff;">P：<span>容易找到</span></div>
+    <div class="vl" id="vq" style="left:880px;top:420px;font-family:Geist;font-size:220px;color:var(--acc);text-shadow:0 0 40px rgba(77,141,255,.8);opacity:0;">?</div>
+    <div class="opt glass" id="opt1" style="top:520px;"><b>P ≠ NP</b><span>有的题，查得快、找不快</span></div>
+    <div class="opt glass" id="opt2" style="top:720px;"><b>P = NP</b><span>查得快的，也都找得快</span></div>
+  </div>
+
+  <!-- 52.4 ETH 卡 -->
+  <div class="scene" id="sc9">
+    <div class="glass" id="cPNP" style="position:absolute;left:120px;top:330px;width:420px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="font-family:Geist;font-weight:800;font-size:96px;color:var(--ink);">P vs NP</div><div style="font-size:34px;color:var(--dim);font-weight:700;margin-top:16px;">世纪难题本身</div></div>
+    <div class="glass" id="cETH" style="position:absolute;left:640px;top:270px;width:760px;height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:rgba(77,141,255,.9);box-shadow:0 0 80px rgba(77,141,255,.4);">
+      <div style="font-family:GeistMono;font-size:28px;letter-spacing:8px;color:var(--acc);">ANOTHER LEVEL</div>
+      <div id="ethName" style="font-weight:900;font-size:120px;color:var(--ink);margin-top:20px;white-space:nowrap;">指数时间假设</div>
+      <div style="font-family:Geist;font-weight:800;font-size:60px;color:var(--acc);margin-top:10px;">ETH</div></div>
+  </div>
+
+  <!-- 58.5 规模越大计算量涨得越快 / 69.3 AI 曲线 -->
+  <div class="scene" id="sc10">
+    <div class="ttl" id="chT" style="left:110px;top:70px;font-size:58px;">说白了：题目越大，<span class="w">计算量暴涨</span></div>
+    <svg class="big" id="chart"></svg>
+    <div class="tag r" id="stampETH" style="left:260px;top:190px;font-size:46px;transform:rotate(-6deg);">ETH 假设：<em>被推翻</em><span style="font-size:28px;color:#FFB4A8;">（OpenAI 称）</span></div>
+    <div class="tag" id="gapTag" style="left:280px;top:330px;font-size:40px;background:rgba(var(--acc-rgb),.12);border:2.5px solid var(--acc);color:#EEF4FF;">更快 = 比原来以为的快</div>
+    <div class="tag" id="stillTag" style="left:280px;top:450px;font-size:40px;background:rgba(var(--warn-rgb),.1);border:2.5px solid var(--warn);color:#FFF1EE;">但还是往上冲</div>
+  </div>
+
+  <!-- 62.3 钥匙和锁 -->
+  <div class="scene" id="sc11">
+    <div class="ttl" id="kT1" style="left:110px;top:80px;font-size:58px;">1 把钥匙开 1 把锁：<span class="ok">简单</span></div>
+    <div class="ttl" id="kT2" style="left:110px;top:80px;font-size:58px;opacity:0;"><span class="a">1000</span> 把钥匙 × <span class="a">1000</span> 把锁：谁配谁？</div>
+    <svg class="big" id="keys"></svg>
+  </div>
+
+  <!-- 76.3 不等于 -->
+  <div class="scene" id="sc12">
+    <div class="ttl" style="left:100px;top:110px;font-size:52px;">更快，<span class="w">不等于</span></div>
+    <div class="ttl" id="ne1" style="left:120px;top:300px;font-size:78px;">所有难题都能轻松解<div class="hit" id="hit1"></div></div>
+    <div class="ttl" id="ne2" style="left:120px;top:470px;font-size:78px;">密码现在就能破解<div class="hit" id="hit2"></div></div>
+    <div class="mlock" id="ml0" style="left:780px;top:640px;"><div class="sh"></div><div class="bd">🔒</div></div>
+    <div id="hammer" style="position:absolute;left:960px;top:540px;width:60px;height:220px;transform-origin:50% 100%;opacity:0;"><div style="position:absolute;left:24px;top:60px;width:14px;height:160px;background:#B89B6E;border-radius:6px;"></div><div style="position:absolute;left:-20px;top:20px;width:100px;height:56px;background:#8EA6D8;border-radius:10px;"></div></div>
+    <div class="tag g" id="safe" style="left:280px;top:700px;font-size:44px;">锁：纹丝不动</div>
+  </div>
+
+  <!-- 80.5 多米诺 -->
+  <div class="scene" id="sc13">
+    <div class="ttl" style="left:100px;top:80px;font-size:52px;">它和 P vs NP 的关系</div>
+    <div class="floor" style="left:100px;top:880px;width:1300px;"></div>
+    <div class="tag g" id="rule1" style="left:110px;top:200px;font-size:46px;">证明 P = NP → ETH 就倒</div>
+    <div class="tag r" id="rule2" style="left:110px;top:310px;font-size:46px;">推翻 ETH ↛ <span style="text-decoration:underline;">不代表</span> P = NP</div>
+  </div>
+
+  <!-- 93.2 密码安全 -->
+  <div class="scene" id="sc14">
+    <div class="ttl" style="left:100px;top:80px;font-size:52px;">为什么扯到<span class="a">密码安全</span></div>
+    <div class="tag" id="ifTag" style="left:100px;top:180px;font-size:44px;border:3px dashed #FFC04D;color:#FFE3A6;">假如 P = NP 真的成立</div>
+    <div class="mlock" id="ml1" style="left:150px;top:420px;"><div class="sh"></div><div class="bd">银行</div><div class="ev">需重新评估</div></div>
+    <div class="mlock" id="ml2" style="left:450px;top:420px;"><div class="sh"></div><div class="bd">通信</div><div class="ev">需重新评估</div></div>
+    <div class="mlock" id="ml3" style="left:750px;top:420px;"><div class="sh"></div><div class="bd">钱包</div><div class="ev">需重新评估</div></div>
+    <div class="sub2" id="relyT" style="left:150px;top:760px;font-size:40px;color:var(--ink);opacity:0;">这些锁靠的是：<span class="a">“找答案很难”</span></div>
+  </div>
+
+  <!-- 109.1 三个词（科普贴纸） -->
+  <div class="scene" id="sc16">
+    <div style="position:absolute;inset:0;background-color:#E9EEF2;background-image:radial-gradient(rgba(37,49,61,.14) 2px, transparent 2.5px);background-size:28px 28px;"></div>
+    <div id="s16t" style="position:absolute;left:100px;top:110px;font-weight:900;font-size:84px;color:#25313D;white-space:nowrap;">三个词，<span style="box-shadow:inset 0 -18px 0 #FF5A36;">一次分清</span></div>
+    <div id="s16e" style="position:absolute;left:104px;top:220px;font-family:Geist;font-weight:700;font-size:24px;letter-spacing:10px;color:#5E6D7B;">P · NP · ETH — COMPLEXITY 101</div>
+    <div class="rc" id="rc1" style="left:100px;"><div class="sk" style="transform:rotate(-4deg);"><div class="L">P</div><div class="t1">找答案<u>快</u></div><div class="t2">自己就能找到</div></div></div>
+    <div class="rc" id="rc2" style="left:540px;"><div class="sk" style="transform:rotate(3deg);"><div class="L" style="color:#3A86FF;">NP</div><div class="t1">查答案<u>快</u></div><div class="t2">给你答案能验证</div></div></div>
+    <div class="rc" id="rc3" style="left:980px;"><div class="sk" style="transform:rotate(-2deg);"><div class="L" style="color:#FF5A36;">ETH</div><div class="t1">题越大越<u>慢</u></div><div class="t2">OpenAI 称推翻的是它</div></div></div>
+  </div>
+
+  <!-- 113.7 营销号（拼贴） -->
+  <div class="scene" id="sc17">
+    <div class="clip2" id="cp1" style="left:90px;top:120px;width:620px;transform:rotate(-4deg);"><small>某营销号 · 10万+</small><b><em>震惊！</em>AI 破解世纪难题</b><i class="tape" style="left:40px;"></i></div>
+    <div class="clip2" id="cp2" style="left:430px;top:360px;width:600px;transform:rotate(3deg);"><small>某某科技 · 头条</small><b>P = NP 被证明了！</b><i class="tape" style="right:40px;"></i></div>
+    <div class="clip2" id="cp3" style="left:120px;top:560px;width:640px;transform:rotate(-2deg);"><small>转发 5.6 万</small><b>全世界密码<em>全部失效</em></b><i class="tape" style="left:260px;"></i></div>
+    <svg class="big"><ellipse id="mark" cx="560" cy="470" rx="470" ry="380" fill="none" stroke="#D7262C" stroke-width="12" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" transform="rotate(-6 560 470)"/></svg>
+    <div id="stampF" style="position:absolute;left:600px;top:430px;opacity:0;"><span class="stamp" style="font-size:130px;transform:rotate(-12deg);display:inline-block;background:rgba(255,255,255,.75);">夸大</span></div>
+    <div id="ransom" style="position:absolute;left:110px;top:900px;display:flex;gap:8px;"></div>
+  </div>
+
+  <div class="gt" id="gtPNP"><div class="row" id="gp1">P = NP ? P ≠ NP ? P = NP ?</div><div class="row hot" id="gp2" style="font-family:Geist;font-size:340px;">P <span id="eqs" style="color:#4D8DFF;text-shadow:0 0 60px rgba(77,141,255,.7);">=</span> NP <span style="color:#4D8DFF;">?</span></div><div class="row" id="gp3">P ≠ NP ? P = NP ? P ≠ NP ?</div></div>
+  <div id="flash"></div>
+</div>
+  <div id="chap" class="hud">// 01 — 钩子</div>
+  <div id="brand" class="hud"><i></i>柳爷不迷糊</div>
+  <div id="tc" class="hud">00:00:00</div>
+</div>
