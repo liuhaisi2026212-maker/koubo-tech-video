@@ -10,6 +10,9 @@
 | [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | 中文标题 | SIL Open Font License 1.1 |
 | [Anton](https://fonts.google.com/specimen/Anton) | 大数字 | SIL Open Font License 1.1 |
 | [Geist / Geist Mono](https://github.com/vercel/geist-font) | 英文和标签 | SIL Open Font License 1.1 |
+| [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)（Vincent Wei） | 镜头库引用它的镜头卡名称和分类；`setup_remotion.sh` 在用户工程里下载它的卡片和参考代码；审美准则借鉴了几条。本仓库不内嵌它的代码 | Apache License 2.0 |
+| [Remotion](https://www.remotion.dev/) | 单个镜头的渲染（用户工程里安装） | Remotion License：个人和 3 人以下公司免费，更大的公司需购买授权 |
+| [Openverse](https://openverse.org/) | `sfx_find.py` 搜 CC0 / CC BY 音效；每个音效的作者和许可记进工程的 `assets/sfx/SOURCES.md` | 按每个音效自己的许可 |
 | [霞鹜漫黑 LXGW Marker Gothic](https://github.com/lxgw/LxgwMarkerGothic) | 拼贴版的勒索信字和手写字（示例引用，不随仓库分发） | SIL Open Font License 1.1 |
 | [马善政 Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng)、[站酷小薇 ZCOOL XiaoWei](https://fonts.google.com/specimen/ZCOOL+XiaoWei) | 风格静图里的剪纸、皮影标题（示例引用，不随仓库分发） | SIL Open Font License 1.1 |
 
