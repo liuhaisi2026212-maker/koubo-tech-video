@@ -18,6 +18,7 @@
 - `python3 scripts/sfx_find.py search "rubber stamp"`：在 Openverse 里搜 CC0 和 CC BY 的音效（它收录了 Freesound、Wikimedia 等），不用账号。用具体的声源去搜：`paper slap`、`rubber stamp`、`marker pen writing`、`card deal`、`tape rip`、`page turn`。
 - `python3 scripts/sfx_find.py get <工程> <id> <名字>`：下载到 `assets/sfx/<名字>.mp3`，来源、作者、许可自动记进 `assets/sfx/SOURCES.md`。CC BY 的要在发布说明里署名。
 - Openverse 有时会超时，脚本会重试；还不行就换个说法再搜，或者隔一会儿再试。
+- **下载后一定要听**：标题不等于内容。比如搜 rubber stamp 曾经排第一的是有人念 “rubber stamp” 这个词的录音（这类已在脚本里过滤），也可能是太长、底噪大或者声源不对。文件格式按实际内容保存（mp3、wav、ogg、flac），HyperFrames 都能放。
 - 想用 Freesound 的完整搜索，需要创作者自己注册账号、申请密钥，AI 不代为注册。
 - HyperFrames 自带的小音效库（`media-use` 里的 whoosh、impact、click 等）可以补转场声，但没有纸、章这类拟音。
 

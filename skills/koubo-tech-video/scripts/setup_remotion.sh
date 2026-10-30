@@ -8,10 +8,12 @@ set -euo pipefail
 P="${1:?usage: setup_remotion.sh <project-dir>}"
 R="$P/remotion"
 mkdir -p "$R/src/shots" "$R/src/_fixtures" "$P/assets/shots"
-# the shot cards and their reference code (Apache-2.0)
+# the shot cards and their reference code (Apache-2.0), pinned to the commit the shot library was checked against
+SHOTCRAFT_COMMIT=1266a3ec4831289c4d893d42dd5102723658039a
 if [ ! -d "$R/shotcraft" ]; then
-  git clone -q --depth 1 https://github.com/Vincentwei1021/video-shotcraft.git "$R/shotcraft" \
-    || git clone -q --depth 1 https://atomgit.com/VincentWei/video-shotcraft.git "$R/shotcraft"
+  git clone -q https://github.com/Vincentwei1021/video-shotcraft.git "$R/shotcraft" \
+    || git clone -q https://atomgit.com/VincentWei/video-shotcraft.git "$R/shotcraft"
+  git -C "$R/shotcraft" checkout -q "$SHOTCRAFT_COMMIT"
 fi
 cp "$R"/shotcraft/demos/_fixtures/*.tsx "$R/src/_fixtures/"
 cat > "$R/package.json" <<'JSON'
@@ -20,11 +22,15 @@ cat > "$R/package.json" <<'JSON'
   "devDependencies": { "@types/react": "19.2.17", "typescript": "6.0.3" } }
 JSON
 cp "$R/shotcraft/template/tsconfig.json" "$R/" 2>/dev/null || true
+# exact dependency tree that was tested (npm ci installs exactly this)
+cp "$(dirname "$0")/remotion-package-lock.json" "$R/package-lock.json"
 printf "import { registerRoot } from 'remotion';\nimport { Root } from './Root';\nregisterRoot(Root);\n" > "$R/src/index.ts"
 [ -f "$R/src/Root.tsx" ] || cat > "$R/src/Root.tsx" <<'TSX'
 import React from 'react';
 import { Composition } from 'remotion';
-// Register one Composition per shot. Size it to the area it fills in the film:
+// Register one Composition per shot. The cards are tuned at 30 fps (their *_DURATION constants count
+// 30 fps frames): keep fps={30}; the 60 fps film plays the shot fine. For true 60 fps, double every frame count.
+// Size it to the area it fills in the film:
 // left page 1180x1020 when the presenter stays on the right, 1920x1080 for a full-screen moment.
 // import { TextColumnConverge, TEXT_COLUMN_CONVERGE_DURATION } from './shots/TextColumnConverge';
 export const Root: React.FC = () => (
@@ -43,11 +49,14 @@ cd "$(dirname "$0")"
 ID="${1:?usage: render.sh <CompositionId>}"
 B=$(ls -d "$HOME"/.cache/hyperframes/chrome/chrome-headless-shell/*/chrome-headless-shell-*/chrome-headless-shell \
           "$HOME"/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell 2>/dev/null | tail -1 || true)
-EXTRA=(); [ -n "$B" ] && EXTRA=(--browser-executable="$B")
-npx remotion render src/index.ts "$ID" "../assets/shots/$ID.mp4" "${EXTRA[@]}"
+if [ -n "$B" ]; then
+  npx remotion render src/index.ts "$ID" "../assets/shots/$ID.mp4" --browser-executable="$B"
+else
+  npx remotion render src/index.ts "$ID" "../assets/shots/$ID.mp4"   # Remotion downloads its own headless Chrome (can be slow)
+fi
 SH
 chmod +x "$R/render.sh"
-(cd "$R" && npm install --no-audit --no-fund >/dev/null)
+(cd "$R" && npm ci --no-audit --no-fund >/dev/null)
 echo "remotion side project ready: $R"
 echo "1) pick a card in remotion/shotcraft/references/shots/, copy its demo .tsx from remotion/shotcraft/demos/ into remotion/src/shots/ (fix ../../_fixtures → ../_fixtures)"
 echo "2) restyle it to the film's look and size it to its area; register it in remotion/src/Root.tsx"

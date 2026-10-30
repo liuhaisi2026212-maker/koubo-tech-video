@@ -15,6 +15,7 @@
 - `setup_remotion.sh` 在空目录里从头跑通（克隆、装依赖、渲染出 `assets/shots/<Id>.mp4`）。
 - `sfx_find.py` 实测搜到并下载了盖章声、马克笔声，来源记录正确；搜索偶尔超时，脚本会重试。
 - 镜头库里写到的 101 个卡名都和 video-shotcraft 的实际文件核对过。
+- 审核员审核后改了 7 处，都实测过：`render.sh` 在没有缓存无头 Chrome 的电脑上不再报错（macOS 自带 bash 3.2 不认空数组），会改为让 Remotion 自己下载；video-shotcraft 固定在提交 1266a3e，依赖用锁文件 `npm ci` 原样安装；`sfx_find.py` 按文件实际内容存成 mp3/wav/ogg/flac，名字和 id 只收安全字符（带 `../` 会被拒绝），搜索结果过滤掉“有人念这个单词”的录音；说明里补了镜头卡帧率（保持 30 帧）、下载后必须试听、把工程交给 4 人以上公司时提醒 Remotion 授权。
 
 ## 没测到的
 

@@ -6,12 +6,15 @@ source, author and licence in <project>/assets/sfx/SOURCES.md.
 
 Usage:
     python3 sfx_find.py search "paper slap"                 # list candidates (id, licence, seconds, title)
-    python3 sfx_find.py get <project-dir> <id> <name>       # download one candidate as assets/sfx/<name>.mp3
+    python3 sfx_find.py get <project-dir> <id> <name>       # download one candidate as assets/sfx/<name>.<mp3|wav|ogg|flac>
 
+Recordings of someone saying the word (Lingua Libre, titles starting "LL-Q") are skipped.
+Always listen before using: a title is not proof of what the sound is.
 Search with the real sound source, not a vague word: "paper slap", "rubber stamp", "marker pen
 writing", "card deal", "tape rip". Listen in the film before keeping a sound.
 """
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -38,6 +41,9 @@ def search(q, n=10):
     data = json.loads(fetch(url))
     rows = []
     for r in data.get('results', []):
+        # Lingua Libre pronunciation recordings ("LL-Q1860 (eng)-…-rubber stamp") are someone saying the word
+        if r['title'].startswith('LL-Q'):
+            continue
         dur = (r.get('duration') or 0) / 1000
         rows.append(r)
         print(f"{r['id']}  {r['license']:<4} {dur:5.1f}s  {r['source']:<16} {r['title'][:60]}")
@@ -46,12 +52,27 @@ def search(q, n=10):
     return rows
 
 
+def kind(data):
+    if data[:4] == b'RIFF':
+        return 'wav'
+    if data[:4] == b'OggS':
+        return 'ogg'
+    if data[:4] == b'fLaC':
+        return 'flac'
+    return 'mp3'
+
+
 def get(project, rid, name):
+    if not re.fullmatch(r'[\w-]+', name):
+        raise SystemExit('name: letters, digits, _ and - only (it becomes assets/sfx/<name>.<ext>)')
+    if not re.fullmatch(r'[0-9a-f-]{36}', rid):
+        raise SystemExit('id: copy the 36-character id from the search list')
     r = json.loads(fetch(API + rid + '/'))
     out = Path(project) / 'assets' / 'sfx'
     out.mkdir(parents=True, exist_ok=True)
-    dest = out / f'{name}.mp3'
-    dest.write_bytes(fetch(r['url']))
+    data = fetch(r['url'])
+    dest = out / f'{name}.{kind(data)}'
+    dest.write_bytes(data)
     credit = f"- `{dest.name}`: {r['title']} — {r.get('creator') or 'unknown'} · {r['license'].upper()} {r.get('license_version') or ''} · {r.get('foreign_landing_url') or r['url']}\n"
     src = out / 'SOURCES.md'
     if not src.exists():
