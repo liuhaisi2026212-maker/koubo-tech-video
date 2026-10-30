@@ -10,6 +10,8 @@
 | [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | 中文标题 | SIL Open Font License 1.1 |
 | [Anton](https://fonts.google.com/specimen/Anton) | 大数字 | SIL Open Font License 1.1 |
 | [Geist / Geist Mono](https://github.com/vercel/geist-font) | 英文和标签 | SIL Open Font License 1.1 |
+| [霞鹜漫黑 LXGW Marker Gothic](https://github.com/lxgw/LxgwMarkerGothic) | 拼贴版的勒索信字和手写字（示例引用，不随仓库分发） | SIL Open Font License 1.1 |
+| [马善政 Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng)、[站酷小薇 ZCOOL XiaoWei](https://fonts.google.com/specimen/ZCOOL+XiaoWei) | 风格静图里的剪纸、皮影标题（示例引用，不随仓库分发） | SIL Open Font License 1.1 |
 
 ## 嵌入示例模板的代码
 

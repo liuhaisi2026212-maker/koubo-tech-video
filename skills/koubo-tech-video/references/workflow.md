@@ -39,6 +39,10 @@ bash <skill>/scripts/prepare_media.sh <口播视频> <项目目录>
 
 示例见 [微软分镜](../examples/microsoft-buyout/storyboard.md)。
 
+## 2.4 先挑风格（P=NP 拼贴版做法）
+
+动手搭整片之前，挑开头一句话，做 2～3 张不同风格的静图（暗色光影空间、纸质拼贴、中国剪纸或皮影等），人像位置保持一样，只比风格。用 `hyperframes snapshot` 截图发给创作者挑。选中后做开头 10 秒带原声的低清小样，点头了再铺满全片。示例见 `examples/pnp-collage/style-stills.html`。
+
 ## 2.5 逐句手法表（v14 做法）
 
 在分镜之外，再写一张 `逐句手法表.md`：每句口播一行，写类型（重点 / 要看见 / 情绪 / 数据）、手法、画面、人在哪（全屏 / 角落圆形 / 不出现）。写完自查三件事：

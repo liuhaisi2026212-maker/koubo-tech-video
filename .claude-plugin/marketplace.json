@@ -8,7 +8,7 @@
       "name": "koubo-tech-video",
       "source": "./",
       "description": "把真人口播包装成 AI 科技博主风格成片",
-      "version": "0.6.0"
+      "version": "0.7.0"
     }
   ],
   "metadata": {

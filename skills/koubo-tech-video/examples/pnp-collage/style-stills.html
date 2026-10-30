@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>开头风格对比</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family:"NSC"; src:url("assets/fonts/NotoSansSC.ttf"); font-weight:100 900; }
+@font-face { font-family:"MSZ"; src:url("assets/fonts/MaShanZheng-Regular.ttf"); }
+@font-face { font-family:"XW"; src:url("assets/fonts/ZCOOLXiaoWei-Regular.ttf"); }
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family:"Geist"; src:url("assets/fonts/Geist.ttf"); font-weight:100 900; }
+@font-face { font-family:"Marker"; src:url("assets/fonts/LXGWMarkerGothic-Regular.ttf"); }
+body { margin:0; background:#000; font-family:"NSC",sans-serif; }
+#root { position:relative; width:100%; height:100%; overflow:hidden; }
+.sc { position:absolute; inset:0; overflow:hidden; opacity:0; }
+.abs { position:absolute; }
+/* the presenter: upright frame, right side, same margin as the left content edge */
+.me { position:absolute; left:1280px; top:120px; width:560px; height:840px; overflow:hidden; }
+.me img { width:100%; height:100%; object-fit:cover; object-position:50% 62%; display:block; }
+
+/* ===== A 层叠红剪纸 ===== */
+#A { background:radial-gradient(120% 90% at 40% 40%, #FBF3E1 0%, #F1E2C3 60%, #E3CDA2 100%); }
+#A .cut { filter:drop-shadow(0 6px 6px rgba(90,20,10,.35)) drop-shadow(0 2px 1px rgba(90,20,10,.4)); }
+#A .ttl { font-family:"MSZ"; font-size:150px; color:#1E120C; line-height:1; letter-spacing:6px; white-space:nowrap; }
+#A .seal { display:inline-flex; align-items:center; justify-content:center; width:120px; height:120px; background:#C8231F; color:#FBF3E1; font-family:"XW"; font-size:52px; line-height:1; border-radius:10px; writing-mode:vertical-rl; box-shadow:inset 0 0 0 6px #C8231F, inset 0 0 0 9px #FBF3E1; }
+#A .md { position:absolute; width:220px; height:220px; }
+#A .md .nm { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:150px; text-align:center; font-family:"XW"; font-size:30px; line-height:1.15; color:#7A1410; }
+#A .md .nm.en { font-family:"Geist"; font-weight:800; font-size:30px; }
+#A .md .pz { position:absolute; left:50%; bottom:-26px; transform:translateX(-50%); padding:4px 14px; background:#D9A63A; color:#5A1A0C; font-family:"XW"; font-size:24px; white-space:nowrap; border-radius:4px; box-shadow:0 3px 5px rgba(90,20,10,.35); }
+#A .ok { position:absolute; left:120px; top:-14px; width:96px; height:96px; border:5px solid #2F6B3A; border-radius:50%; color:#2F6B3A; font-family:"MSZ"; font-size:44px; display:flex; align-items:center; justify-content:center; transform:rotate(-14deg); background:rgba(251,243,225,.85); }
+#A .win { position:absolute; left:1252px; top:92px; width:616px; height:896px; }
+
+/* ===== B 皮影剪影 ===== */
+#B { background:radial-gradient(70% 75% at 42% 48%, #FFE2A0 0%, #F6B455 38%, #C9631F 72%, #5E1A08 100%); }
+#B .sil { fill:#140806; }
+#B .plq { position:absolute; width:140px; height:400px; background:#140806; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+#B .plq b { text-orientation:upright; font-family:"MSZ"; font-weight:400; font-size:46px; line-height:1.05; color:#FFD58A; writing-mode:vertical-rl; text-shadow:0 0 12px rgba(255,190,90,.6); letter-spacing:2px; }
+#B .plq i { font-style:normal; margin-top:14px; font-family:"XW"; font-size:26px; color:#F6B455; }
+#B .str { position:absolute; width:2px; background:#140806; }
+#B .ttl { font-family:"MSZ"; font-size:140px; color:#140806; line-height:1; white-space:nowrap; }
+
+/* ===== C 拼贴 悬赏令 ===== */
+#C { background:radial-gradient(circle at 40% 40%, #D9B98C, #B98E5C 85%); }
+#C .np { position:absolute; background:#EFE8DA; font-family:"NSC"; color:#3A3328; font-size:15px; line-height:1.5; padding:14px 18px; box-shadow:0 8px 16px rgba(40,25,10,.35); }
+#C .wp { position:absolute; width:200px; height:282px; background:#F1E4C4; box-shadow:0 10px 18px rgba(40,25,10,.45);
+  clip-path:polygon(0 2%,6% 0,14% 2%,25% 0,37% 2%,50% 0,62% 2%,75% 0,86% 2%,94% 0,100% 3%,99% 97%,93% 100%,82% 98%,70% 100%,58% 98%,46% 100%,34% 98%,22% 100%,10% 98%,1% 100%); text-align:center; }
+#C .wp h4 { margin:16px 0 0; font-family:"Marker"; font-size:46px; color:#16130F; line-height:1; letter-spacing:6px; }
+#C .wp .pic { margin:10px auto 0; width:150px; height:96px; background-color:#2B2620; background-image:radial-gradient(#EFE3C6 1.4px, transparent 1.8px); background-size:7px 7px; display:flex; align-items:center; justify-content:center; font-family:"Anton"; font-size:70px; color:#F1E4C4; }
+#C .wp .nm { margin-top:10px; font-family:"Marker"; font-size:26px; color:#16130F; white-space:nowrap; }
+#C .wp .rw { margin-top:4px; font-family:"Anton"; font-size:30px; color:#D7262C; letter-spacing:1px; }
+#C .tape { position:absolute; width:110px; height:32px; background:rgba(227,178,60,.78); }
+#C .ttl { font-family:"Marker"; font-size:110px; color:#16130F; line-height:1.05; white-space:nowrap; }
+#C .rz { display:inline-block; padding:4px 14px; margin-right:6px; font-family:"Marker"; font-size:96px; line-height:1.1; box-shadow:0 6px 10px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="3" data-fps="30">
+
+<!-- ===== A ===== -->
+<div class="sc" id="A">
+  <svg class="abs" width="1920" height="1080" style="left:0;top:0;">
+    <defs>
+      <mask id="mdMask"><rect x="-120" y="-120" width="240" height="240" fill="#fff"/><g id="holes" fill="#000"></g></mask>
+    </defs>
+    <!-- layered waves (海水纹) along the bottom: three papers, back to front -->
+    <path class="cut" d="M0 930 Q120 870 240 930 T480 930 T720 930 T960 930 T1200 930 T1440 930 T1680 930 T1920 930 V1080 H0Z" fill="#8E1B18"/>
+    <path class="cut" d="M0 975 Q100 925 200 975 T400 975 T600 975 T800 975 T1000 975 T1200 975 T1400 975 T1600 975 T1800 975 T2000 975 V1080 H0Z" fill="#B42320"/>
+    <path class="cut" d="M-60 1020 Q30 985 120 1020 T300 1020 T480 1020 T660 1020 T840 1020 T1020 1020 T1200 1020 T1380 1020 T1560 1020 T1740 1020 T1920 1020 V1080 H-60Z" fill="#D8392F"/>
+    <!-- auspicious clouds top-left -->
+    <g class="cut" fill="#C8231F" transform="translate(990 720) scale(1.0)">
+      <path d="M0 60 C0 20 50 10 70 35 C80 0 140 0 150 35 C175 15 220 30 210 65 C240 70 240 110 205 112 L20 112 C-10 110 -10 70 0 60Z"/>
+      <path fill="#FBF3E1" d="M40 80 Q70 55 100 80 Q130 55 160 80" stroke="#FBF3E1" stroke-width="6" fill-opacity="0"/>
+    </g>
+  </svg>
+  <div class="abs" style="left:100px;top:120px;display:flex;align-items:center;gap:30px;">
+    <div class="ttl">七道世纪难题</div><div class="seal">悬赏</div></div>
+  <div class="abs" style="left:108px;top:296px;font-family:XW;font-size:40px;color:#7A1410;letter-spacing:4px;">每道一百万美金　·　至今只解出一道</div>
+  <div id="mds"></div>
+  <!-- window-lattice frame around the presenter -->
+  <svg class="win cut" viewBox="0 0 616 896"><path fill="#B42320" fill-rule="evenodd" d="M0 0H616V896H0Z M28 28H588V868H28Z"/>
+    <g fill="#B42320"><path d="M28 28h70v14h-56v56h-14z"/><path d="M588 28h-70v14h56v56h14z"/><path d="M28 868h70v-14h-56v-56h-14z"/><path d="M588 868h-70v-14h56v-56h14z"/></g>
+    <g fill="#F1E2C3"><circle cx="308" cy="14" r="6"/><circle cx="308" cy="882" r="6"/><circle cx="14" cy="448" r="6"/><circle cx="602" cy="448" r="6"/></g></svg>
+  <div class="me"><img src="assets/img/me_2.0.jpg" alt=""></div>
+</div>
+
+<!-- ===== B ===== -->
+<div class="sc" id="B">
+  <svg class="abs" width="1920" height="1080" style="left:0;top:0;">
+    <!-- curtain scallops -->
+    <path class="sil" d="M0 0H1920V40 Q1880 100 1840 40 Q1800 100 1760 40 Q1720 100 1680 40 Q1640 100 1600 40 Q1560 100 1520 40 Q1480 100 1440 40 Q1400 100 1360 40 Q1320 100 1280 40 Q1240 100 1200 40 Q1160 100 1120 40 Q1080 100 1040 40 Q1000 100 960 40 Q920 100 880 40 Q840 100 800 40 Q760 100 720 40 Q680 100 640 40 Q600 100 560 40 Q520 100 480 40 Q440 100 400 40 Q360 100 320 40 Q280 100 240 40 Q200 100 160 40 Q120 100 80 40 Q40 100 0 40Z"/>
+    <!-- beam the plaques hang from -->
+    <rect class="sil" x="70" y="380" width="1130" height="18" rx="9"/>
+    <!-- pine branch bottom-left, rocks bottom -->
+    <path class="sil" d="M0 1080 V900 Q80 860 150 905 Q230 850 320 900 Q420 870 470 930 Q560 900 620 960 L700 1080Z"/>
+    <path class="sil" d="M0 760 Q120 700 260 720 Q200 690 140 700 Q230 650 330 690 Q290 640 220 640 Q320 610 410 670 L400 690 Q300 670 250 700 Q340 710 380 750 Q270 730 200 760 Q120 790 0 800Z"/>
+    <path class="sil" d="M1180 1080 Q1200 1000 1230 1060 Q1240 980 1270 1080Z"/>
+  </svg>
+  <div class="abs" style="left:100px;top:110px;"><div class="ttl">七道世纪难题</div>
+    <div style="margin-top:18px;font-family:XW;font-size:46px;color:#140806;letter-spacing:6px;">悬赏 · 每道一百万美金</div></div>
+  <div id="plqs"></div>
+  <!-- presenter in a carved shadow-puppet window -->
+  <svg class="abs" style="left:1240px;top:80px;" width="640" height="920" viewBox="0 0 640 920"><path class="sil" fill="#140806" fill-rule="evenodd" d="M0 0H640V920H0Z M40 40H600V880H40Z"/>
+    <g fill="#140806"><circle cx="40" cy="40" r="34"/><circle cx="600" cy="40" r="34"/><circle cx="40" cy="880" r="34"/><circle cx="600" cy="880" r="34"/></g>
+    <g fill="#F6B455"><circle cx="40" cy="40" r="12"/><circle cx="600" cy="40" r="12"/><circle cx="40" cy="880" r="12"/><circle cx="600" cy="880" r="12"/>
+      <path d="M300 14h40v12h-40z"/><path d="M300 894h40v12h-40z"/></g></svg>
+  <div class="me"><img src="assets/img/me_2.0.jpg" alt=""></div>
+</div>
+
+<!-- ===== C ===== -->
+<div class="sc" id="C">
+  <div class="np" style="left:-20px;top:620px;width:700px;height:420px;transform:rotate(-3deg);">世纪数学难题 克雷数学研究所 千禧年 悬赏 一百万美元 庞加莱猜想 黎曼猜想 杨-米尔斯 纳维-斯托克斯 霍奇猜想 BSD 猜想 P 与 NP 问题 世纪数学难题 克雷数学研究所 千禧年 悬赏 一百万美元 庞加莱猜想 黎曼猜想 杨-米尔斯 纳维-斯托克斯 霍奇猜想 BSD 猜想 P 与 NP 问题 世纪数学难题 克雷数学研究所 千禧年 悬赏 一百万美元</div>
+  <div class="abs" style="left:96px;top:70px;transform:rotate(-2deg);">
+    <span class="rz" style="background:#16130F;color:#fff;">七</span><span class="rz" style="background:#fff;color:#16130F;">道</span><span class="rz" style="background:#D7262C;color:#fff;">世</span><span class="rz" style="background:#E3B23C;color:#16130F;">纪</span><span class="rz" style="background:#EFE8DA;color:#D7262C;">难</span><span class="rz" style="background:#16130F;color:#E3B23C;">题</span></div>
+  <div id="wps"></div>
+  <svg class="abs" width="1920" height="1080" style="left:0;top:0;z-index:3;"><ellipse cx="840" cy="700" rx="185" ry="235" fill="none" stroke="#D7262C" stroke-width="9" stroke-linecap="round" transform="rotate(-8 757 582)"/></svg>
+  <div class="me" style="box-shadow:0 0 0 14px #fff, 0 20px 40px rgba(40,25,10,.5);"><img src="assets/img/me_2.0.jpg" alt=""></div>
+  <div class="tape abs" style="left:1240px;top:100px;transform:rotate(-30deg);"></div><div class="tape abs" style="left:1770px;top:100px;transform:rotate(30deg);"></div>
+</div>
+
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  const N=[['庞加莱<br>猜想',0],['黎曼<br>猜想',0],['杨-<br>米尔斯',0],['P vs NP',1],['纳维-<br>斯托克斯',0],['霍奇<br>猜想',0],['BSD<br>猜想',0]];
+  const SHORT=['庞加莱','黎曼','杨米尔斯','P vs NP','纳维斯托克斯','霍奇','BSD'];
+  // A: round paper-cut medallions (窗花): red disc, a ring of cut petals and dots, a cream centre with the name
+  { const holes=$('holes');
+    for(let i=0;i<16;i++){ const a=i/16*Math.PI*2; const p=document.createElementNS(NS,'ellipse'); p.setAttribute('cx',Math.cos(a)*78); p.setAttribute('cy',Math.sin(a)*78); p.setAttribute('rx',13); p.setAttribute('ry',6); p.setAttribute('transform','rotate('+(a*180/Math.PI)+' '+Math.cos(a)*78+' '+Math.sin(a)*78+')'); holes.appendChild(p);
+      const c=document.createElementNS(NS,'circle'); const b=a+Math.PI/16; c.setAttribute('cx',Math.cos(b)*96); c.setAttribute('cy',Math.sin(b)*96); c.setAttribute('r',4); holes.appendChild(c); }
+    const pos=[[100,380],[350,360],[600,380],[850,360],[225,640],[475,620],[725,640]];
+    N.forEach(([nm,en],i)=>{ const d=document.createElement('div'); d.className='md'; d.style.left=pos[i][0]+'px'; d.style.top=pos[i][1]+'px';
+      d.innerHTML='<svg class="cut" width="220" height="220" viewBox="-110 -110 220 220"><circle r="108" fill="'+(i===3?'#C8231F':'#B42320')+'" mask="url(#mdMask)"/><circle r="62" fill="#FBF3E1"/><circle r="56" fill="none" stroke="#B42320" stroke-width="3" stroke-dasharray="4 5"/></svg><div class="nm'+(en?' en':'')+'">'+nm+'</div><div class="pz">百万美金</div>'+(i===0?'<div class="ok">已解</div>':'');
+      if(i!==0&&i!==3) d.style.opacity=.55; $('mds').appendChild(d); }); }
+  // B: hanging plaques with cut-out lettering
+  { const xs=[90,250,410,570,730,890,1050];
+    N.forEach(([nm],i)=>{ const s=document.createElement('div'); s.className='str'; s.style.left=(xs[i]+69)+'px'; s.style.top='398px'; s.style.height=(i%2?60:30)+'px'; $('plqs').appendChild(s);
+      const p=document.createElement('div'); p.className='plq'; p.style.left=xs[i]+'px'; p.style.top=(398+(i%2?60:30))+'px';
+      p.innerHTML='<b>'+SHORT[i].replace(' vs ','≟')+'</b><i>'+(i===0?'已解':'百万')+'</i>'; if(i===3){ p.style.boxShadow='0 0 0 6px #FFD58A, 0 0 40px rgba(255,220,140,.9)'; } $('plqs').appendChild(p); }); }
+  // C: wanted posters
+  { const ps=[[80,290,-5],[310,310,3],[540,285,-2],[740,560,3],[770,310,4],[150,640,3],[390,660,-4]];
+    const order=[0,1,2,3,4,5,6];
+    const NM=['庞加莱猜想','黎曼猜想','杨-米尔斯','P vs NP','纳维-斯托克斯','霍奇猜想','BSD 猜想'];
+    N.forEach(([nm],i)=>{ const [x,y,r]=ps[i]; const w=document.createElement('div'); w.className='wp'; w.style.left=x+'px'; w.style.top=y+'px'; w.style.transform='rotate('+r+'deg)'+(i===3?' scale(1.25)':''); if(i===3) w.style.zIndex=2;
+      w.innerHTML='<h4>悬赏</h4><div class="pic">?</div><div class="nm">'+NM[i]+'</div><div class="rw">$1,000,000</div>'+(i===0?'<div style="position:absolute;left:30px;top:120px;padding:2px 12px;border:5px solid #2F6B3A;color:#2F6B3A;font-family:Marker;font-size:40px;transform:rotate(-16deg);background:rgba(241,228,196,.8);">已解决</div>':'');
+      $('wps').appendChild(w); const t=document.createElement('div'); t.className='tape'; t.style.left=(x+45)+'px'; t.style.top=(y-14)+'px'; t.style.transform='rotate('+(r*2)+'deg)'; $('wps').appendChild(t); }); }
+  const tl=gsap.timeline({paused:true});
+  tl.set('#A',{opacity:1},0); tl.set('#A',{opacity:0},1); tl.set('#B',{opacity:1},1); tl.set('#B',{opacity:0},2); tl.set('#C',{opacity:1},2);
+  tl.set({}, {}, 3);
+  window.__timelines["main"]=tl;
+})();
+</script>
+</body>
+</html>
