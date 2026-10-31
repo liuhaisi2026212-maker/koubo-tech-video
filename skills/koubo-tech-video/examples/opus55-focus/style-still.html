@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<title>不迷糊对焦台</title>
+<style>
+@font-face { font-family:"NSC"; src:url("../../assets/fonts/NotoSansSC.ttf"); font-weight:100 900; }
+@font-face { font-family:"Anton"; src:url("../../assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family:"GM"; src:url("../../assets/fonts/GeistMono.ttf"); font-weight:100 900; }
+:root { --bg:#F5F3EE; --ink:#16140F; --mute:#8C857A; --line:rgba(22,20,15,.08); --acc:#FF5A1F; }
+html,body { margin:0; width:1920px; height:1080px; overflow:hidden; font-family:"NSC",sans-serif; background:var(--bg); color:var(--ink); }
+#stage { position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    var(--bg); }
+.abs { position:absolute; }
+.tile { position:absolute; overflow:hidden; border-radius:8px; background:#ddd; box-shadow:0 8px 20px rgba(30,25,15,.12); }
+.tile img { width:100%; height:100%; object-fit:cover; display:block; }
+.blur2 { filter:blur(5px) saturate(.6); opacity:.5; }
+.blur1 { filter:blur(2px) saturate(.8); opacity:.75; }
+/* focus brackets: the signature move — 迷糊 → 对焦 */
+.fb { position:absolute; pointer-events:none; }
+.fb i { position:absolute; width:34px; height:34px; border:0 solid var(--acc); }
+.fb i:nth-child(1){ left:0; top:0; border-left-width:5px; border-top-width:5px; }
+.fb i:nth-child(2){ right:0; top:0; border-right-width:5px; border-top-width:5px; }
+.fb i:nth-child(3){ left:0; bottom:0; border-left-width:5px; border-bottom-width:5px; }
+.fb i:nth-child(4){ right:0; bottom:0; border-right-width:5px; border-bottom-width:5px; }
+.mono { font-family:"GM"; font-weight:500; letter-spacing:2px; color:var(--mute); font-size:18px; }
+.chip { position:absolute; display:flex; align-items:baseline; gap:8px; background:#fff; border-radius:10px; padding:8px 16px 10px; box-shadow:0 10px 24px rgba(30,25,15,.16); }
+.chip b { font-family:"Anton"; font-weight:400; font-size:62px; line-height:1; color:var(--ink); }
+.chip em { font-style:normal; font-weight:800; font-size:26px; }
+.chip .dot { width:12px; height:12px; border-radius:50%; background:var(--acc); align-self:center; }
+.lead { position:absolute; height:2px; background:var(--acc); transform-origin:0 50%; }
+.lead::after { content:""; position:absolute; right:-5px; top:-4px; width:10px; height:10px; border-radius:50%; background:var(--acc); }
+.host { position:absolute; overflow:hidden; border-radius:12px; background:#fff; box-shadow:0 0 0 6px #fff, 0 20px 44px rgba(30,25,15,.22); }
+.host img { width:100%; height:100%; object-fit:cover; display:block; }
+.rec { position:absolute; font-family:"GM"; font-size:17px; letter-spacing:2px; color:#fff; background:var(--ink); padding:5px 10px; border-radius:6px; display:flex; gap:8px; align-items:center; }
+.rec::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--acc); }
+/* scene 2 */
+.h1 { position:absolute; font-weight:900; font-size:96px; line-height:1.08; letter-spacing:2px; }
+.h1 .a { color:var(--acc); }
+.brick { position:absolute; height:58px; border-radius:6px; background:#fff; box-shadow:0 4px 10px rgba(30,25,15,.12); font-family:"GM"; font-size:17px; color:#6B6457; padding:0 14px; line-height:58px; white-space:nowrap; overflow:hidden; }
+.stamp { position:absolute; border:5px solid var(--acc); color:var(--acc); font-weight:900; font-size:40px; padding:6px 16px; border-radius:10px; transform:rotate(-8deg); background:rgba(255,255,255,.85); letter-spacing:4px; }
+.crack { position:absolute; }
+.hud { position:absolute; display:flex; gap:22px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const S = (location.hash || "#1").slice(1), st = document.getElementById("stage");
+const img = n => `img/t${String(n).padStart(2, "0")}.jpg`;
+function add(html, css) { const d = document.createElement("div"); d.innerHTML = html.trim(); const el = d.firstElementChild; Object.assign(el.style, css || {}); st.appendChild(el); return el; }
+const fb = (l, t, w, h, z) => add(`<div class="fb"><i></i><i></i><i></i><i></i></div>`, { left: l + "px", top: t + "px", width: w + "px", height: h + "px", zIndex: z || 9 });
+// corner furniture shared by both scenes: one-line program marks
+function chrome(label) {
+  add(`<div class="mono">柳爷不迷糊 · ${label}</div>`, { position: "absolute", left: "76px", top: "40px" });
+  add(`<div class="mono">AF · FOCUS LOCK</div>`, { position: "absolute", right: "76px", top: "40px" });
+}
+
+if (S === "1") {
+  // opening wall: everything is 迷糊 except what matters
+  const COLS = 8, ROWS = 6, W = 1920 / COLS, H = 1080 / ROWS, g = 12;
+  const hot = { "1,1": [5, "115"], "6,1": [7, "78"], "1,4": [28, "72"], "6,4": [1, "49"] };
+  let k = 0;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    if ((c === 3 || c === 4) && (r === 2 || r === 3)) continue;
+    if (hot[c + "," + r]) continue;
+    k = k % 30 + 1; const n = (k * 7) % 30 + 1;
+    const ring = Math.max(Math.abs(c - 3.5), Math.abs(r - 2.5));
+    add(`<div class="tile ${ring > 2.6 ? "blur2" : "blur1"}"><img src="${img(n)}"></div>`, { left: c * W + g + "px", top: r * H + g + "px", width: W - 2 * g + "px", height: H - 2 * g + "px" });
+  }
+  Object.entries(hot).forEach(([key, [n, v]], i) => {
+    const [c, r] = key.split(",").map(Number);
+    const w = 420, h = 236, left = c * W + W / 2 - w / 2 + (c < 4 ? -20 : 20), top = r * H + H / 2 - h / 2 + (r < 3 ? -10 : 10);
+    add(`<div class="tile"><img src="${img(n)}"></div>`, { left: left + "px", top: top + "px", width: w + "px", height: h + "px", zIndex: 5, boxShadow: "0 22px 46px rgba(30,25,15,.26)" });
+    fb(left - 14, top - 14, w + 28, h + 28);
+    add(`<div class="chip"><span class="dot"></span><b>${v}</b><em>万播放</em></div>`, { left: left + (c < 4 ? 20 : w - 250) + "px", top: top + h - 34 + "px", zIndex: 10 });
+  });
+  const hx = 3 * W + 14, hy = 2 * H + 12, hw = 2 * W - 28, hh = 2 * H - 24;
+  add(`<div class="host"><img src="img/host.jpg" style="object-position:50% 40%"></div>`, { left: hx + "px", top: hy + "px", width: hw + "px", height: hh + "px", zIndex: 6 });
+  fb(hx - 16, hy - 16, hw + 32, hh + 32);
+  add(`<div class="rec">柳爷 · 实测</div>`, { left: hx + 16 + "px", top: hy + 16 + "px", zIndex: 8 });
+}
+
+if (S === "2") {
+  chrome("拆壁垒");
+  // host: right column, margin = left content margin (76px)
+  const hw = 506, hh = 900, hx = 1920 - 76 - hw, hy = 100;
+  add(`<div class="host"><img src="img/host.jpg" style="object-position:50% 50%"></div>`, { left: hx + "px", top: hy + "px", width: hw + "px", height: hh + "px" });
+  add(`<div class="rec">柳爷 · 实测</div>`, { left: hx + 20 + "px", top: hy + 20 + "px", zIndex: 8 });
+  add(`<div class="mono">STEP 01 / 04</div>`, { position: "absolute", left: "76px", top: "130px", color: "#FF5A1F" });
+  add(`<div class="h1">打破 Claude 的<br><span class="a">技术壁垒</span></div>`, { left: "70px", top: "170px" });
+  // the wall: bricks are lines of code, blurry until the focus box hits them
+  const lines = ["gsap.timeline({ paused:true })", "ctx.drawImage(frame, 0, 0)", "ease: \"power3.out\"", "renderer.setPixelRatio(2)",
+    "data-start=\"@{s5+0.1}\"", "new UnrealBloomPass(...)", "motionBlur: { samples: 8 }", "fps: 60, -q high", "class=\"clip\" data-track=\"2\"",
+    "font-weight: 900;", "steps(4)", "Three.Reflector(...)", "cues.py vo.json", "seek-safe timeline", "border-radius: 50%"];
+  let i = 0;
+  for (let r = 0; r < 6; r++) {
+    let x = 76 - (r % 2 ? 90 : 0);
+    while (x < 1230) {
+      const w = 190 + ((i * 53) % 120); const L = Math.max(x, 76), R = Math.min(x + w, 1230);
+      const inFocus = r >= 1 && r <= 4 && L > 300 && R < 1010;
+      if (R - L > 60) add(`<div class="brick ${inFocus ? "" : "blur1"}">${lines[i % lines.length]}</div>`, { left: L + "px", top: 470 + r * 70 + "px", width: R - L - 14 - 28 + "px", transform: inFocus ? `translate(${((i * 37) % 11) - 5}px, ${((i * 17) % 9) - 4}px) rotate(${((i * 13) % 7) - 3}deg)` : "" });
+      x += w; i++;
+    }
+  }
+  fb(290, 530, 730, 300, 9);
+  // crack through the focused part
+  add(`<svg class="crack" width="740" height="320" viewBox="0 0 740 320"><path d="M370 0 L340 70 L395 120 L330 190 L390 250 L350 320" fill="none" stroke="#16140F" stroke-width="6" stroke-linejoin="round"/><path d="M395 120 L470 150 M330 190 L250 215" fill="none" stroke="#16140F" stroke-width="4"/></svg>`, { left: "290px", top: "520px", zIndex: 10 });
+  add(`<div class="stamp">打 破</div>`, { left: "860px", top: "455px", zIndex: 11 });
+}
+</script>
+</body>
+</html>

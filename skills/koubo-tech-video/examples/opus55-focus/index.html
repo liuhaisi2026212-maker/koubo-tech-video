@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>硬刚 Opus 5.5 · 柳爷不迷糊</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family:"NSC"; src:url("assets/fonts/NotoSansSC.ttf"); font-weight:100 900; }
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family:"GM"; src:url("assets/fonts/GeistMono.ttf"); font-weight:100 900; }
+/* 不迷糊 · 对焦台：暖白工作台 + 淡网格，一个强调色 */
+:root { --bg:#F5F3EE; --ink:#16140F; --mute:#8C857A; --line:rgba(22,20,15,.08); --acc:#FF5A1F; }
+body { margin:0; background:var(--bg); font-family:"NSC",sans-serif; color:var(--ink); }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+#desk { position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px, var(--bg); }
+.abs { position:absolute; }
+.mono { font-family:"GM"; font-weight:500; letter-spacing:2px; color:var(--mute); font-size:18px; white-space:nowrap; }
+
+/* video wall */
+#wall { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:2; transform-origin:960px 540px; }
+#tiles { position:absolute; inset:0; }
+.tile { position:absolute; overflow:hidden; border-radius:8px; background:#D9D4CA; box-shadow:0 8px 20px rgba(30,25,15,.12); }
+.tile img, .tile video { width:100%; height:100%; object-fit:cover; display:block; }
+.hot { z-index:5; box-shadow:0 22px 46px rgba(30,25,15,.26); }
+/* flip card: front = a code card, back = the video it turns into */
+.bk, .fr { position:absolute; inset:0; }
+.fr { background:#fff; padding:12px 12px; box-sizing:border-box; font-family:"GM"; font-size:11px; line-height:17px; color:#6B6457; white-space:pre; overflow:hidden; }
+.fr::before { content:""; display:block; width:30px; height:6px; margin-bottom:8px; border-radius:3px; background:linear-gradient(90deg, var(--acc) 0 6px, transparent 6px 12px, #D9D4CA 12px 18px, transparent 18px 24px, #D9D4CA 24px); }
+.fr .k { color:var(--acc); }
+.fr b { color:var(--ink); font-weight:700; }
+
+/* focus brackets — the signature move: 迷糊 → 对焦 */
+.fb { position:absolute; pointer-events:none; z-index:9; }
+.fb i { position:absolute; width:34px; height:34px; border:0 solid var(--acc); }
+.fb i:nth-child(1){ left:0; top:0; border-left-width:5px; border-top-width:5px; }
+.fb i:nth-child(2){ right:0; top:0; border-right-width:5px; border-top-width:5px; }
+.fb i:nth-child(3){ left:0; bottom:0; border-left-width:5px; border-bottom-width:5px; }
+.fb i:nth-child(4){ right:0; bottom:0; border-right-width:5px; border-bottom-width:5px; }
+.chip { position:absolute; z-index:10; display:flex; align-items:baseline; gap:8px; background:#fff; border-radius:10px; padding:8px 16px 10px; box-shadow:0 10px 24px rgba(30,25,15,.16); white-space:nowrap; }
+.chip b { font-family:"Anton"; font-weight:400; font-size:62px; line-height:1; }
+.chip em { font-style:normal; font-weight:800; font-size:26px; }
+.chip .dot { width:12px; height:12px; border-radius:50%; background:var(--acc); align-self:center; }
+
+/* host: upright frame, never skewed */
+#hostwrap { position:absolute; left:0; top:0; z-index:6; filter:drop-shadow(0 18px 30px rgba(30,25,15,.28)); }
+#hostbox { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; background:#222; }
+#host { width:1080px; height:1920px; display:block; }
+#hostfb i { left:0; top:0; right:auto; bottom:auto; }
+.rec { position:absolute; z-index:8; font-family:"GM"; font-size:17px; letter-spacing:2px; color:#fff; background:var(--ink); padding:5px 10px; border-radius:6px; display:flex; gap:8px; align-items:center; white-space:nowrap; }
+.rec::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--acc); }
+#hostfb { z-index:9; }
+
+/* 你做不到 / 遇到我 */
+.ghost { position:absolute; z-index:3; font-weight:900; font-size:150px; line-height:1; white-space:nowrap; color:var(--ink); letter-spacing:-2px; }
+.ghost .a { color:var(--acc); }
+.tag { position:absolute; z-index:10; background:var(--acc); color:#fff; font-weight:900; font-size:64px; padding:8px 26px 12px; border-radius:14px; white-space:nowrap; box-shadow:0 14px 30px rgba(255,90,31,.35); }
+
+/* 打破技术壁垒 */
+.h1 { position:absolute; z-index:4; font-weight:900; font-size:96px; line-height:1.12; letter-spacing:2px; white-space:nowrap; }
+.h1 .a { color:var(--acc); }
+.line { overflow:hidden; height:108px; }
+.line span { display:inline-block; }
+.brick { position:absolute; z-index:4; height:58px; border-radius:6px; background:#fff; box-shadow:0 4px 10px rgba(30,25,15,.12); font-family:"GM"; font-size:17px; color:#6B6457; padding:0 14px; line-height:58px; white-space:nowrap; overflow:hidden; box-sizing:border-box; }
+.stamp { position:absolute; z-index:11; border:5px solid var(--acc); color:var(--acc); font-weight:900; font-size:44px; padding:6px 18px; border-radius:10px; background:rgba(255,255,255,.9); letter-spacing:6px; white-space:nowrap; }
+
+/* 先看视频 */
+#play { position:absolute; z-index:12; left:900px; top:480px; width:120px; height:120px; border-radius:50%; background:var(--acc); box-shadow:0 18px 40px rgba(255,90,31,.4); }
+#play::after { content:""; position:absolute; left:46px; top:34px; border-left:42px solid #fff; border-top:26px solid transparent; border-bottom:26px solid transparent; }
+.full { position:absolute; z-index:13; inset:0; width:1920px; height:1080px; object-fit:cover; }
+#lab { position:absolute; z-index:15; left:76px; bottom:150px; display:flex; gap:12px; align-items:center; background:#fff; border-radius:10px; padding:10px 18px; box-shadow:0 10px 24px rgba(0,0,0,.25); font-weight:800; font-size:34px; white-space:nowrap; }
+#lab i { width:14px; height:14px; border-radius:50%; background:var(--acc); }
+#codeside { position:absolute; z-index:14; left:960px; top:0; width:960px; height:1080px; background:#16140F; overflow:hidden; }
+#code { position:absolute; left:60px; top:60px; font-family:"GM"; font-size:24px; line-height:40px; color:#CFC8BA; white-space:pre; }
+#code .k { color:var(--acc); }
+#shot { position:absolute; z-index:14; left:0; top:0; width:960px; height:1080px; object-fit:cover; }
+/* ===== 8–83 s ===== */
+.sc { position:absolute; inset:0; z-index:4; opacity:0; }
+.kick { position:absolute; color:var(--acc); }
+.big { position:absolute; font-weight:900; font-size:170px; line-height:1; white-space:nowrap; }
+.h2 { position:absolute; font-weight:900; font-size:84px; line-height:1.12; white-space:nowrap; }
+.h2 .a { color:var(--acc); }
+.fcell { width:90px; height:62px; border-radius:6px; background:rgba(255,255,255,.25); border:3px solid rgba(255,255,255,.6); box-sizing:border-box; }
+.bar { position:absolute; bottom:180px; border-radius:14px 14px 0 0; display:flex; justify-content:center; padding-top:26px; box-sizing:border-box; font-weight:900; font-size:40px; transform-origin:50% 100%; }
+.blab { position:absolute; top:922px; text-align:center; font-weight:800; font-size:40px; }
+.gc { position:absolute; width:560px; height:315px; border-radius:12px; overflow:hidden; background:#D9D4CA; box-shadow:0 14px 30px rgba(30,25,15,.2); }
+.gc video { width:100%; height:100%; object-fit:cover; display:block; }
+.gc span { position:absolute; left:14px; bottom:12px; background:#fff; padding:4px 14px; border-radius:8px; font-weight:800; font-size:26px; white-space:nowrap; z-index:2; }
+.ftag { position:absolute; z-index:15; left:76px; top:70px; display:flex; gap:14px; align-items:center; background:#fff; border-radius:12px; padding:12px 24px 14px; font-weight:900; font-size:44px; box-shadow:0 12px 28px rgba(0,0,0,.25); white-space:nowrap; }
+.ftag i { width:16px; height:16px; border-radius:50%; background:var(--acc); }
+.ol { position:absolute; left:0; font-family:"Anton"; font-size:200px; line-height:1; white-space:nowrap; color:transparent; -webkit-text-stroke:3px rgba(22,20,15,.22); }
+.hand { position:absolute; top:420px; width:300px; height:200px; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 12px 26px rgba(30,25,15,.18); }
+.hand img { width:100%; height:100%; object-fit:cover; display:block; }
+.hand em { position:absolute; left:12px; top:12px; background:var(--ink); color:#fff; font-style:normal; font-weight:800; font-size:28px; padding:4px 12px; border-radius:8px; }
+.arr { position:absolute; top:470px; width:78px; text-align:center; font-weight:900; font-size:70px; line-height:1; color:var(--acc); }
+.lid { position:absolute; left:-14px; top:-56px; width:448px; height:60px; background:#fff; border:5px solid var(--ink); border-radius:10px; box-sizing:border-box; transform-origin:0 100%; }
+.boxb { position:absolute; inset:0; background:#fff; border:5px solid var(--ink); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:110px; box-sizing:border-box; box-shadow:0 20px 40px rgba(30,25,15,.18); }
+.note { position:absolute; width:110px; height:110px; background:var(--acc); color:#fff; font-weight:900; font-size:80px; line-height:110px; text-align:center; border-radius:6px; box-shadow:0 10px 20px rgba(255,90,31,.3); }
+.fig { position:absolute; z-index:4; }
+.fig svg { width:100%; height:100%; display:block; }
+.flab { position:absolute; text-align:center; font-weight:800; font-size:34px; z-index:4; white-space:nowrap; }
+.card3 { position:absolute; top:520px; width:200px; height:120px; background:#fff; border-radius:12px; box-shadow:0 14px 30px rgba(30,25,15,.2); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:52px; z-index:6; }
+.doc { position:absolute; width:300px; height:400px; background:#fff; border-radius:14px; box-shadow:0 20px 40px rgba(30,25,15,.22); border-top:14px solid var(--acc); box-sizing:border-box; padding:30px; z-index:6; }
+.doc b { display:block; font-family:"Anton"; font-weight:400; font-size:96px; line-height:1; margin-bottom:26px; }
+.doc i { display:block; height:14px; border-radius:7px; background:#E4DFD4; margin-bottom:18px; }
+.panel { position:absolute; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 24px 50px rgba(30,25,15,.2); z-index:5; }
+.conf { position:absolute; top:-40px; width:18px; height:28px; border-radius:3px; }
+.gc6 { background:transparent; box-shadow:none; }
+.cd { position:absolute; left:0; right:0; top:110px; text-align:center; font-family:"Anton"; font-size:420px; line-height:1; color:var(--ink); }
+.fig svg { fill:var(--ink); }
+.fig.other svg { fill:#B8B1A4; }
+#fOpus svg, #m1 svg, #m2 svg { stroke:var(--acc); stroke-width:6; }
+.mdoc { position:absolute; width:70px; height:92px; background:#fff; border-radius:8px; border-top:8px solid var(--acc); box-shadow:0 8px 16px rgba(30,25,15,.25); box-sizing:border-box; z-index:6; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="83.2" data-fps="60">
+  <div id="desk"></div>
+  <audio id="vo" src="assets/vo_lim.m4a" data-start="0" data-duration="71.4" data-track-index="9" data-volume="1"></audio>
+
+  <div id="wall"><div id="tiles">
+<div class="tile" data-d="8.94" style="left:-74px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t08.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.77" style="left:86px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t15.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:246px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t22.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.66" style="left:406px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t29.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.81" style="left:566px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t06.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.22" style="left:726px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t13.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.00" style="left:886px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t20.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.22" style="left:1046px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t27.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.81" style="left:1206px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t04.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.66" style="left:1366px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t11.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:1526px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t18.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.77" style="left:1686px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t25.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.94" style="left:1846px;top:6px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t02.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.54" style="left:-74px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t09.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.31" style="left:86px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t16.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.12" style="left:246px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t23.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.00" style="left:406px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t30.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.01" style="left:566px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t07.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.28" style="left:726px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t14.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.00" style="left:886px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t21.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.28" style="left:1046px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t28.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.01" style="left:1206px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t05.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.00" style="left:1366px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t12.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.12" style="left:1526px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t19.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.31" style="left:1686px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t26.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.54" style="left:1846px;top:126px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t03.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.25" style="left:-74px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t10.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.96" style="left:86px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t17.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.70" style="left:246px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t24.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.33" style="left:566px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t01.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="2.40" style="left:726px;top:246px;width:148px;height:108px"><div class="bk"><video id="wv1" class="clip" src="assets/web/clean/BV1VMng6gEdr.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.8" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.00" style="left:886px;top:246px;width:148px;height:108px"><div class="bk"><video id="wv2" class="clip" src="assets/web/clean/BV12fp869EXm.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="3.4" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.40" style="left:1046px;top:246px;width:148px;height:108px"><div class="bk"><video id="wv3" class="clip" src="assets/web/clean/BV12Zhm6oE6m.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.6" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="3.33" style="left:1206px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t08.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.70" style="left:1526px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t15.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.96" style="left:1686px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t22.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.25" style="left:1846px;top:246px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t29.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.06" style="left:-74px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t06.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.74" style="left:86px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t13.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.43" style="left:246px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t20.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.12" style="left:406px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t27.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="2.85" style="left:566px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t04.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="1.67" style="left:726px;top:366px;width:148px;height:108px"><div class="bk"><video id="wv4" class="clip" src="assets/web/clean/BV186pc65E68.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="3.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="1.00" style="left:886px;top:366px;width:148px;height:108px"><div class="bk"><video id="wv5" class="clip" src="assets/web/clean/BV1Cvaz6eEP4.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="5.2" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="1.67" style="left:1046px;top:366px;width:148px;height:108px"><div class="bk"><video id="wv6" class="clip" src="assets/web/clean/BV1Tsps6kE6z.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.4" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.85" style="left:1206px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t11.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.12" style="left:1366px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t18.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.43" style="left:1526px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t25.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.74" style="left:1686px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t02.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.06" style="left:1846px;top:366px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t09.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.00" style="left:-74px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t16.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:86px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t23.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.33" style="left:246px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t30.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.00" style="left:406px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t07.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="2.67" style="left:566px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t14.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="1.33" style="left:726px;top:486px;width:148px;height:108px"><div class="bk"><video id="wv7" class="clip" src="assets/web/clean/BV1C5np69E2V.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="5.2" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="0.00" style="left:886px;top:486px;width:148px;height:108px"><div class="bk"><video id="wv8" class="clip" src="assets/web/clean/BV18ta86EEHb.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="1.6" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="1.33" style="left:1046px;top:486px;width:148px;height:108px"><div class="bk"><video id="wv9" class="clip" src="assets/web/clean/BV16MJY6yEKq.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.67" style="left:1206px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t21.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.00" style="left:1366px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t28.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.33" style="left:1526px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t05.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:1686px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t12.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.00" style="left:1846px;top:486px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t19.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.06" style="left:-74px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t26.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.74" style="left:86px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t03.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.43" style="left:246px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t10.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.12" style="left:406px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t17.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="2.85" style="left:566px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t24.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="1.67" style="left:726px;top:606px;width:148px;height:108px"><div class="bk"><video id="wv10" class="clip" src="assets/web/clean/BV1KChX6kEmE.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="1.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="1.00" style="left:886px;top:606px;width:148px;height:108px"><div class="bk"><video id="wv11" class="clip" src="assets/web/clean/BV1SDaJ6QE3P.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="6.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="1.67" style="left:1046px;top:606px;width:148px;height:108px"><div class="bk"><video id="wv12" class="clip" src="assets/web/clean/BV1EBhb6ZEfc.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="0.4" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.85" style="left:1206px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t01.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.12" style="left:1366px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t08.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.43" style="left:1526px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t15.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.74" style="left:1686px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t22.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.06" style="left:1846px;top:606px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t29.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.25" style="left:-74px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t06.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.96" style="left:86px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t13.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.70" style="left:246px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t20.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.33" style="left:566px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t27.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="2.40" style="left:726px;top:726px;width:148px;height:108px"><div class="bk"><video id="wv13" class="clip" src="assets/web/clean/BV1TdpT6tEzf.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="5.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.00" style="left:886px;top:726px;width:148px;height:108px"><div class="bk"><video id="wv14" class="clip" src="assets/web/clean/BV1vQpi6XE2z.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="5.0" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="2.40" style="left:1046px;top:726px;width:148px;height:108px"><div class="bk"><video id="wv15" class="clip" src="assets/web/clean/BV1b9ad6xEnD.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="0.5" data-track-index="4"></video></div><div class="fr"></div></div>
+<div class="tile" data-d="3.33" style="left:1206px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t04.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.70" style="left:1526px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t11.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.96" style="left:1686px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t18.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.25" style="left:1846px;top:726px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t25.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.54" style="left:-74px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t02.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.31" style="left:86px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t09.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.12" style="left:246px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t16.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.00" style="left:406px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t23.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.01" style="left:566px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t30.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.28" style="left:726px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t07.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.00" style="left:886px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t14.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="3.28" style="left:1046px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t21.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.01" style="left:1206px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t28.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.00" style="left:1366px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t05.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.12" style="left:1526px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t12.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.31" style="left:1686px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t19.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.54" style="left:1846px;top:846px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t26.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.94" style="left:-74px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t03.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.77" style="left:86px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t10.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:246px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t17.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.66" style="left:406px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t24.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.81" style="left:566px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t01.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.22" style="left:726px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t08.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.00" style="left:886px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t15.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.22" style="left:1046px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t22.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="4.81" style="left:1206px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t29.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="5.66" style="left:1366px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t06.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="6.67" style="left:1526px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t13.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="7.77" style="left:1686px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t20.jpg"></div><div class="fr"></div></div>
+<div class="tile" data-d="8.94" style="left:1846px;top:966px;width:148px;height:108px"><div class="bk"><img src="assets/web/tiles/t27.jpg"></div><div class="fr"></div></div>
+</div>
+<div class="tile hot" data-c="3" data-r="2" data-v="115" data-d="4.47" style="left:406px;top:246px;width:148px;height:108px"><div class="bk"><video id="wv16" class="clip" src="assets/web/clean/BV16MJY6yEKq.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="4.6" data-track-index="5"></video></div><div class="fr"></div></div>
+<div class="tile hot" data-c="9" data-r="2" data-v="78" data-d="4.47" style="left:1366px;top:246px;width:148px;height:108px"><div class="bk"><video id="wv17" class="clip" src="assets/web/clean/BV186pc65E68.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="5.9" data-track-index="5"></video></div><div class="fr"></div></div>
+<div class="tile hot" data-c="3" data-r="6" data-v="72" data-d="4.47" style="left:406px;top:726px;width:148px;height:108px"><div class="bk"><video id="wv18" class="clip" src="assets/web/clean/BV1b9ad6xEnD.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.5" data-track-index="5"></video></div><div class="fr"></div></div>
+<div class="tile hot" data-c="9" data-r="6" data-v="49" data-d="4.47" style="left:1366px;top:726px;width:148px;height:108px"><div class="bk"><video id="wv19" class="clip" src="assets/web/clean/BV12Zhm6oE6m.mp4" muted playsinline data-start="0" data-duration="3.4" data-media-start="2.6" data-track-index="5"></video></div><div class="fr"></div></div>
+</div>
+
+  <div id="hostwrap"><div id="hostbox"><video id="host" class="clip" src="assets/host.mp4" muted playsinline data-start="0" data-duration="71.4" data-track-index="1"></video></div></div>
+  <div id="hostrec" class="rec">柳爷 · 实测</div>
+  <div id="hostfb" class="fb"><i></i><i></i><i></i><i></i></div>
+
+  <div id="g1" class="ghost" style="left:76px;top:465px">做不到<span class="a">？</span></div>
+  <div id="meet" class="tag" style="left:1240px;top:300px">遇到我</div>
+
+  <div id="s5" class="abs" style="inset:0;z-index:4">
+    <div id="s5k" class="mono" style="position:absolute;left:76px;top:130px;color:#FF5A1F">STEP 01 · 拆壁垒</div>
+    <div class="h1" style="left:70px;top:170px"><div class="line"><span id="s5a">打破 Claude 的</span></div><div class="line"><span id="s5b" class="a">技术壁垒</span></div></div>
+    <div id="bricks"></div>
+    <div id="s5fb" class="fb" style="left:290px;top:530px;width:730px;height:300px"><i></i><i></i><i></i><i></i></div>
+    <div id="s5st" class="stamp" style="left:860px;top:455px;transform:rotate(-8deg)">打 破</div>
+  </div>
+
+  <div id="play"></div>
+  <video id="v1" class="full clip" src="assets/web/cleanhd/BV1KChX6kEmE.mp4" muted playsinline data-start="7.42" data-duration="2.98" data-media-start="4.5" data-track-index="2"></video>
+  <div id="lab"><i></i>全是大模型写的代码</div>
+  <div id="codeside"><div id="code"></div></div>
+  <video id="shot" class="clip" src="assets/web/cleanhd/BV1KChX6kEmE.mp4" muted playsinline data-start="9.95" data-duration="2.4" data-media-start="7.03" data-track-index="3"></video>
+
+  <!-- ===== 8–83 s ===== -->
+  <div id="strip" class="abs" style="left:56px;top:940px;z-index:15;display:flex;gap:10px"></div>
+
+  <!-- 9 可不是视频生成模型做的 -->
+  <div id="s9" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">NOT · VIDEO GEN</div>
+    <div class="big" id="s9a" style="left:0;width:1920px;top:300px;text-align:center">视频生成模型</div>
+    <div id="s9x" class="abs" style="left:430px;top:395px;width:1060px;height:18px;background:var(--acc);border-radius:9px;transform-origin:0 50%;z-index:5"></div>
+    <div class="big" id="s9b" style="left:0;width:1920px;top:560px;text-align:center;color:var(--acc)">代码 · 一帧帧渲染</div>
+  </div>
+
+  <!-- 10 成本 -->
+  <div id="s10" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">COST · 成本</div>
+    <div class="h2" style="left:76px;top:170px">便宜得<span class="a">多得多</span></div>
+    <div class="baseline abs" style="left:420px;top:900px;width:1080px;height:4px;background:var(--ink)"></div>
+    <div id="barA" class="bar" style="left:560px;width:320px;height:560px;background:#D9D4CA"><b>按秒付费</b></div>
+    <div id="barB" class="bar" style="left:1040px;width:320px;height:120px;background:var(--acc)"><b style="color:#fff">本机渲染</b></div>
+    <div class="blab" style="left:560px;width:320px">视频生成</div>
+    <div class="blab" style="left:1040px;width:320px">写代码</div>
+  </div>
+
+  <!-- 11–16 六种形式 -->
+  <video id="f1" class="full clip form" src="assets/web/cleanhd/BV1SDaJ6QE3P.mp4" muted playsinline data-start="15.4" data-duration="1.75" data-media-start="7.4" data-track-index="2"></video>
+  <video id="f2" class="full clip form" src="assets/web/cleanhd/BV12fp869EXm.mp4" muted playsinline data-start="17.1" data-duration="1.42" data-media-start="3.4" data-track-index="3"></video>
+  <video id="f3" class="full clip form" src="assets/web/cleanhd/BV1Tsps6kE6z.mp4" muted playsinline data-start="18.46" data-duration="1.18" data-media-start="2.4" data-track-index="2"></video>
+  <video id="f4" class="full clip form" src="assets/web/cleanhd/BV1C5np69E2V.mp4" muted playsinline data-start="19.58" data-duration="1.42" data-media-start="7.4" data-track-index="3"></video>
+  <video id="f5" class="full clip form" src="assets/web/cleanhd/BV1TdpT6tEzf.mp4" muted playsinline data-start="20.94" data-duration="1.18" data-media-start="7.8" data-track-index="2"></video>
+  <video id="f6" class="full clip form" src="assets/web/cleanhd/BV1vQpi6XE2z.mp4" muted playsinline data-start="22.06" data-duration="2.8" data-media-start="7.0" data-track-index="3"></video>
+  <div id="grid" class="abs" style="inset:0;z-index:13">
+    <div class="gc" data-i="0"><video id="gv1" class="clip" src="assets/web/cleanhd/BV1SDaJ6QE3P.mp4" muted playsinline data-start="22.9" data-duration="1.95" data-media-start="5.0" data-track-index="6"></video><span>产品宣传片</span></div>
+    <div class="gc" data-i="1"><video id="gv2" class="clip" src="assets/web/cleanhd/BV12fp869EXm.mp4" muted playsinline data-start="22.9" data-duration="1.95" data-media-start="4.8" data-track-index="7"></video><span>企业发布会</span></div>
+    <div class="gc" data-i="2"><video id="gv3" class="clip" src="assets/web/cleanhd/BV1Tsps6kE6z.mp4" muted playsinline data-start="22.9" data-duration="1.95" data-media-start="3.8" data-track-index="8"></video><span>知识科普</span></div>
+    <div class="gc" data-i="3"><video id="gv4" class="clip" src="assets/web/cleanhd/BV1C5np69E2V.mp4" muted playsinline data-start="22.9" data-duration="1.95" data-media-start="8.8" data-track-index="16"></video><span>传统文化</span></div>
+    <div class="gc" data-i="4"><video id="gv5" class="clip" src="assets/web/cleanhd/BV1TdpT6tEzf.mp4" muted playsinline data-start="22.9" data-duration="1.95" data-media-start="9.2" data-track-index="17"></video><span>3D 建模演示</span></div>
+    <div class="gc gc6" data-i="5"><span>游戏 Demo</span></div>
+  </div>
+
+  <!-- 17 Opus 5.5 -->
+  <div id="s17" class="sc" style="z-index:14;background:rgba(245,243,238,0)">
+    <div class="ol" id="ol1" style="top:90px">OPUS 5.5 · OPUS 5.5 · OPUS 5.5 · OPUS 5.5 · OPUS 5.5 ·</div>
+    <div class="ol" id="ol2" style="top:770px">OPUS 5.5 · OPUS 5.5 · OPUS 5.5 · OPUS 5.5 · OPUS 5.5 ·</div>
+    <div class="mono kick" id="s17k" style="left:0;width:1920px;text-align:center;top:330px;font-size:26px">这些视频 · 全都是</div>
+    <div id="opus" class="abs" style="left:0;width:1920px;top:370px;text-align:center;font-family:Anton;font-size:300px;line-height:1;color:var(--ink)">OPUS <span style="color:var(--acc)">5.5</span></div>
+    <div class="mono kick" id="s17m" style="left:0;width:1920px;text-align:center;top:700px;font-size:26px">做的</div>
+  </div>
+
+  <!-- 18–19 成品盒子 -->
+  <div id="s18" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">SOURCE · 信源</div>
+    <div class="h2" style="left:76px;top:170px">你看到的只是<span class="a">成品</span></div>
+    <div class="hand" id="c1" style="left:96px"><img src="assets/web/tiles/t05.jpg"><em>一手</em></div>
+    <div class="hand" id="c2" style="left:486px"><img src="assets/web/tiles/t05.jpg" style="filter:blur(3px) saturate(.7)"><em>二手</em></div>
+    <div class="hand" id="c3" style="left:876px"><img src="assets/web/tiles/t05.jpg" style="filter:blur(7px) saturate(.4) contrast(.8)"><em>三手</em></div>
+    <div class="arr" id="a1" style="left:408px">→</div>
+    <div class="arr" id="a2" style="left:798px">→</div>
+  </div>
+  <div id="box" class="abs" style="left:459px;top:470px;width:420px;height:300px;z-index:5">
+    <div id="lid" class="lid"></div>
+    <div class="boxb">成品</div>
+    <div id="notes"></div>
+  </div>
+  <div id="s19k" class="sc"><div class="h2" style="left:76px;top:170px">怎么做？<span class="a">没人告诉你</span></div></div>
+
+  <!-- 20 凭什么 -->
+  <div id="rays" class="abs" style="left:-540px;top:-960px;width:3000px;height:3000px;z-index:1;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,90,31,.16) 0deg 9deg, rgba(255,255,255,0) 9deg 18deg)"></div>
+  <div id="s20" class="sc">
+    <div class="ghost" id="pq" style="left:76px;top:465px">凭什么<span class="a">？</span></div>
+    <div class="h2" id="pq2" style="left:1290px;top:430px;font-size:76px;line-height:1.2">只有<br><span class="a" style="font-family:Anton;font-size:96px">OPUS 5.5</span></div>
+  </div>
+
+  <!-- 21–23 剪影 -->
+  <div id="s21" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">BLOGGERS · 博主们</div>
+    <div class="h2" id="s21h" style="left:76px;top:170px">全都只用<span class="a">一个</span></div>
+    <div id="fOpus" class="fig" style="left:529px;top:330px;width:280px;height:364px"></div>
+    <div id="o1" class="fig other" style="left:130px;top:470px;width:170px;height:221px"></div>
+    <div id="o2" class="fig other" style="left:1040px;top:470px;width:170px;height:221px"></div>
+    <div id="bloggers" class="abs" style="left:160px;top:830px;width:1020px;height:120px"></div>
+    <svg id="arrows" class="abs" style="left:0;top:0;z-index:3" width="1300" height="1080"></svg>
+    <div class="flab" id="lOpus" style="left:529px;width:280px;top:705px">Opus 5.5</div>
+    <div class="flab" id="lO" style="left:90px;width:1160px;top:705px;justify-content:space-between;display:flex"><span>其他模型</span><span>其他模型</span></div>
+  </div>
+  <div id="s23" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">OTHER MODELS · 别的模型</div>
+    <div class="h2" style="left:76px;top:170px">耗费大量的<span class="a">时间</span>和<span class="a">精力</span></div>
+    <svg id="clock" class="abs" style="left:300px;top:380px" width="360" height="360" viewBox="0 0 360 360">
+      <circle cx="180" cy="180" r="160" fill="#fff" stroke="#16140F" stroke-width="10"/>
+      <g stroke="#16140F" stroke-width="6">
+        <line x1="180" y1="34" x2="180" y2="60"/><line x1="326" y1="180" x2="300" y2="180"/><line x1="180" y1="326" x2="180" y2="300"/><line x1="34" y1="180" x2="60" y2="180"/>
+      </g>
+      <line id="hh" x1="180" y1="180" x2="180" y2="95" stroke="#16140F" stroke-width="14" stroke-linecap="round"/>
+      <line id="mh" x1="180" y1="180" x2="180" y2="60" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="180" cy="180" r="14" fill="#16140F"/>
+    </svg>
+    <svg id="glass" class="abs" style="left:800px;top:370px" width="240" height="380" viewBox="0 0 240 380">
+      <rect x="20" y="0" width="200" height="22" rx="8" fill="#16140F"/><rect x="20" y="358" width="200" height="22" rx="8" fill="#16140F"/>
+      <path d="M40 22 L200 22 L128 190 L200 358 L40 358 L112 190 Z" fill="#fff" stroke="#16140F" stroke-width="8" stroke-linejoin="round"/>
+      <path id="sandTop" d="M58 40 L182 40 L124 176 L116 176 Z" fill="#FF5A1F"/>
+      <path id="sandBot" d="M50 350 L190 350 L120 300 Z" fill="#FF5A1F"/>
+      <line id="sandFall" x1="120" y1="186" x2="120" y2="345" stroke="#FF5A1F" stroke-width="5"/>
+    </svg>
+    <div class="abs" style="left:1140px;top:400px;z-index:4">
+      <div class="mono" style="font-size:24px;color:var(--ink);margin-bottom:14px">精力</div>
+      <div id="batt" style="display:flex;flex-direction:column-reverse;gap:10px;width:180px;padding:14px;border:8px solid #16140F;border-radius:18px;background:#fff"></div>
+    </div>
+  </div>
+
+  <!-- 24 好那这事我来做 -->
+  <div id="confetti" class="abs" style="inset:0;z-index:7;pointer-events:none"></div>
+  <div id="s24" class="sc"><div class="ghost" style="left:76px;top:465px">我来做<span class="a">。</span></div></div>
+
+  <!-- 25 几亿 TOKEN -->
+  <div id="s25" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">BURN · 爆肝</div>
+    <div class="h2" style="left:76px;top:170px">烧掉的 TOKEN</div>
+    <div id="cnt" class="abs" style="left:76px;top:400px;font-family:Anton;font-size:220px;line-height:1;color:var(--ink);white-space:nowrap">0</div>
+    <div id="cntz" class="abs" style="left:76px;top:380px;font-weight:900;font-size:240px;line-height:1;white-space:nowrap">几<span style="color:var(--acc)">亿</span><span style="font-family:Anton;font-size:120px;margin-left:24px;font-weight:400">TOKEN</span></div>
+  </div>
+
+  <!-- 26 用魔法打败魔法 -->
+  <div id="s26" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">MAGIC × MAGIC</div>
+    <div class="h2" style="left:76px;top:170px">用魔法<span class="a">打败</span>魔法</div>
+    <div id="m1" class="fig" style="left:150px;top:420px;width:260px;height:338px;transform:scaleX(-1)"></div>
+    <div id="m2" class="fig" style="left:900px;top:420px;width:260px;height:338px"></div>
+    <div id="wand" class="abs" style="left:380px;top:560px;width:0;height:10px;background:var(--ink);border-radius:5px;z-index:4"></div>
+    <div id="spark" class="abs" style="left:840px;top:500px;width:120px;height:120px;z-index:5;background:radial-gradient(circle, #fff 0 18%, var(--acc) 19% 34%, rgba(255,90,31,0) 35%);"></div>
+    <div class="flab" style="left:150px;width:260px;top:770px">Opus 5.5</div>
+    <div class="flab" style="left:900px;width:260px;top:770px">Opus 5.5</div>
+  </div>
+
+  <!-- 27 盒子打开 → SOP -->
+  <div id="s27" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">OPEN · 拆开成品</div>
+    <div class="h2" style="left:76px;top:170px">做成 agent 都能照做的 <span class="a">SOP</span></div>
+    <div class="card3" id="k1" style="left:300px">审美</div>
+    <div class="card3" id="k2" style="left:520px">思路</div>
+    <div class="card3" id="k3" style="left:740px">代码</div>
+    <div id="sop" class="doc" style="left:519px;top:330px"><b>SOP</b><i></i><i></i><i></i><i style="width:60%"></i></div>
+    <div id="skill" class="panel" style="left:96px;top:300px;width:1140px;height:700px"><img id="skillimg" src="assets/shots/skillmd.png" style="position:absolute;left:-260px;top:-330px;width:1400px"></div>
+  </div>
+
+  <!-- 28 四个模型都能用 -->
+  <div id="s28" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">ANY AGENT · 都能用</div>
+    <div class="h2" style="left:76px;top:170px">你的模型<span class="a">都可以</span></div>
+    <div id="q1" class="fig other q" style="left:110px;top:420px;width:200px;height:260px"></div>
+    <div id="q2" class="fig other q" style="left:400px;top:420px;width:200px;height:260px"></div>
+    <div id="q3" class="fig other q" style="left:690px;top:420px;width:200px;height:260px"></div>
+    <div id="q4" class="fig other q" style="left:980px;top:420px;width:200px;height:260px"></div>
+    <div class="flab ql" id="ql1" style="left:90px;width:240px;top:700px">豆包</div>
+    <div class="flab ql" id="ql2" style="left:380px;width:240px;top:700px">WorkBuddy</div>
+    <div class="flab ql" id="ql3" style="left:670px;width:240px;top:700px">DeepSeek</div>
+    <div class="flab ql" id="ql4" style="left:960px;width:240px;top:700px">Codex</div>
+    <div id="mini" class="abs" style="inset:0;z-index:6"></div>
+  </div>
+
+  <!-- 29 GitHub -->
+  <div id="s29" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">OPEN SOURCE</div>
+    <div id="gh" class="panel" style="left:96px;top:220px;width:1140px;height:712px"><img id="ghimg" src="assets/shots/github.png" style="position:absolute;left:0;top:0;width:1140px"></div>
+    <div id="ghst" class="stamp" style="left:700px;top:640px;font-size:76px;transform:rotate(-10deg)">免费开源</div>
+  </div>
+
+  <!-- 30 群里直接薅 -->
+  <div id="s30" class="sc">
+    <div id="sop2" class="doc" style="left:200px;top:380px"><b>SOP</b><i></i><i></i><i></i><i style="width:60%"></i></div>
+    <svg id="grab" class="abs" style="left:-420px;top:430px;z-index:6" width="420" height="260" viewBox="0 0 420 260">
+      <path d="M0 90 L250 90 Q290 90 300 70 L330 30 Q345 12 360 26 Q372 38 360 58 L340 92 L400 92 Q420 92 420 112 Q420 132 400 132 L392 132 Q410 140 404 160 Q398 176 380 176 Q396 186 388 204 Q380 220 360 218 Q370 236 350 246 Q340 250 320 250 L0 250 Z" fill="#16140F"/>
+    </svg>
+    <div class="h2" style="left:1290px;top:440px;font-size:120px">直接<span class="a">薅</span></div>
+  </div>
+
+  <!-- 31 看一下这个 skill -->
+  <div id="s31" class="sc">
+    <div class="mono kick" style="left:76px;top:130px">PLAY · 看效果</div>
+    <div class="h2" style="left:76px;top:170px">这个 skill 做的视频</div>
+    <div class="panel" style="left:96px;top:330px;width:1140px;height:640px;display:flex;align-items:center;justify-content:center">
+      <div class="cd" id="cd3">3</div><div class="cd" id="cd2">2</div><div class="cd" id="cd1">1</div>
+    </div>
+  </div>
+
+  <!-- 32–33 十五画境样片快闪 -->
+  <video id="h1" class="full clip hj" src="assets/hj1080/16.mp4" muted playsinline data-start="70.16" data-duration="3.0" data-media-start="2.6" data-track-index="2"></video>
+  <video id="h2" class="full clip hj" src="assets/hj1080/07.mp4" muted playsinline data-start="73.16" data-duration="1.1" data-media-start="3.0" data-track-index="3"></video>
+  <video id="h3" class="full clip hj" src="assets/hj1080/12.mp4" muted playsinline data-start="74.26" data-duration="1.1" data-media-start="2.6" data-track-index="2"></video>
+  <video id="h4" class="full clip hj" src="assets/hj1080/09.mp4" muted playsinline data-start="75.36" data-duration="1.0" data-media-start="5.6" data-track-index="3"></video>
+  <video id="h5" class="full clip hj" src="assets/hj1080/06.mp4" muted playsinline data-start="76.36" data-duration="1.0" data-media-start="5.0" data-track-index="2"></video>
+  <video id="h6" class="full clip hj" src="assets/hj1080/01.mp4" muted playsinline data-start="77.36" data-duration="1.0" data-media-start="6.4" data-track-index="3"></video>
+  <video id="h7" class="full clip hj" src="assets/hj1080/10.mp4" muted playsinline data-start="78.36" data-duration="0.9" data-media-start="2.6" data-track-index="2"></video>
+  <video id="h8" class="full clip hj" src="assets/hj1080/13.mp4" muted playsinline data-start="79.26" data-duration="0.9" data-media-start="4.0" data-track-index="3"></video>
+  <video id="h9" class="full clip hj" src="assets/hj1080/15.mp4" muted playsinline data-start="80.16" data-duration="1.2" data-media-start="2.1" data-track-index="2"></video>
+  <div id="endc" class="sc" style="z-index:17;background:var(--bg)">
+    <div class="mono kick" style="left:0;width:1920px;text-align:center;top:360px;font-size:26px">16 种风格 · 免费开源</div>
+    <div class="abs" style="left:0;width:1920px;top:410px;text-align:center;font-weight:900;font-size:150px;line-height:1">十五<span style="color:var(--acc)">画境</span></div>
+  </div>
+
+  <audio id="bgm" src="assets/music/reel.wav" data-start="70.16" data-duration="13.04" data-track-index="50" data-volume="1"></audio>
+  <!--SFX-->
+  <audio id="sy0" src="assets/sfx/flip.wav" data-start="17.1" data-duration="0.6" data-track-index="20" data-volume="0.3"></audio>
+  <audio id="sy1" src="assets/sfx/flip.wav" data-start="18.46" data-duration="0.6" data-track-index="21" data-volume="0.3"></audio>
+  <audio id="sy2" src="assets/sfx/flip.wav" data-start="19.58" data-duration="0.6" data-track-index="22" data-volume="0.3"></audio>
+  <audio id="sy3" src="assets/sfx/flip.wav" data-start="20.94" data-duration="0.6" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="sy4" src="assets/sfx/flip.wav" data-start="22.06" data-duration="0.6" data-track-index="24" data-volume="0.3"></audio>
+  <audio id="sy5" src="assets/sfx/thump.wav" data-start="24.64" data-duration="0.7" data-track-index="25" data-volume="0.7"></audio>
+  <audio id="sy6" src="assets/sfx/slap.wav" data-start="26.85" data-duration="0.5" data-track-index="26" data-volume="0.25"></audio>
+  <audio id="sy7" src="assets/sfx/slap.wav" data-start="27.45" data-duration="0.5" data-track-index="27" data-volume="0.2"></audio>
+  <audio id="sy8" src="assets/sfx/slap.wav" data-start="27.95" data-duration="0.5" data-track-index="28" data-volume="0.16"></audio>
+  <audio id="sy9" src="assets/sfx/af.wav" data-start="45.85" data-duration="0.3" data-track-index="29" data-volume="0.5"></audio>
+  <audio id="sy10" src="assets/sfx/whoosh.wav" data-start="49.76" data-duration="0.5" data-track-index="30" data-volume="0.25"></audio>
+  <audio id="sy11" src="assets/sfx/btn.wav" data-start="51.76" data-duration="0.3" data-track-index="31" data-volume="0.35"></audio>
+  <audio id="sy12" src="assets/sfx/flip.wav" data-start="54.0" data-duration="0.6" data-track-index="32" data-volume="0.25"></audio>
+  <audio id="sy13" src="assets/sfx/flip.wav" data-start="54.32" data-duration="0.6" data-track-index="33" data-volume="0.22"></audio>
+  <audio id="sy14" src="assets/sfx/flip.wav" data-start="54.8" data-duration="0.6" data-track-index="34" data-volume="0.2"></audio>
+  <audio id="sy15" src="assets/sfx/btn.wav" data-start="60.16" data-duration="0.3" data-track-index="35" data-volume="0.4"></audio>
+  <audio id="sy16" src="assets/sfx/btn.wav" data-start="60.64" data-duration="0.3" data-track-index="36" data-volume="0.34"></audio>
+  <audio id="sy17" src="assets/sfx/btn.wav" data-start="61.4" data-duration="0.3" data-track-index="37" data-volume="0.28"></audio>
+  <audio id="sy18" src="assets/sfx/btn.wav" data-start="62.2" data-duration="0.3" data-track-index="38" data-volume="0.22"></audio>
+  <audio id="sy19" src="assets/sfx/thump.wav" data-start="64.2" data-duration="0.7" data-track-index="39" data-volume="0.35"></audio>
+  <audio id="sy20" src="assets/sfx/whoosh.wav" data-start="66.82" data-duration="0.5" data-track-index="40" data-volume="0.3"></audio>
+  <audio id="sy21" src="assets/sfx/thump.wav" data-start="70.16" data-duration="0.7" data-track-index="41" data-volume="0.7"></audio>
+  <audio id="sx1" src="assets/sfx/whoosh.wav" data-start="0.30" data-duration="0.5" data-track-index="10" data-volume="0.35"></audio>
+  <audio id="sx2" src="assets/sfx/af.wav" data-start="2.00" data-duration="0.3" data-track-index="11" data-volume="0.55"></audio>
+  <audio id="sx3" src="assets/sfx/af.wav" data-start="2.42" data-duration="0.3" data-track-index="12" data-volume="0.40"></audio>
+  <audio id="sx4" src="assets/sfx/slap.wav" data-start="4.20" data-duration="0.5" data-track-index="13" data-volume="0.45"></audio>
+  <audio id="sx5" src="assets/sfx/crumble.wav" data-start="6.86" data-duration="1.2" data-track-index="14" data-volume="0.45"></audio>
+  <audio id="sx6" src="assets/sfx/btn.wav" data-start="7.40" data-duration="0.3" data-track-index="15" data-volume="0.5"></audio>
+</div>
+
+<script>
+  // ===== bundled house shutter blur (feOffset filter; translation) → window.attachMotionBlurFilter =====
+
+  (function () {
+    var nextUid = 0;
+
+    // The renderer injects its frame rate into the page before any composition
+    // script runs. The HTML compiler treats inline scripts that spell out that
+    // config's name as runtime bootstrap code and strips them, so the key is
+    // assembled here instead of written literally.
+    var RENDER_CONFIG_KEY = ["__HF_EXPORT", "RENDER_SEEK_CONFIG"].join("_");
+
+    function resolveFps(optionFps) {
+      var explicit = Number(optionFps);
+      if (explicit > 0) return explicit;
+
+      var cfg = window[RENDER_CONFIG_KEY];
+      var renderFps = cfg ? Number(cfg.fps) : 0;
+      if (renderFps > 0) return renderFps;
+
+      var root = document.querySelector("[data-composition-id][data-fps]");
+      var rootFps = root ? Number(root.getAttribute("data-fps")) : 0;
+      if (rootFps > 0) return rootFps;
+
+      return 30;
+    }
+
+    function numOption(value, fallback) {
+      return value !== undefined ? Number(value) : fallback;
+    }
+
+    // objectBoundingBox percentage for a px offset plus padding.
+    function regionPercent(offset, size, padPercent) {
+      return ((offset / size) * 100 + padPercent).toFixed(2) + "%";
+    }
+
+    window.attachMotionBlurFilter = function (selector, tl, opts) {
+      opts = opts || {};
+      var shutterAngle = numOption(opts.shutterAngle, 180);
+      var shutterPhase = numOption(opts.shutterPhase, -90);
+      var requestedSamples = numOption(opts.samplesPerFrame, 16);
+      // Rounded to a power of two (2..64): the averaging tree below pairs inputs level by level.
+      var samples = Number.isFinite(requestedSamples)
+        ? Math.pow(2, Math.round(Math.log2(Math.max(2, Math.min(64, requestedSamples)))))
+        : 16;
+      var axis = opts.axis || "both";
+      var fps = resolveFps(opts.fps);
+      var useX = axis !== "y";
+      var useY = axis !== "x";
+
+      // Untransformed box size; SVG elements have no offsetWidth, so use the
+      // same bbox GSAP uses to resolve their percent transforms.
+      function boxSize(el, horizontal) {
+        var box = typeof el.offsetWidth === "number" ? el : el.getBBox ? el.getBBox() : null;
+        var size = box
+          ? horizontal
+            ? box.offsetWidth || box.width
+            : box.offsetHeight || box.height
+          : 0;
+        return size || el.getBoundingClientRect()[horizontal ? "width" : "height"] || 1;
+      }
+
+      // GSAP x/y may carry a % unit and xPercent/yPercent is a separate term;
+      // resolve both against the element's own box so samples are in px.
+      function readAxis(el, prop, percentProp, size) {
+        var px = parseFloat(gsap.getProperty(el, prop, "px")) || 0;
+        var percent = parseFloat(gsap.getProperty(el, percentProp)) || 0;
+        return px + (percent * size) / 100;
+      }
+
+      function readPosition(el) {
+        return {
+          x: useX ? readAxis(el, "x", "xPercent", boxSize(el, true)) : 0,
+          y: useY ? readAxis(el, "y", "yPercent", boxSize(el, false)) : 0,
+        };
+      }
+
+      // CSS filters run in the element's pre-transform space while GSAP x/y are
+      // post-transform, so a displacement is mapped through the inverse of the
+      // element's own scale/rotation. Ancestor transforms are not compensated.
+      function toFilterSpace(el, dx, dy) {
+        var sx = parseFloat(gsap.getProperty(el, "scaleX")) || 1;
+        var sy = parseFloat(gsap.getProperty(el, "scaleY")) || 1;
+        var theta = ((parseFloat(gsap.getProperty(el, "rotation")) || 0) * Math.PI) / 180;
+        var cos = Math.cos(theta);
+        var sin = Math.sin(theta);
+        return { dx: (dx * cos + dy * sin) / sx, dy: (-dx * sin + dy * cos) / sy };
+      }
+
+      var items = Array.isArray(selector) ? selector : [selector];
+      var targets = items.reduce(function (acc, s) {
+        if (typeof s === "string") {
+          document.querySelectorAll(s).forEach(function (el) {
+            acc.push(el);
+          });
+        } else if (s instanceof Element) {
+          acc.push(s);
+        }
+        return acc;
+      }, []);
+
+      // Read motion from the source element so a fixed-size container owns the bounded filter region.
+      var srcEl = opts.motionSource
+        ? typeof opts.motionSource === "string"
+          ? document.querySelector(opts.motionSource)
+          : opts.motionSource
+        : null;
+
+      var ns = "http://www.w3.org/2000/svg";
+
+      // One SVG filter per target: N offset copies of SourceGraphic averaged
+      // with equal weight. Averaging in sRGB matches AE's default (non-linear)
+      // 8-bpc working space.
+      var state = targets.map(function (el) {
+        var uid = "hf-mbf-" + ++nextUid;
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden;");
+
+        var filter = document.createElementNS(ns, "filter");
+        filter.id = uid;
+        filter.setAttribute("color-interpolation-filters", "sRGB");
+
+        var offsets = [];
+        for (var k = 0; k < samples; k++) {
+          var feOff = document.createElementNS(ns, "feOffset");
+          feOff.setAttribute("in", "SourceGraphic");
+          feOff.setAttribute("dx", "0");
+          feOff.setAttribute("dy", "0");
+          feOff.setAttribute("result", "s" + k);
+          filter.appendChild(feOff);
+          offsets.push(feOff);
+        }
+
+        // Build a balanced averaging tree so each level rounds once before the final filter output.
+        var level = offsets.map(function (_, i) {
+          return "s" + i;
+        });
+        var depth = 0;
+        while (level.length > 1) {
+          var next = [];
+          for (var pi = 0; pi < level.length; pi += 2) {
+            var feComp = document.createElementNS(ns, "feComposite");
+            feComp.setAttribute("operator", "arithmetic");
+            feComp.setAttribute("in", level[pi]);
+            feComp.setAttribute("in2", level[pi + 1]);
+            feComp.setAttribute("k1", "0");
+            feComp.setAttribute("k2", "0.5");
+            feComp.setAttribute("k3", "0.5");
+            feComp.setAttribute("k4", "0");
+            if (level.length > 2) {
+              var name = "l" + depth + "_" + pi / 2;
+              feComp.setAttribute("result", name);
+              next.push(name);
+            }
+            filter.appendChild(feComp);
+          }
+          level = next;
+          depth++;
+        }
+
+        svg.appendChild(filter);
+        document.body.appendChild(svg);
+
+        return {
+          el: el,
+          src: srcEl || el,
+          offsets: offsets,
+          filter: filter,
+          filterId: uid,
+          svg: svg,
+          xs: [],
+          ys: [],
+        };
+      });
+
+      // The element may carry its own inline filter (authored or tweened by
+      // GSAP); the blur is appended to that chain and removed from it, never
+      // written over it.
+      var OWN_FILTER = /\s*url\(["\']?#hf-mbf-\d+["\']?\)/g;
+
+      function baseFilter(el) {
+        return el.style.filter.replace(OWN_FILTER, "").trim();
+      }
+
+      function clearBlur(s) {
+        s.el.style.filter = baseFilter(s.el);
+      }
+
+      var scheduled = false;
+      var disposed = false;
+
+      function cleanup() {
+        disposed = true;
+        state.forEach(function (s) {
+          clearBlur(s);
+          s.svg.remove();
+        });
+      }
+
+      function applyShutter() {
+        if (disposed) return;
+        var shutterTime = shutterAngle / 360 / fps;
+        if (!(shutterTime > 0)) {
+          state.forEach(clearBlur);
+          return;
+        }
+
+        var t0 = tl.time();
+        var duration = tl.duration();
+        var windowStart = t0 + shutterPhase / 360 / fps;
+
+        // Sample target tweens directly instead of seeking the full timeline, preserving video hooks.
+        var toLocal = function (anim, tlTime) {
+          var chain = [];
+          for (var a = anim; a && a !== tl; a = a.parent) chain.unshift(a);
+          var t = tlTime;
+          for (var i = 0; i < chain.length; i++)
+            t = (t - chain[i].startTime()) * chain[i].timeScale();
+          return t;
+        };
+        // EVERY tween of the source element is replayed, not just the x/y ones: a multi-property tween
+        // ({ y, scale }) re-rendered alone would leave `scale` at ITS value while a later scale-only tween
+        // (never replayed) owned the real one — the c2v outro mark landed at 0.9 instead of 0.52 that way.
+        var isReplayable = function (tw) {
+          return !tw._mbTracker;
+        };
+        state.forEach(function (s) {
+          if (!s.tweens || s.tweenStamp !== duration) {
+            s.tweens = gsap.getTweensOf(s.src).filter(isReplayable);
+            s.tweens.sort(function (p, q) {
+              return p.globalTime(0) - q.globalTime(0);
+            });
+            s.tweenStamp = duration;
+          }
+        });
+        // Render, in start order, every tween that has STARTED by tlTime (finished ones at their
+        // end). A tween that has not started yet is skipped: rendering it at 0 would snap the
+        // element to that tween's recorded start value and erase the active tween's motion.
+        var renderAt = function (tlTime) {
+          state.forEach(function (s) {
+            for (var i = 0; i < s.tweens.length; i++) {
+              var tw = s.tweens[i];
+              var lt = toLocal(tw, tlTime);
+              if (lt < 0) continue;
+              tw.render(Math.min(tw.totalDuration(), lt), true, true);
+            }
+          });
+        };
+        var sampleAt = function (k, slot) {
+          var tk = windowStart + ((k + 0.5) / samples) * shutterTime;
+          renderAt(Math.min(duration, Math.max(0, tk)));
+          state.forEach(function (s) {
+            var pos = readPosition(s.src);
+            s.xs[slot] = pos.x;
+            s.ys[slot] = pos.y;
+          });
+        };
+        var moving = false;
+        try {
+          sampleAt(0, 0);
+          sampleAt(samples - 1, samples - 1);
+          for (var m = 0; m < state.length && !moving; m++) {
+            var sm = state[m];
+            if (
+              Math.abs(sm.xs[samples - 1] - sm.xs[0]) >= 0.5 ||
+              Math.abs(sm.ys[samples - 1] - sm.ys[0]) >= 0.5
+            )
+              moving = true;
+          }
+          if (moving) {
+            for (var k = 1; k < samples - 1; k++) sampleAt(k, k);
+          }
+        } finally {
+          renderAt(t0); // put every sampled tween back exactly where the frame left it
+        }
+        if (!moving) {
+          state.forEach(clearBlur);
+          return;
+        }
+        state.forEach(function (s) {
+          var current = readPosition(s.src);
+          var minDx = Infinity;
+          var maxDx = -Infinity;
+          var minDy = Infinity;
+          var maxDy = -Infinity;
+          for (var i = 0; i < samples; i++) {
+            var d = toFilterSpace(s.el, s.xs[i] - current.x, s.ys[i] - current.y);
+            var dx = d.dx;
+            var dy = d.dy;
+            s.offsets[i].setAttribute("dx", dx.toFixed(3));
+            s.offsets[i].setAttribute("dy", dy.toFixed(3));
+            if (dx < minDx) minDx = dx;
+            if (dx > maxDx) maxDx = dx;
+            if (dy < minDy) minDy = dy;
+            if (dy > maxDy) maxDy = dy;
+          }
+
+          // Below half a pixel of smear the average is indistinguishable from
+          // the source — render sharp instead of paying for the filter.
+          if (maxDx - minDx < 0.5 && maxDy - minDy < 0.5) {
+            clearBlur(s);
+            return;
+          }
+
+          // Grow the filter region to cover every copy (objectBoundingBox
+          // units, 10% padding so anti-aliased edges are not clipped).
+          var w = boxSize(s.el, true);
+          var h = boxSize(s.el, false);
+          s.filter.setAttribute("x", regionPercent(minDx, w, -10));
+          s.filter.setAttribute("width", regionPercent(maxDx - minDx, w, 120));
+          s.filter.setAttribute("y", regionPercent(minDy, h, -10));
+          s.filter.setAttribute("height", regionPercent(maxDy - minDy, h, 120));
+          var base = baseFilter(s.el);
+          s.el.style.filter = (base ? base + " " : "") + "url(#" + s.filterId + ")";
+        });
+      }
+
+      // tl.eventCallback("onUpdate") is unavailable under the HyperFrames runtime proxy, so a
+      // tracker tween's onUpdate fires on every seek. Sampling is deferred to a microtask:
+      // seeking GSAP from inside its own render reads stale tween state, while the microtask
+      // runs after the seek returns and before the frame is captured or painted.
+      var _proxy = { t: 0 };
+      // gsap.to() returns the TWEEN (tl.to() would return the timeline), so the tracker can be tagged and added at 0.
+      var _tracker = gsap.to(_proxy, {
+        t: 1,
+        duration: Math.max(tl.duration(), 0.1),
+        ease: "none",
+        onUpdate: function () {
+          if (scheduled) return;
+          scheduled = true;
+          Promise.resolve().then(function () {
+            scheduled = false;
+            applyShutter();
+          });
+        },
+        onInterrupt: cleanup,
+      });
+      _tracker._mbTracker = true;
+      tl.add(_tracker, 0);
+    };
+  })();
+</script>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  function add(parent, html, css) { const d = document.createElement("div"); d.innerHTML = html.trim(); const el = d.firstElementChild; Object.assign(el.style, css || {}); parent.appendChild(el); return el; }
+  const FB = (parent, l, t, w, h) => add(parent, `<div class="fb"><i></i><i></i><i></i><i></i></div>`, { left: l + "px", top: t + "px", width: w + "px", height: h + "px" });
+
+  // ---------- the wall: 13 x 9 flip cards, code on the front, a video on the back ----------
+  const snippets = [
+    [`<span class="k">const</span> tl =`, `  gsap.<b>timeline</b>()`, `tl.to(<span class="k">".cam"</span>,`, `  { z: -800 })`],
+    [`ctx.<b>drawImage</b>(`, `  frame, 0, 0)`, `<span class="k">for</span> (f &lt; 900)`, `  render(f)`],
+    [`scene.<b>add</b>(mesh)`, `mesh.rotation.y`, `  += 0.02`, `cam.lookAt(0)`],
+    [`ease: <span class="k">"power3"</span>`, `duration: <b>0.6</b>`, `stagger: 0.04`, `yoyo: <span class="k">true</span>`],
+    [`<span class="k">&lt;video</span> class=`, `  <b>"clip"</b>`, `data-start=`, `  <span class="k">"7.42"</span>`],
+    [`bloom.<b>strength</b>`, `  = 1.6`, `particles`, `  .emit(<span class="k">4000</span>)`],
+  ];
+  const tiles = [...document.querySelectorAll("#wall .tile")];
+  tiles.forEach((el, i) => { el.querySelector(".fr").innerHTML = snippets[i % snippets.length].join("\n"); });
+  const W = 160, H = 120;
+  const HOT_C = { 3: 530, 9: 1370 }, HOT_R = { 2: 268, 6: 812 }, HW = 470, HH = 264; // the four hits, a bit bigger than before
+  const hotEls = [...document.querySelectorAll("#wall .hot")].map(tile => {
+    const c = +tile.dataset.c, r = +tile.dataset.r, v = +tile.dataset.v;
+    const L = HOT_C[c] - HW / 2, T = HOT_R[r] - HH / 2;
+    const fb = FB($("#wall"), L - 14, T - 14, HW + 28, HH + 28);
+    const chip = add($("#wall"), `<div class="chip"><span class="dot"></span><b>0</b><em>万播放</em></div>`, { left: L + (c < 6 ? 22 : HW - 252) + "px", top: T + HH - 34 + "px" });
+    return { tile, fb, chip, v, to: { left: L, top: T, width: HW, height: HH } };
+  });
+
+  // ---------- 技术壁垒: bricks are lines of code ----------
+  const lines = ["gsap.timeline({ paused:true })", "ctx.drawImage(frame, 0, 0)", "ease: \"power3.out\"", "renderer.setPixelRatio(2)",
+    "data-start=\"7.42\"", "new UnrealBloomPass(...)", "motionBlur: { samples: 8 }", "fps: 60", "class=\"clip\"", "font-weight: 900;",
+    "steps(4)", "Three.Reflector(...)", "cues.py vo.json", "seek-safe timeline", "border-radius: 50%"];
+  const bricks = []; let bi = 0;
+  for (let r = 0; r < 6; r++) {
+    let x = 76 - (r % 2 ? 90 : 0);
+    while (x < 1230) {
+      const w = 190 + ((bi * 53) % 120), L = Math.max(x, 76), R = Math.min(x + w, 1230);
+      if (R - L > 60) {
+        const focus = r >= 1 && r <= 4 && L > 300 && R < 1010;
+        const el = add($("#bricks"), `<div class="brick">${lines[bi % lines.length]}</div>`, { left: L + "px", top: 470 + r * 70 + "px", width: R - L - 14 + "px" });
+        bricks.push({ el, focus, i: bi, cx: (L + R) / 2, cy: 500 + r * 70 });
+      }
+      x += w; bi++;
+    }
+  }
+  $("#code").innerHTML = [
+    `<span class="k">const</span> tl = gsap.timeline({ paused: <span class="k">true</span> });`,
+    `tl.fromTo(<span class="k">"#ring"</span>, { scale: 0 }, {`,
+    `  scale: 1, ease: <span class="k">"power3.out"</span>,`,
+    `  duration: 0.6 }, 1.2);`,
+    `<span class="k">for</span> (let f = 0; f &lt; frames; f++) {`,
+    `  ctx.clearRect(0, 0, W, H);`,
+    `  drawCircle(ctx, n * f % 300);`,
+    `}`, `renderer.render(scene, camera);`].join("\n");
+
+  // ---------- timeline ----------
+  const tl = gsap.timeline({ paused: true });
+  const E = "power3.out", IO = "power3.inOut";
+  const box = (sel, l, t, w, h) => ({ left: l, top: t, width: w, height: h });
+  const HOST = {
+    dot: [1644, 804, 200, 200, 100],   // a round avatar in the corner while the wall plays
+    big: [690, 60, 540, 960, 12],
+    right: [1338, 100, 506, 900, 12],
+  };
+  const S0 = 3.6; // frame 0: zoomed right into one code card
+  // the host video stays 1080x1920; a rect on screen = scale + move + clip window (all sub-pixel smooth)
+  const FACE_Y = 0.45;
+  function hostProps(l, tp, w, h, rad) {
+    const s = Math.max(w / 1080, h / 1920), lw = w / s, lh = h / s;
+    const cy = Math.min(Math.max(1920 * FACE_Y, lh / 2), 1920 - lh / 2);
+    const L = 540 - lw / 2, T = cy - lh / 2, r = rad / s;
+    return { x: l - L * s, y: tp - T * s, scale: s, clipPath: `inset(${T}px ${1080 - L - lw}px ${1920 - T - lh}px ${L}px round ${r}px)` };
+  }
+  const corners = [...document.querySelectorAll("#hostfb i")];
+  const cornerXY = (l, tp, w, h) => [[l - 16, tp - 16], [l + w + 16 - 34, tp - 16], [l - 16, tp + h + 16 - 34], [l + w + 16 - 34, tp + h + 16 - 34]];
+  const placeHost = (m, t, d) => {
+    const [l, tp, w, h, rad] = HOST[m];
+    tl.to("#hostbox", { ...hostProps(l, tp, w, h, rad), duration: d, ease: IO }, t);
+    tl.to("#hostrec", { x: l + 18, y: tp + 18, duration: d, ease: IO }, t);
+    cornerXY(l, tp, w, h).forEach(([x, y], i) => tl.to(corners[i], { x, y, duration: d, ease: IO }, t));
+  };
+  // frame 0: zoomed into one code card; the host is a round avatar in the corner
+  gsap.set("#hostbox", hostProps(...HOST.dot));
+  gsap.set("#hostrec", { left: 0, top: 0, x: HOST.big[0] + 18, y: HOST.big[1] + 18, opacity: 0 });
+  gsap.set("#hostfb", { left: 0, top: 0, width: 0, height: 0, opacity: 0 });
+  cornerXY(...HOST.big.slice(0, 4)).forEach(([x, y], i) => gsap.set(corners[i], { x, y }));
+  gsap.set("#wall", { scale: S0 });
+  gsap.set(tiles.map(t => t.querySelector(".bk")), { scaleX: 0 });
+  gsap.set(hotEls.map(h => h.fb), { opacity: 0, scale: 1.25, transformOrigin: "50% 50%" });
+  gsap.set(hotEls.map(h => h.chip), { opacity: 0, y: 20 });
+  gsap.set(["#g1", "#meet", "#s5", "#play", "#lab", "#codeside", "#s5st", "#s5fb"], { opacity: 0 });
+
+  // 0.25 「这些 Claude 做的视频」: the centre card flips, the flip runs outward — every card turns into a video
+  tiles.forEach(el => {
+    const t = 0.25 + Math.pow(+el.dataset.d, 0.8) * 0.05;
+    tl.to(el.querySelector(".fr"), { scaleX: 0, duration: 0.1, ease: "power2.in" }, t);
+    tl.to(el.querySelector(".bk"), { scaleX: 1, duration: 0.12, ease: "power2.out" }, t + 0.1);
+  });
+  // 0.6–1.4 the camera pulls far back: a whole wall of videos
+  tl.to("#wall", { scale: 1, duration: 0.85, ease: IO }, 0.6);
+  // 1.3–2.8 「现在全网流量巨大」: everything goes 迷糊, the hits snap into focus
+  tl.to("#tiles", { filter: "blur(4px) saturate(.65)", opacity: .6, duration: 0.5, ease: "power2.out" }, 1.45);
+  hotEls.forEach((h, i) => {
+    const t = 1.95 + i * 0.14;
+    tl.to(h.tile, { ...h.to, duration: 0.45, ease: "back.out(1.4)" }, t - 0.3);
+    tl.to(h.fb, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out" }, t);
+    tl.to(h.chip, { opacity: 1, y: 0, duration: 0.3, ease: E }, t + 0.05);
+    const o = { v: 0 }, b = h.chip.querySelector("b");
+    tl.to(o, { v: h.v, duration: 0.35, ease: "power2.out", onUpdate: () => { b.textContent = Math.round(o.v); } }, t + 0.05);
+  });
+
+  // 2.8 「你做不到啊」: the round avatar grows into the big upright frame (变形接力)
+  tl.to("#wall", { opacity: 0, scale: 1.12, duration: 0.45, ease: "power2.in" }, 2.82);
+  placeHost("big", 2.82, 0.55);
+  tl.to(["#hostfb", "#hostrec"], { opacity: 1, duration: 0.15 }, 3.4);
+  tl.fromTo("#g1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 3.0);
+  // 4.2 「遇到我」: sticker slaps on
+  tl.fromTo("#meet", { opacity: 0, scale: 1.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: "back.out(2)" }, 4.18);
+  // 4.6 「今天我就帮大家」: host to the right column, the left page opens
+  tl.to(["#g1", "#meet"], { opacity: 0, duration: 0.25 }, 4.56);
+  tl.to("#hostfb", { opacity: 0, duration: 0.12 }, 4.56);
+  placeHost("right", 4.6, 0.6);
+  tl.set("#s5", { opacity: 1 }, 4.7);
+  tl.fromTo("#s5k", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, 4.8);
+  tl.fromTo("#s5a", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: E }, 5.0);
+  tl.fromTo("#s5b", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: E }, 5.12);
+  // bricks lay down blurry, row by row
+  bricks.forEach(b => {
+    tl.fromTo(b.el, { opacity: 0, y: -30, filter: "blur(3px)" }, { opacity: 1, y: 0, filter: "blur(3px)", duration: 0.3, ease: E }, 5.15 + (b.cy - 500) / 70 * 0.07 + (b.i % 3) * 0.02);
+  });
+  // 6.48 「技术」: focus box locks, the middle of the wall turns sharp
+  tl.fromTo("#s5fb", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out" }, 6.45);
+  bricks.filter(b => b.focus).forEach(b => tl.to(b.el, { filter: "blur(0px)", duration: 0.15 }, 6.5));
+  // 6.86 「壁垒」 end → the wall breaks
+  bricks.forEach(b => {
+    const dx = (b.cx - 655) * (b.focus ? 1.4 : 0.5) + ((b.i * 37) % 60 - 30);
+    const dy = (b.focus ? -120 : 60) + ((b.i * 53) % 220);
+    tl.to(b.el, { x: dx, y: dy, rotation: ((b.i * 29) % 70) - 35, opacity: b.focus ? 0 : 0.3, duration: 0.55, ease: "power2.out" }, 6.86 + (b.focus ? 0 : 0.04));
+  });
+  tl.to("#s5fb", { scale: 1.08, opacity: 0, duration: 0.3, ease: "power2.out" }, 6.9);
+  tl.fromTo("#s5st", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, 6.88);
+  tl.fromTo("#root", { x: 0 }, { x: 10, duration: 0.04, yoyo: true, repeat: 5, ease: "none" }, 6.9);
+  // 7.36 「看视频」: host leaves at once, press play, footage takes the whole screen
+  tl.to(["#s5"], { opacity: 0, duration: 0.18 }, 7.2);
+  tl.fromTo("#play", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" }, 7.18);
+  tl.to("#play", { scale: .86, duration: 0.06 }, 7.38);
+  tl.to(["#hostwrap", "#hostrec", "#hostfb"], { opacity: 0, duration: 0.08 }, 7.38);
+  tl.set(["#hostwrap", "#hostrec", "#hostfb", "#s5"], { opacity: 0, visibility: "hidden" }, 7.42);
+  tl.set("#play", { opacity: 0 }, 7.46);
+  tl.fromTo("#v1", { scale: .2, borderRadius: 60 }, { scale: 1, borderRadius: 0, duration: 0.32, ease: E }, 7.42);
+  // 8.0 「注意啊这些全是大模型」
+  tl.fromTo("#lab", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 9.5);
+  // 9.92 「一个代码一个代码」: split — picture left, its code right
+  tl.set("#codeside", { opacity: 1 }, 9.95);
+  tl.fromTo("#codeside", { xPercent: 100 }, { xPercent: 0, duration: 0.3, ease: E }, 9.95);
+  tl.fromTo("#code", { y: 0 }, { y: -120, duration: 0.45, ease: "none" }, 9.95);
+  tl.to("#lab", { opacity: 0, duration: 0.15 }, 9.95);
+
+  // ================= 8–83 s =================
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const figSVG = `<svg viewBox="0 0 200 260"><circle cx="100" cy="64" r="52"/><path d="M14 260 Q14 136 100 136 Q186 136 186 260 Z"/></svg>`;
+  document.querySelectorAll(".fig").forEach(el => { el.innerHTML = figSVG; });
+  const tag = (name, z) => add($("#root"), `<div class="ftag"><i></i><span>${name}</span></div>`, { opacity: 0, zIndex: z });
+  gsap.set([".sc", "#box", "#rays", "#strip", ".form", ".hj", "#grid", "#confetti"], { opacity: 0 });
+
+  // 10.0–12.3 「一个代码一个代码 一帧一帧写出来的」: code keeps scrolling, a film strip lights frame by frame
+  $("#code").innerHTML += "\n" + [
+    `<span class="k">const</span> stars = <span class="k">new</span> Points(geo, mat);`,
+    `stars.rotation.z += 0.004;`, `bloom.strength = 1.6;`,
+    `<span class="k">for</span> (const p <span class="k">of</span> particles) {`, `  p.y -= p.v * dt;`, `  p.alpha *= 0.96;`, `}`,
+    `tl.to(<span class="k">"#beam"</span>, { scaleY: 1, stagger: 0.05 });`, `flash(<span class="k">"#fff"</span>, 0.12);`,
+    `renderer.render(scene, camera);`, `encoder.addFrame(canvas);`].join("\n");
+  tl.to("#code", { y: -520, duration: 1.95, ease: "none" }, 10.4);
+  for (let i = 0; i < 8; i++) add($("#strip"), `<div class="fcell"></div>`);
+  const fcells = [...document.querySelectorAll("#strip .fcell")];
+  tl.to("#strip", { opacity: 1, duration: 0.2 }, 10.7);
+  [10.96, 11.2, 11.44, 11.6, 11.76, 11.92, 12.08, 12.16].forEach((t, i) => tl.to(fcells[i], { backgroundColor: "#FF5A1F", borderColor: "#FF5A1F", duration: 0.06 }, t));
+  tl.set(["#codeside", "#shot", "#strip", "#v1"], { opacity: 0 }, 12.3);
+
+  // 12.3 「可不是视频生成模型做的」: strike it out, write the real answer
+  tl.set("#s9", { opacity: 1 }, 12.3);
+  tl.fromTo("#s9a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 12.4);
+  tl.fromTo("#s9x", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.inOut" }, 12.95);
+  tl.to("#s9a", { color: "#B8B1A4", duration: 0.2 }, 13.1);
+  tl.fromTo("#s9b", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 13.3);
+  tl.set("#s9", { opacity: 0 }, 13.82);
+
+  // 13.84 「成本上要便宜得多得多」: two bars, no made-up prices
+  tl.set("#s10", { opacity: 1 }, 13.82);
+  tl.fromTo("#barA", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: E }, 14.1);
+  tl.fromTo("#barB", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: E }, 14.45);
+  tl.fromTo("#s10 .h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 14.45);
+  tl.set("#s10", { opacity: 0 }, 15.4);
+
+  // 15.4–23.0 six forms, each one flips in like a card
+  const forms = [["#f1", 15.4, "产品宣传片"], ["#f2", 17.1, "企业发布会"], ["#f3", 18.46, "知识科普讲解"], ["#f4", 19.58, "传统文化输出"], ["#f5", 20.94, "3D 建模演示"], ["#f6", 22.06, "游戏 Demo"]];
+  const ftags = forms.map(f => tag(f[2], 15));
+  forms.forEach(([id, t], i) => {
+    if (i) tl.to(forms[i - 1][0], { scaleX: 0.02, duration: 0.1, ease: "power2.in" }, t - 0.1);
+    tl.set(id, { opacity: 1 }, t);
+    tl.fromTo(id, { scaleX: 0.02 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, t);
+    if (i) tl.set([forms[i - 1][0], ftags[i - 1]], { opacity: 0 }, t);
+    tl.fromTo(ftags[i], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.22, ease: E }, t + 0.08);
+  });
+  // 22.96 「等等形式」: the last one shrinks into a grid of all six
+  const gcs = [...document.querySelectorAll(".gc")];
+  const GX = i => 96 + (i % 3) * 584, GY = i => 213 + Math.floor(i / 3) * 339;
+  gcs.forEach((el, i) => { el.style.left = GX(i) + "px"; el.style.top = GY(i) + "px"; });
+  tl.set("#grid", { opacity: 1 }, 22.92);
+  tl.to(ftags[5], { opacity: 0, duration: 0.12 }, 22.92);
+  tl.to("#f6", { x: GX(5), y: GY(5), scale: 560 / 1920, borderRadius: 40, transformOrigin: "0 0", duration: 0.35, ease: IO }, 22.94);
+  gcs.slice(0, 5).forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: E }, 22.96 + i * 0.05));
+  // 23.76 「这些视频全都是」: the six pull into the middle …
+  tl.to(gcs.slice(0, 5), { x: (i) => 680 - GX(i), y: (i) => 382 - GY(i), scale: 0.4, duration: 0.7, ease: "power3.in" }, 23.9);
+  tl.to("#f6", { x: 960 - 112, y: 540 - 63, scale: 0.1167, duration: 0.7, ease: "power3.in" }, 23.9);
+  tl.to(gcs.slice(0, 5).map(g => g.querySelector("span")), { opacity: 0, duration: 0.2 }, 23.9);
+  tl.set("#s17", { opacity: 1 }, 23.85);
+  tl.fromTo("#s17k", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: E }, 23.86);
+  // … 24.66 「Opus 5.5」: and slam into the big word (冲击音 2/3)
+  tl.to("#s17", { backgroundColor: "#F5F3EE", duration: 0.06 }, 24.62);
+  tl.set(["#grid", "#f6"], { opacity: 0 }, 24.7);
+  tl.fromTo("#opus", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 24.64);
+  tl.fromTo("#ol1", { x: 0, opacity: 0 }, { x: -700, opacity: 1, duration: 1.1, ease: "none" }, 24.66);
+  tl.fromTo("#ol2", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: "none" }, 24.66);
+  tl.fromTo("#root", { x: 0 }, { x: 10, duration: 0.04, yoyo: true, repeat: 5, ease: "none" }, 24.7);
+  tl.fromTo("#s17m", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 25.36);
+  tl.to("#s17", { opacity: 0, duration: 0.2 }, 25.66);
+
+  // 25.7 host comes back in the right frame
+  tl.set(["#hostwrap", "#hostrec", "#hostfb"], { visibility: "visible" }, 25.68);
+  tl.fromTo(["#hostwrap", "#hostrec"], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 25.7);
+  const fbOn = t => tl.to("#hostfb", { opacity: 1, duration: 0.15 }, t), fbOff = t => tl.to("#hostfb", { opacity: 0, duration: 0.1 }, t);
+  const recTo = (o, t) => tl.to("#hostrec", { opacity: o, duration: 0.15 }, t);
+
+  // 25.76–29.3 「没有第一手信源 你们看到的只是成品」: 一手 → 二手 → 三手, then a sealed box
+  tl.set("#s18", { opacity: 1 }, 25.8);
+  gsap.set(["#s18 .h2", "#c1", "#c2", "#c3", "#a1", "#a2"], { opacity: 0 });
+  tl.fromTo("#s18 .kick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 25.85);
+  [["#c1", 26.85], ["#a1", 27.3], ["#c2", 27.45], ["#a2", 27.8], ["#c3", 27.95]].forEach(([s, t]) =>
+    tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t));
+  tl.fromTo("#s18 .h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 27.84);
+  tl.to(["#a1", "#a2"], { opacity: 0, duration: 0.15 }, 28.5);
+  tl.to(["#c1", "#c2", "#c3"], { x: (i) => [423, 33, -357][i], y: 100, scale: 0.3, opacity: 0, duration: 0.4, ease: "power3.in", stagger: 0.05 }, 28.5);
+  tl.fromTo("#box", { opacity: 0, y: -60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 28.75);
+  // 29.36–31.9 「并没有人告诉你…怎么做」: question notes pile on, the box won't open
+  tl.to("#s18 .h2", { opacity: 0, duration: 0.15 }, 29.3);
+  tl.set("#s19k", { opacity: 1 }, 29.3);
+  tl.fromTo("#s19k .h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 29.36);
+  const notes = [[-50, -40, -12, 29.84], [350, -50, 10, 30.24], [-70, 190, 8, 30.64], [360, 200, -8, 31.04], [150, 90, 4, 31.44]].map(([x, y, r, t]) => {
+    const n = add($("#notes"), `<div class="note">?</div>`, { left: x + "px", top: y + "px" });
+    tl.fromTo(n, { opacity: 0, scale: 1.7, rotation: r * 2 }, { opacity: 1, scale: 1, rotation: r, duration: 0.2, ease: "back.out(2)" }, t);
+    return n;
+  });
+  tl.fromTo("#lid", { y: 0 }, { y: -10, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, 31.5);
+  tl.fromTo("#box", { rotation: 0 }, { rotation: 1.5, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, 31.5);
+  tl.to(["#s18", "#s19k", "#box"], { opacity: 0, duration: 0.2 }, 31.85);
+
+  // 31.92–35.4 「凭什么只有 Opus 5.5」: big frame, rays behind
+  placeHost("big", 31.85, 0.45); fbOn(32.3);
+  tl.to("#rays", { opacity: 1, duration: 0.3 }, 31.95);
+  tl.fromTo("#rays", { rotation: 0 }, { rotation: 24, duration: 3.6, ease: "none" }, 31.9);
+  tl.set("#s20", { opacity: 1 }, 31.9);
+  tl.fromTo("#pq", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 33.26);
+  tl.fromTo("#pq2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 33.84);
+  tl.to(["#s20", "#rays"], { opacity: 0, duration: 0.2 }, 35.35); fbOff(35.35);
+
+  // 35.44–41.1 「这些博主…没拿别的模型去尝试 / Opus 本身就很强」: silhouettes, no logos
+  placeHost("right", 35.4, 0.5);
+  tl.set("#s21", { opacity: 1 }, 35.5);
+  gsap.set(["#s21 .h2", "#fOpus", "#o1", "#o2", "#lOpus", "#lO"], { opacity: 0 });
+  tl.fromTo("#s21 .kick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 35.55);
+  const blog = [0, 1, 2, 3, 4].map(i => {
+    const b = add($("#bloggers"), `<div class="fig" style="left:${i * 230 + 40}px;top:0;width:70px;height:91px">${figSVG}</div>`);
+    b.querySelector("svg").style.fill = "#8C857A";
+    tl.fromTo(b, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: E }, 36.2 + i * 0.06);
+    return b;
+  });
+  tl.fromTo(["#fOpus", "#lOpus"], { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 37.4);
+  const arrowsSvg = $("#arrows");
+  blog.forEach((b, i) => {
+    const x1 = 160 + i * 230 + 75, y1 = 820, x2 = 669 + (i - 2) * 30, y2 = 715;
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    arrowsSvg.insertAdjacentHTML("beforeend", `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}"/>`);
+    tl.to(arrowsSvg.lastElementChild, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: E }, 37.6 + i * 0.04);
+  });
+  tl.fromTo(["#o1", "#o2", "#lO"], { opacity: 0, y: 20 }, { opacity: 0.45, y: 0, duration: 0.3, ease: E }, 38.24);
+  tl.fromTo("#s21 .h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 38.9);
+  tl.to(["#fOpus"], { scale: 1.3, duration: 0.4, ease: "back.out(1.6)" }, 39.6);
+  tl.to("#o1", { x: -60, scale: 0.8, opacity: 0.3, duration: 0.4, ease: E }, 39.66);
+  tl.to("#o2", { x: 60, scale: 0.8, opacity: 0.3, duration: 0.4, ease: E }, 39.66);
+  tl.to("#arrows", { opacity: 0, duration: 0.2 }, 39.6);
+  tl.to("#s21", { opacity: 0, duration: 0.2 }, 41.05);
+
+  // 41.12–45.4 「用别的模型…耗费大量的时间和精力」: clock spins, sand runs out, energy drains
+  placeHost("dot", 41.05, 0.5); recTo(0, 41.05);
+  tl.set("#s23", { opacity: 1 }, 41.15);
+  tl.fromTo(["#clock", "#glass"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: E, stagger: 0.08 }, 41.2);
+  tl.fromTo("#mh", { rotation: 0 }, { rotation: 2160, svgOrigin: "180 180", duration: 4.2, ease: "power1.in" }, 41.2);
+  tl.fromTo("#hh", { rotation: 0 }, { rotation: 180, svgOrigin: "180 180", duration: 4.2, ease: "power1.in" }, 41.2);
+  tl.fromTo("#sandTop", { scaleY: 1 }, { scaleY: 0.05, transformOrigin: "50% 100%", duration: 4.0, ease: "none" }, 41.3);
+  tl.fromTo("#sandBot", { scaleY: 0.15 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 4.0, ease: "none" }, 41.3);
+  const batt = [0, 1, 2, 3, 4].map(() => add($("#batt"), `<div style="height:48px;border-radius:6px;background:#FF5A1F"></div>`));
+  batt.slice().reverse().forEach((c, i) => tl.to(c, { opacity: 0.08, duration: 0.1 }, 43.7 + i * 0.38));
+  tl.to("#s23", { opacity: 0, duration: 0.2 }, 45.38);
+
+  // 45.44 「好那这事儿我来做」: big frame, focus locks, confetti
+  placeHost("big", 45.4, 0.4); recTo(1, 45.6); fbOn(45.85);
+  tl.set("#confetti", { opacity: 1 }, 45.5);
+  const cc = ["#FF5A1F", "#16140F", "#D9D4CA", "#FF5A1F", "#FFFFFF"];
+  for (let i = 0; i < 70; i++) {
+    const c = add($("#confetti"), `<div class="conf"></div>`, { left: rnd() * 1920 + "px", background: cc[i % 5] });
+    tl.fromTo(c, { y: 0, rotation: rnd() * 180 }, { y: 1160 + rnd() * 200, x: (rnd() - 0.5) * 300, rotation: 360 + rnd() * 540, duration: 1.4 + rnd() * 0.6, ease: "power1.in" }, 45.5 + rnd() * 0.35);
+  }
+  tl.set("#s24", { opacity: 1 }, 45.5);
+  tl.fromTo("#s24 .ghost", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 46.8);
+  tl.to(["#s24", "#confetti"], { opacity: 0, duration: 0.2 }, 47.18); fbOff(47.18);
+
+  // 47.2–49.2 「爆肝了几亿个 TOKEN」: a counter flies up, lands on "几亿" (no fake exact number)
+  placeHost("right", 47.2, 0.45);
+  tl.set("#s25", { opacity: 1 }, 47.3);
+  gsap.set("#cntz", { opacity: 0 });
+  tl.fromTo("#s25 .kick, #s25 .h2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 47.35);
+  const cnt = { v: 0 }, cntEl = $("#cnt");
+  tl.to(cnt, { v: 397000000, duration: 0.95, ease: "power2.in", onUpdate: () => { cntEl.textContent = Math.round(cnt.v).toLocaleString("en-US"); } }, 47.6);
+  tl.to("#cnt", { opacity: 0, duration: 0.06 }, 48.52);
+  tl.fromTo("#cntz", { opacity: 0, scale: 1.4, transformOrigin: "0 50%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 48.52);
+  tl.to("#s25", { opacity: 0, duration: 0.2 }, 49.15);
+
+  // 49.2–50.9 「用魔法打败魔法」: two identical silhouettes, one zaps the other
+  tl.set("#s26", { opacity: 1 }, 49.2);
+  tl.fromTo("#s26 .kick, #s26 .h2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 49.22);
+  tl.fromTo("#m1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 49.3);
+  tl.fromTo("#m2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 49.4);
+  tl.fromTo("#wand", { width: 0 }, { width: 440, duration: 0.24, ease: "power3.out" }, 49.76);
+  tl.fromTo("#spark", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1.5, duration: 0.18, ease: "back.out(2)" }, 50.0);
+  tl.to("#spark", { opacity: 0, scale: 2.2, duration: 0.4 }, 50.25);
+  tl.to("#m2", { x: 70, rotation: 10, duration: 0.25, ease: "power3.out" }, 50.02);
+  tl.to("#s26", { opacity: 0, duration: 0.2 }, 50.9);
+
+  // 50.96–58.9 the box opens: 审美 / 思路 / 代码 fly out, fold into one SOP, which is the real SKILL.md
+  tl.set("#s27", { opacity: 1 }, 50.96);
+  gsap.set(["#s27 .h2", "#k1", "#k2", "#k3", "#sop", "#skill"], { opacity: 0 });
+  tl.to("#notes", { opacity: 0, duration: 0.01 }, 50.9);
+  tl.set("#box", { rotation: 0 }, 50.9);
+  tl.fromTo("#box", { opacity: 0, y: 160 }, { opacity: 1, y: 80, duration: 0.35, ease: E }, 50.98);
+  tl.fromTo("#s27 .kick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 51.0);
+  tl.fromTo("#lid", { x: 0, y: 0, rotation: 0, opacity: 1 }, { x: -40, y: -150, rotation: -14, opacity: 0, duration: 0.45, ease: "power3.out" }, 51.76);
+  [["#k1", 54.0, 269], ["#k2", 54.32, 49], ["#k3", 54.8, -171]].forEach(([s, t, dx]) =>
+    tl.fromTo(s, { opacity: 0, x: dx, y: 200, scale: 0.3 }, { opacity: 1, x: 0, y: -170, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, t));
+  tl.to(["#k1", "#k2", "#k3"], { x: (i) => [269, 49, -171][i], y: -10, scale: 0.4, opacity: 0, duration: 0.3, ease: "power3.in", stagger: 0.04 }, 55.55);
+  tl.to("#box", { opacity: 0, y: 140, duration: 0.3 }, 55.6);
+  tl.fromTo("#sop", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 55.88);
+  tl.fromTo("#s27 .h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 56.24);
+  tl.to("#sop", { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.in" }, 56.7);
+  tl.fromTo("#skill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: E }, 56.8);
+  tl.fromTo("#skillimg", { y: 0 }, { y: -560, duration: 1.9, ease: "power1.inOut" }, 57.0);
+  tl.to("#s27", { opacity: 0, duration: 0.2 }, 58.88);
+
+  // 58.96–63.6 「你的豆包 WorkBuddy DeepSeek Codex 都可以使用」: each lights up, gets its own SOP
+  tl.set("#s28", { opacity: 1 }, 58.96);
+  tl.fromTo("#s28 .kick, #s28 .h2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 59.0);
+  tl.fromTo([".q", ".ql"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: E, stagger: 0.03 }, 59.1);
+  [60.16, 60.64, 61.4, 62.2].forEach((t, i) => {
+    tl.to(`#q${i + 1} svg`, { fill: "#16140F", duration: 0.12 }, t);
+    tl.fromTo(`#ql${i + 1}`, { scale: 1, color: "#16140F" }, { scale: 1.15, color: "#FF5A1F", duration: 0.14, ease: "back.out(2)" }, t);
+    const m = add($("#mini"), `<div class="mdoc"></div>`, { left: "634px", top: "250px" });
+    tl.fromTo(m, { opacity: 0, x: 0, y: 0, scale: 0.6 }, { opacity: 1, x: [210, 500, 790, 1080][i] - 669, y: 330, scale: 1, duration: 0.4, ease: "power3.out" }, 62.88 + i * 0.1);
+  });
+  tl.to("#s28", { opacity: 0, duration: 0.2 }, 63.62);
+
+  // 63.68–66.1 「免费开源到了 GitHub 上」: the real repo page, stamped
+  tl.set("#s29", { opacity: 1 }, 63.68);
+  tl.fromTo("#s29 .kick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 63.7);
+  tl.fromTo("#gh", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: E }, 63.7);
+  tl.fromTo("#ghimg", { scale: 1 }, { scale: 1.12, transformOrigin: "30% 30%", duration: 2.4, ease: "none" }, 63.7);
+  tl.fromTo("#ghst", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, 64.2);
+  tl.to("#s29", { opacity: 0, duration: 0.15 }, 66.0);
+
+  // 66.08–67.2 「群里直接薅」: a hand swipes the SOP away
+  placeHost("big", 66.0, 0.35); fbOn(66.3);
+  tl.set("#s30", { opacity: 1 }, 66.05);
+  tl.fromTo("#sop2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.8)" }, 66.08);
+  tl.fromTo("#s30 .h2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.25, ease: E }, 66.5);
+  tl.fromTo("#grab", { x: 0 }, { x: 640, duration: 0.18, ease: "power3.out" }, 66.82);
+  tl.to(["#grab", "#sop2"], { x: "-=900", duration: 0.25, ease: "power3.in" }, 67.0);
+  tl.to("#s30", { opacity: 0, duration: 0.15 }, 67.2); fbOff(67.2);
+
+  // 67.2–70.16 「好话不多说 那大家看一下这个 skill」: a blank screen counts down 3 2 1
+  placeHost("right", 67.2, 0.45);
+  tl.set("#s31", { opacity: 1 }, 67.3);
+  gsap.set(".cd", { opacity: 0 });
+  tl.fromTo("#s31 .kick, #s31 .h2, #s31 .panel", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E, stagger: 0.05 }, 67.3);
+  [["#cd3", 68.4], ["#cd2", 69.12], ["#cd1", 69.68]].forEach(([s, t], i, a) => {
+    tl.fromTo(s, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" }, t);
+    if (i < 2) tl.set(s, { opacity: 0 }, a[i + 1][1]);
+  });
+
+  // 70.16 「做出来的视频效果」: host leaves, the sample reel opens (冲击音 3/3)
+  tl.to(["#hostwrap", "#hostrec", "#hostfb"], { opacity: 0, duration: 0.06 }, 70.12);
+  tl.set(["#hostwrap", "#hostrec", "#hostfb", "#s31"], { opacity: 0, visibility: "hidden" }, 70.18);
+  const reel = [["#h1", 70.16, "剪纸皮影"], ["#h2", 73.16, "3D 软萌"], ["#h3", 74.26, "复古霓虹"], ["#h4", 75.36, "拼贴剪贴"], ["#h5", 76.36, "等轴 2.5D"],
+    ["#h6", 77.36, "赛博 HUD"], ["#h7", 78.36, "液态流动"], ["#h8", 79.26, "弥散玻璃"], ["#h9", 80.16, "像素风"]];
+  const htags = reel.map(r => tag("十五画境 · " + r[2], 16));
+  reel.forEach(([id, t], i) => {
+    tl.set([id, htags[i]], { opacity: 1 }, t);
+    if (i) tl.set([reel[i - 1][0], htags[i - 1]], { opacity: 0 }, t);
+  });
+  tl.fromTo("#h1", { scale: 1.18 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 70.16);
+  tl.fromTo("#root", { x: 0 }, { x: 10, duration: 0.04, yoyo: true, repeat: 5, ease: "none" }, 70.18);
+  tl.set("#endc", { opacity: 1 }, 81.36);
+  tl.set(htags[8], { opacity: 0 }, 81.36);
+  tl.fromTo("#endc .abs", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 81.4);
+
+  // shutter blur on the things that travel fast (translation only)
+  attachMotionBlurFilter(["#k1", "#k2", "#k3", "#c1", "#c2", "#c3", "#grab", "#sop2", "#ol1", "#ol2", ".mdoc", ".brick", ".conf"], tl, { shutterAngle: 180, samplesPerFrame: 8 });
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>

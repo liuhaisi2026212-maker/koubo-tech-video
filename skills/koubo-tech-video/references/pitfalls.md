@@ -35,4 +35,15 @@
 | 镜头卡改成别的尺寸后排版乱了 | 卡里的坐标按 1920×1080 写死 | 换尺寸要照卡重排坐标，不能只改 Composition 宽高；或者按整屏渲染、用在整屏时刻 |
 | 镜头卡放进片子很突兀 | 它的 demo 是深色或灰白产品风 | 换成片子的材质和配色，换文案，去掉它的品牌件 |
 | `sfx_find.py` 搜索超时 | Openverse 偶尔限流 | 脚本会重试；换个说法或隔一会儿再搜 |
+| 人在 0～7 秒完全不见，过了二十多秒才出来 | 人中途让开后，回来时用了 `fromTo(..., {opacity:0}, {opacity:1})`；`fromTo` 默认在建时间线时就把起始状态写上，第 0 帧人就透明了 | 已经露面的元素，后面再用 `fromTo` 进场，一律加 `immediateRender:false`；每次渲染都抽开头几帧看人在不在 |
+| 视频在成片里冻成一张图 | `<video>` 有 `data-start` 但没有 `id`，渲染器认不出（lint 报 `media_missing_id`） | 每个 `<video>`、`<audio>` 都写唯一的 `id` |
+| 视频墙的格子是一片灰 | 用 JS 运行时生成的 `<video class="clip">`，渲染器不认 | 视频元素写死在 HTML 里；格子多就用一个小脚本生成 HTML（见 `examples/opus55-focus/gen_wall.py`） |
+| 视频格子到一半变灰 | 格子里视频的 `data-duration` 比它在画面里停留的时间短 | 时长写到它离开画面之后 |
+| 正式版里整屏视频或格子变成空白、糊成一片 | 运动模糊（`attachMotionBlurFilter`）开在了整屏视频、或主要在缩放的元素上，位移按缩放倒算后大得离谱 | 运动模糊只开在平移的东西上（卡片、碎砖、手、滚动的大字、纸屑）；整屏视频和缩放的格子不开 |
+| 播放量牌显示的数字不对 | 数字从 0 滚动，镜头切走时还没滚完 | 滚动在镜头离开前结束；正式版抽帧核对每张牌的数 |
+| 人像框动画 lint 报整像素跳动 | 人像框用 left/top/width/height 做动画 | 人像视频保持原尺寸，用 `scale + x/y + clip-path: inset(... round r)` 开窗；圆形和竖框之间也能平滑过渡（见 `examples/opus55-focus/index.html` 的 `hostProps`） |
+| lint 报 `missing_three_script`，其实没用 Three.js | 画面上的代码文字里写了 `THREE.` | 改写那行文字（比如 `scene.add(mesh)`） |
+| 截出来的 GitHub 页面是黑色的 | 无头 Chrome 跟着系统用了暗色主题 | 加 `--blink-settings=preferredColorScheme=1` |
+| 网上片段裁完还露半截字条 | 作品自带的标题条、章节条比水印位置更低 | 每条裁完抽帧看四个角，不干净就多裁一点 |
+| 草稿和正式版的片段对不上秒 | 低清和高清是两次下载，起点落在不同的关键帧上 | 高清窗口前后多留几秒，用 `scripts/hd_align.py` 按画面对齐 |
 
