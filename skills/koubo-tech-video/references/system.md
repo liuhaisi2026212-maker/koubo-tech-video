@@ -84,3 +84,5 @@ window.addEventListener('hf-seek', e => renderAt(e.detail.time));
 - 只用传进来的时间 `t` 算画面，不用 `requestAnimationFrame`，不用没种子的随机数（模板里有 `W(seed)` 可复现随机数）。
 - 每个画布放在自己场景的 section 里，场景结束画布自动隐藏。
 - 画布上要跟着 3D 物体走的 HTML 标签，用 `lab()` 每帧投影到屏幕坐标。
+- 3D 东西要和 HTML 排版对齐时（比如格子图左边铺 3D、右边放 HTML 卡片），让 z=0 平面上 1 个单位等于 1 像素：透视相机 `fov=30`，相机放在 `z = 540 / tan(15°)`，屏幕像素 (px, py) 对应 `x = px − 960`、`y = 540 − py`。这样 3D 图的边可以直接写成像素数，和卡片、字幕线对齐。
+- 成千上万个相同的小东西（人形、格子、点）用 `InstancedMesh`，每个实例的位置和颜色每帧按 `t` 算；会翻转的平面材质一定写 `side: THREE.DoubleSide`。

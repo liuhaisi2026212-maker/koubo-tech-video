@@ -1,14 +1,15 @@
 /*
  * Shutter motion blur (feOffset version) — window.attachMotionBlurFilter(selector, tl, opts).
  *
- * This file is NOT under this repository's MIT licence. It is copied unchanged from the shutter
+ * This file is NOT under this repository's MIT licence. It is copied from the shutter
  * blur script bundled with HyperFrames (https://github.com/heygen-com/hyperframes), as embedded in
  * examples/pnp-v1/template.tpl, and is used under the Apache License, Version 2.0:
  * https://www.apache.org/licenses/LICENSE-2.0 — see THIRD-PARTY-NOTICES.md.
  * Original: heygen-com/hyperframes, registry/components/extended-keyframe/extended-keyframe.html
- * (the shutter-blur script from line 223 on). Copyright the HyperFrames authors. No changes were made.
+ * (the shutter-blur script from line 223 on). Copyright the HyperFrames authors. Only change: the usage
+ * comment below no longer contains a literal script tag, so the file can be inlined into an HTML page.
  *
- * Include it before the composition script:  <script src="assets/motion-blur.js"></script>
+ * Include it before the composition script, in its own script tag pointing at assets/motion-blur.js.
  * Use it only on things that slide; never on full-screen video or on elements that mostly scale.
  */
   // ===== bundled house shutter blur (feOffset filter; translation) → window.attachMotionBlurFilter =====

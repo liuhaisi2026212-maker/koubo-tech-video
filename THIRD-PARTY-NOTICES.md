@@ -20,7 +20,7 @@
 
 `skills/koubo-tech-video/examples/microsoft-v14/template.tpl` 里嵌了 [HyperFrames](https://github.com/heygen-com/hyperframes) 官方组件库的两段脚本：`motion-blur`（运动模糊）和 `extended-keyframe`（缓动曲线），许可为 Apache-2.0，原注释保留在模板里。
 
-`skills/koubo-tech-video/starter/assets/motion-blur.js`（以及 `examples/opus55-focus/index.html` 里内嵌的同一段）是从 `examples/pnp-v1/template.tpl` 里随 HyperFrames 运动模糊一起带进来的快门模糊脚本（feOffset 版，`attachMotionBlurFilter`）原样拷出来的，原文件是 HyperFrames 仓库的 `registry/components/extended-keyframe/extended-keyframe.html`（第 223 行起那段），按 HyperFrames 的 Apache-2.0 许可使用。
+`skills/koubo-tech-video/starter/assets/motion-blur.js`（以及 `examples/opus55-focus/index.html` 里内嵌的同一段）是从 `examples/pnp-v1/template.tpl` 里随 HyperFrames 运动模糊一起带进来的快门模糊脚本（feOffset 版，`attachMotionBlurFilter`）原样拷出来的，原文件是 HyperFrames 仓库的 `registry/components/extended-keyframe/extended-keyframe.html`（第 223 行起那段），按 HyperFrames 的 Apache-2.0 许可使用。`starter/assets/motion-blur.js` 只改了文件头的一行用法注释（去掉了里面字面的 script 标签，否则整段内嵌进网页时会把脚本提前截断），代码没改。
 
 ## 思路参考（只学思路，没有复制代码和画面）
 

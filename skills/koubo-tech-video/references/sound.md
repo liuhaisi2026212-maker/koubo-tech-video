@@ -48,8 +48,8 @@ HyperFrames 里写成一个 `<audio>`，`data-start` 对准快闪开场那一刀
 - 每个音效都能指出它对应画面上的哪个动作；
 - 没有连续三个以上一样的声音；
 - 没人声的段落有音乐，音乐不盖过口播；
-- 整片峰值不爆（`ffmpeg -af volumedetect` 看 max_volume 低于 -1dB）。HyperFrames 渲染时会自己处理响度，在 `<audio>` 上调音量或预先压限都压不住峰值；渲染完再过一遍限幅，画面不重编码：
+- 整片峰值不爆（`ffmpeg -af volumedetect` 看 max_volume 低于 -1dB）。HyperFrames 渲染时会自己处理响度，在 `<audio>` 上调音量或预先压限都压不住峰值；渲染完再过一遍限幅，画面不重编码。`limit=0.85` 重新编成 AAC 以后峰值还会冒到 -1.1dB 左右，用 0.78 才稳定在 -1.7dB；压完再量一次：
 
 ```bash
-ffmpeg -i raw.mp4 -c:v copy -af "alimiter=limit=0.85:level=disabled" -c:a aac -b:a 192k 成片.mp4
+ffmpeg -i raw.mp4 -c:v copy -af "alimiter=limit=0.78:level=disabled" -c:a aac -b:a 192k 成片.mp4
 ```
