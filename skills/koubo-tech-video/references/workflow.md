@@ -146,7 +146,7 @@ lint 有 ✗ 就先修，修完再看。
 
 - 整屏用的网上片段换 1080P（`scripts/hd_align.py`，见 [网上的作品当素材](web-footage.md)）；自己的样片换高清原片，先和低清版逐帧比一下是同一支。
 - 运动模糊：把 `starter/assets/motion-blur.js` 放进 `assets/`，在合成脚本前引入，时间线写完后调用 `attachMotionBlurFilter([...平移的元素], tl, { shutterAngle: 180, samplesPerFrame: 8 })`。只给平移的东西开（见踩坑记录）。
-- **人像也换 60 帧**：`prepare_media.sh` 做出来的 `host.mp4` 是 30 帧，直接出 60 帧正式版，人还是一卡一卡的。原片是 60 帧的，从原片重新转一份（`fps=60`，其他参数照 `prepare_media.sh`），正式版改用它。
+- **人像也换 60 帧**：`prepare_media.sh` 做出来的 `host.mp4` 是 30 帧，直接出 60 帧正式版，人还是一卡一卡的。原片是 60 帧的，正式版前重跑一次 `bash scripts/prepare_media.sh <原片> <项目目录> 5 60`，按 60 帧重新转一份人像。
 - 运动模糊脚本要内嵌进 HTML 时，先确认里面的注释没有 `</script>` 字样（会把内嵌的脚本提前截断）。
 - 根节点写 `data-fps="60"`，用 `hyperframes render -f 60 -q high` 出片，渲染完过一遍限幅（见 [音效和配乐](sound.md) 最后一节）。
 
