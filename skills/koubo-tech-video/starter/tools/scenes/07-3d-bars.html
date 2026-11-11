@@ -9,9 +9,9 @@
     <div id="s7v1" class="barv" style="left:200px;top:540px;"><span id="s7c1">0</span></div>
     <div id="s7v2" class="barv" style="left:560px;top:376px;"><span id="s7c2">0</span></div>
     <div id="s7v3" class="barv" style="left:920px;top:186px;color:var(--coral);"><span id="s7c3">0</span></div>
-    <div id="s7l1" class="barl" style="left:200px;top:845px;">上一财年</div>
-    <div id="s7l2" class="barl" style="left:560px;top:845px;">本财年</div>
-    <div id="s7l3" class="barl" style="left:920px;top:845px;color:#FF8A75;">下一财年 · 预计</div>
+    <div id="s7l1" class="barl" style="left:200px;top:815px;">上一财年</div>
+    <div id="s7l2" class="barl" style="left:560px;top:815px;">本财年</div>
+    <div id="s7l3" class="barl" style="left:920px;top:815px;color:#FF8A75;">下一财年 · 预计</div>
     <div id="s7x" class="abs front" style="left:112px;top:285px;font-weight:900;font-size:52px;color:#fff;white-space:nowrap;line-height:1.4;">一年翻了<span style="color:var(--coral);">一倍</span><br>明年再涨<span style="color:var(--coral);">五成</span></div>
   </section>
 
@@ -57,5 +57,5 @@ function s7At(t){const T=t-@{s7-0.06}, k=clamp(T/12.2); const ang=-0.42+0.28*eio
   const fac=1-conv*(1-0.55/s7.rr[i]); p[i*3]=X[b]+s7.off[i*2]*fac; p[i*3+1]=f*top; p[i*3+2]=s7.off[i*2+1]*fac;}
  s7.geo.attributes.position.needsUpdate=true; s7.mat.opacity=clamp(T/0.8)*0.9;
  s7.r.render(s7.scene,s7.cam);
- for(let i=0;i<3;i++){lab('s7v'+(i+1),X[i],H[i]*g[i]+0.45,0,-160,-115); lab('s7l'+(i+1),X[i],0,1.4,-160,0);} }
+ for(let i=0;i<3;i++){lab('s7v'+(i+1),X[i],H[i]*g[i]+0.45,0,-160,-115); lab('s7l'+(i+1),X[i],0,1.4,-160,-30);} }
 HF.push(t=>{ if(t>=@{s7-0.26}&&t<=@{s8+0.18}) s7At(t); });

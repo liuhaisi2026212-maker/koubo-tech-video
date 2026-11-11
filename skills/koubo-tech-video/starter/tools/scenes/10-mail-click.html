@@ -10,7 +10,7 @@
     <div id="s10ok" class="btn" style="left:820px;top:700px;width:420px;background:var(--blue);color:#fff;">接受 · 拿钱走</div>
     <div id="s10no" class="btn" style="left:1270px;top:700px;width:420px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);color:#fff;">不接受</div>
     <div id="s10rc" class="rcpt" style="left:1180px;top:220px;"><div><span>遣散费</span><span>每满半年 1–2 周工资</span></div><div><span>股票</span><span>多兑现 6–12 个月</span></div><div><span>医保 · 再就业辅导</span><span>有</span></div><div style="color:var(--coral);font-size:40px;font-weight:900;"><span>总结</span><span>也不多</span></div></div>
-    <svg id="cursor" viewBox="0 0 54 54" style="left:1100px;top:900px;"><path d="M6 4 L6 44 L17 34 L25 50 L32 47 L24 31 L40 31 Z" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+    <svg id="cursor" viewBox="0 0 54 54" style="left:1100px;top:860px;"><path d="M6 4 L6 44 L17 34 L25 50 L32 47 L24 31 L40 31 Z" fill="#fff" stroke="#111" stroke-width="3"/></svg>
     <div id="s10bad" class="stamp" style="left:1240px;top:560px;font-size:120px;">不安全</div>
   </section>
 
@@ -27,7 +27,7 @@
   tl.set('#s10rc',{opacity:0},@{s10b+0.34});
   OUT('#s10h1',@{s10b+0.19},0.2);
   tl.fromTo('#s10h2',{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:E},@{s10b+0.34});
-  tl.fromTo('#cursor',{opacity:0,x:0,y:0},{opacity:1,x:360,y:-160,duration:1.0,ease:'power2.inOut'},@{s10b+0.64});
+  tl.fromTo('#cursor',{opacity:0,x:0,y:0},{opacity:1,x:360,y:-120,duration:1.0,ease:'power2.inOut'},@{s10b+0.64});
   tl.to('#cursor',{scale:0.8,duration:0.1,yoyo:true,repeat:1},@{s10c-0.02});
   tl.to('#s10no',{backgroundColor:'rgba(255,74,46,.35)',duration:0.2},@{s10c+0.03});
   tl.to(['#s10mail','#s10ok','#s10no'],{opacity:0.25,filter:'blur(4px)',duration:0.4},@{s10c+1.58});

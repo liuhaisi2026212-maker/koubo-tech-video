@@ -142,11 +142,20 @@ lint 有 ✗ 就先修，修完再看。
 
 拼完先用 `hyperframes snapshot --at 秒,秒,…` 每场抽一帧看，再出全片草稿。**如果每一帧都是第 0 秒的样子（字幕、场景全没动）**，是合成脚本报错、时间线没注册上：把 `<script>` 里的内容抽出来跑 `node --check`，最常见的是两段代码用了同一个变量名。
 
+## 5.7 创作者要你把字幕放好
+
+字幕做进合成里，跟画面一起渲染：`python3 tools/build.py --captions talk.srt`。**不要用 ffmpeg 的 subtitles 滤镜去烧**，很多机器上的 ffmpeg 没带 libass，会直接报错。
+
+- 先清 SRT：删掉转写的乱码碎片、只有一两个字的残句；错别字写进 `build.py` 顶上的 `FIX`。
+- 字幕条贴着底边（`frame.tpl` 里的 `.cap`，离底 58px），一行在 y 约 956～1022，折成两行也在字幕行里（y 880 以下）。
+- 字幕里的数字会自动上强调色。创作者要别的样式（比如白字黑描边、不要底条），改 `.cap` 的样式就行。
+- 渲染完抽几帧，看字幕有没有压到画面上的字。
+
 ## 5.8 正式版前换素材、开运动模糊
 
 - 整屏用的网上片段换 1080P（`scripts/hd_align.py`，见 [网上的作品当素材](web-footage.md)）；自己的样片换高清原片，先和低清版逐帧比一下是同一支。
 - 运动模糊：把 `starter/assets/motion-blur.js` 放进 `assets/`，在合成脚本前引入，时间线写完后调用 `attachMotionBlurFilter([...平移的元素], tl, { shutterAngle: 180, samplesPerFrame: 8 })`。只给平移的东西开（见踩坑记录）。
-- **人像也换 60 帧**：`prepare_media.sh` 做出来的 `host.mp4` 是 30 帧，直接出 60 帧正式版，人还是一卡一卡的。原片是 60 帧的，正式版前重跑一次 `bash scripts/prepare_media.sh <原片> <项目目录> 5 60`，按 60 帧重新转一份人像。
+- **人像也换 60 帧**：`prepare_media.sh` 做出来的 `host.mp4` 是 30 帧，直接出 60 帧正式版，人还是一卡一卡的。原片是 60 帧的，正式版前把脚本跑到一个临时目录：`bash scripts/prepare_media.sh <原片> /tmp/host60 5 60`，只把 `/tmp/host60/assets/host.mp4` 拷回项目覆盖 `assets/host.mp4`。别直接对项目目录重跑，那样会连 `vo.m4a` 和调好的头像一起覆盖。
 - 运动模糊脚本要内嵌进 HTML 时，先确认里面的注释没有 `</script>` 字样（会把内嵌的脚本提前截断）。
 - 根节点写 `data-fps="60"`，用 `hyperframes render -f 60 -q high` 出片，渲染完过一遍限幅（见 [音效和配乐](sound.md) 最后一节）。
 
