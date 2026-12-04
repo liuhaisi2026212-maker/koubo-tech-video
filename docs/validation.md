@@ -1,3 +1,30 @@
+# 0.11.0 双引擎新增纯 Python + FFmpeg 轻量模式、三档无素材自适应与一键双尺寸封面
+
+## 改了什么
+
+- **新增轻量模式引擎（`skills/koubo-tech-video/scripts/lite_mg_engine.py`）**：仅依赖 Python 3（Pillow）+ FFmpeg，不依赖视频生成模型、不依赖外部网站、无需安装 Node.js / Chrome / HyperFrames。支持 7 种内置镜头（`talking_card`、`quote_hero`、`compare_split`、`ui_demo`、`zoom_callout`、`grid_2x2_pip`、`broll_clip`），全程使用原始口播未切割主音轨封装，内置时长过短告警与自动抽帧网格图（`--qa`）。
+- **新增三档无素材自适应规范（`skills/koubo-tech-video/references/lite-mode.md`）**：明确「0 素材纯口播 / 口播 + 静态截图 / 口播 + 外部素材或模型」三档自动降级路径，让没有视频模型和素材库的用户也能用一条手机口播独立出片。
+- **新增软件实操演示、封面与防限流质检规范（`skills/koubo-tech-video/references/software-demo-and-compliance.md`）**：沉淀真实商单审片与发布踩坑经验——静态图合成光标/打字/高亮/前后对比、2×2 全屏 + 圆形人物画中画、清理软件顶栏促销/现金大奖/明文网址 OCR 触发词、人声停顿与动态画面配合规矩。
+- **新增一键封面脚本（`skills/koubo-tech-video/scripts/make_cover.py`）**：从口播抽帧自动生成 `3:4`（1200×1600）与 `4:3`（1600×1200）双尺寸封面；macOS 自动调用系统 Vision 抠人像并加轮廓光，其他系统平滑回退为暗角融合，所有字框自动测量宽度防溢出。
+- **同步更新 `SKILL.md`、`README.md`、`.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json` 至 `0.11.0`**。
+
+## 怎么测的
+
+- 用真实 1080p 口播视频在临时目录实测 `lite_mg_engine.py`（12 秒 4 场含 `talking_card`/`quote_hero`/`ui_demo`/`compare_split` + 烧录 SRT + 自动生成 `qa_sheet.png`）与 `make_cover.py`（macOS Vision 抠像 `cutout=True`，产出 `3:4` 与 `4:3` 封面图）。
+- 按独立审核员意见补跑 5 项边界回归实测，全部通过：
+  1. 含双引号 `"` 文件名 + 超长中文文案 + 3 个标签跑 `make_cover.py`（无注入风险、自动缩放不溢出）；
+  2. 不存在的 `--ui-shot` 路径跑 `make_cover.py`（返回非 0 并明确报错）；
+  3. 无音轨视频 + 非零起点（`2.0s–16.0s`）+ 全部 7 种镜头类型（含 `zoom_callout` 等比放大、`grid_2x2_pip` 300px 圆形头像且底边 `<= y=870`、`broll_clip`）+ `--srt` + `--qa`（零崩溃，成功生成 `qa_all7.png`）；
+  4. 相邻场景存在时间间隙的分镜（返回非 0 并报 gap 错误，防止静默音画错位）；
+  5. `python3 scripts/check_package.py` 通过（`version 0.11.0`）。
+
+## 没测到的
+
+- Windows、Linux 下的字体回退与无 Vision 抠像回退路径尚未在真机实测。
+- 不承诺播放量、涨粉或收入。
+
+---
+
 # 0.10.0 暗色科技空间按题材推荐、底部整行留给字幕、铺全片和改错的做法
 
 ## 改了什么

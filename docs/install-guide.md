@@ -2,6 +2,11 @@
 
 ## 先装这几样（做视频需要）
 
+### 轻量模式（推荐新手 / 只想快速出片和做封面）
+- Python 3 + Pillow：`pip3 install pillow`
+- FFmpeg（含 ffprobe）
+
+### 完整模式（3D 开场 / 60 帧高定大片）
 - Node.js 22 或更高
 - Python 3
 - FFmpeg（含 ffprobe）

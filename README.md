@@ -2,7 +2,7 @@
 
 **手机拍了一条口播，想要 AI 科技博主那种画面的，把它丢给你的 AI。**
 
-当前版本 **0.10.0** · [更新记录](docs/validation.md) · [所有发布](https://github.com/liuhaisi2026212-maker/koubo-tech-video/releases)
+当前版本 **0.11.0** · [更新记录](docs/validation.md) · [所有发布](https://github.com/liuhaisi2026212-maker/koubo-tech-video/releases)
 
 你给它一条口播视频和字幕，它会查清楚你讲的事实，逐句想好每句话该配什么画面，再用代码一段段做出来：情绪重的句子你全屏出镜，讲数据、讲证据时你缩到角落；画面一段换一种手法，有 3D 视频墙、Logo 星团、像素风、拼贴、超大字、新闻和财报原文截图，换段时一个画面变成下一个。讲难懂的概念时，它会找一个日常比喻（比如一把密码锁）把整条片子串起来，再配圆圈图、曲线、3D 多米诺、粒子星系这类讲道理的画面。画面底色不定死：它按题材先推荐（讲 AI 趋势、数据的用暗色科技空间，工具实测、作品展示用浅色，讲概念用纸质拼贴），出两三张风格图让你挑，挑中了先做开头 10 秒小样，再铺满全片。底部一整行始终空着留给字幕，你要它放字幕，它就用你的 SRT 做进成片。需要时从 video-shotcraft 的 124 张镜头卡里挑镜头（用 Remotion 单独渲染再拼进来），按画面动作配有逻辑的拟音音效，说法要佐证就截原始页面。先出低清草稿给你看方向，定了再渲染成 1080P、60 帧的横屏 MP4。
 
@@ -16,7 +16,19 @@ npx -y skills add liuhaisi2026212-maker/koubo-tech-video -g --all
 
 装好后跟你的 AI 说：“这是我的口播视频和字幕，按口播科技片做成横屏成片。”支持 Claude Code、Codex 等能跑命令的智能体。
 
-电脑上需要 Node.js、Python 3、FFmpeg、Chrome 和 HyperFrames。其它装法和常见问题见[安装说明](docs/install-guide.md)。
+电脑上需要 Node.js、Python 3、FFmpeg、Chrome 和 HyperFrames（**如果不想装这么多，或者没有视频生成模型和外部素材，可以直接走新增的「轻量模式」，只要 Python 3 + Pillow + FFmpeg 就能出片，见 [轻量模式说明](skills/koubo-tech-video/references/lite-mode.md)**）。其它装法和常见问题见[安装说明](docs/install-guide.md)。
+
+## 没视频模型、没素材怎么用？（双引擎 + 三档自适应）
+
+这套技能**不依赖任何视频生成模型、不依赖收费网站**，纯靠你的 AI 写代码渲染：
+
+- **双引擎各取所长**：
+  - **完整模式（HyperFrames + Three.js + Remotion）**：画面上限最高，适合做 3D 开场、粒子星团、复杂转场和 60 帧高定大片。
+  - **轻量模式（纯 Python + Pillow + FFmpeg）**：零前端环境依赖，装好 Python 和 FFmpeg 就能跑；特别适合**软件/AI 工具测评、商单演示、快速日更**，自带一键出 `3:4` + `4:3` 封面与平台防限流脱敏质检（抹除截图里的打折/会员/现金大奖/明文网址）。
+- **三档无素材自适应**：
+  1. **只有 1 条手机口播（0 素材）**：全片纯代码出悬浮信息卡、全屏金句、左右对比卡、圆形画中画和自动字幕；
+  2. **口播 + 几张软件/PPT 静态截图**：用代码把静态图做成带镜头推拉、光标点击、逐字打字、红框放大的丝滑操作大片；
+  3. **口播 + 外部素材/模型结果**：自动拼进全屏 2×2 分屏（+ 右下角圆形头像）或全屏展示，不压字幕行。
 
 ## 做一次给你看（测试实录）
 
@@ -79,13 +91,15 @@ skills/koubo-tech-video/
 │   ├── taste.md             审美底线：默认审美，三条片子各版被打回来的原因
 │   ├── planning.md          方案怎么想：每条要问自己的问题和案例
 │   ├── web-footage.md       网上的作品当素材：脱敏、播放量牌、换高清
-│   ├── workflow.md          完整做法：从拿到口播到交片
+│   ├── workflow.md          完整做法：从拿到口播到交片（HyperFrames + Remotion）
 │   ├── basic-mode.md        基本做法：一般模型照着改就能出片
+│   ├── lite-mode.md         轻量模式：纯 Python + Pillow + FFmpeg，0 模型 0 素材三档自适应
+│   ├── software-demo-and-compliance.md  软件静态图演示、双尺寸封面与平台防限流质检
 │   ├── system.md            画面系统：图层、人物位置、圆形头像、Three.js 层
 │   ├── scene-recipes.md     16 种场景配方
 │   └── pitfalls.md          踩坑记录
 ├── starter/                 起步工程：tools/frame.tpl（公共部分）+ tools/scenes/（16 场）+ cues.txt（词表）
-├── scripts/                 建工程、处理口播、检查渲染、截新闻页、找音效、合成配乐、挑最炫的几秒、换高清对齐
+├── scripts/                 建工程、处理口播、检查渲染、截新闻页、找音效、合成配乐、挑最炫的几秒、换高清对齐、lite_mg_engine.py（轻量模式引擎）、make_cover.py（3:4 与 4:3 封面）
 └── examples/                microsoft-buyout（16 场）、ai-tools（12 场）、microsoft-v14（逐句设计和 3D 大场面）、pnp-v1（讲概念）、pnp-collage（全片拼贴）、opus55-focus（默认审美对焦台）六个示例
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: koubo-tech-video
-description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博主风格的横屏成片：逐句设计画面，人按情绪在右框、中间大框或角落圆形头像之间进出，每段换手法（视频墙、代码卡翻转、3D、剪影小人、像素、拼贴、贴纸字、超大字、真实截图，以及十五画境的各种风格）；默认是浅色“对焦台”的观感（暖白网格底、一个强调色、东西从迷糊到对焦），讲 AI 趋势、数据这类要科技感的片子用暗色科技空间，也可选纸质拼贴；方案每条现想：开头大场面、贯穿全片的比喻、素材从哪来、品牌用真标志还是剪影、结尾放什么。要展示网上别人的作品时，会找素材、脱敏、做真实播放量牌、正式版换高清；口播结束后的样片快闪会配原创音乐。用户发来口播视频（可带 SRT 或逐字稿），说“做成科技感视频”“配画面”“包装一下”“按口播科技片做”时使用。用 HyperFrames（HTML + GSAP + Three.js）总装、Remotion 做单个镜头，渲染 MP4；底部整行留给字幕，默认不烧录，创作者要就用他的 SRT 烧。
+description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博主风格的横屏成片：逐句设计画面，人按情绪在右框、中间大框或角落圆形头像之间进出，每段换手法（视频墙、代码卡翻转、3D、剪影小人、像素、拼贴、贴纸字、超大字、真实截图，以及十五画境的各种风格）；支持双引擎——完整模式用 HyperFrames（HTML + GSAP + Three.js）+ Remotion 渲染 60 帧高定大片，轻量模式纯靠 Python + Pillow + FFmpeg 本地跑通（不依赖视频生成模型、不依赖外部素材、无需安装 Node/Chrome），支持静态截图变丝滑软件操作演示并自带一键 3:4 与 4:3 封面脚本。底部整行（y=880 以下）留给字幕，默认不烧录，创作者要就用他的 SRT 烧。用户发来口播视频（可带 SRT 或逐字稿），说“做成科技感视频”“配画面”“包装一下”“按口播科技片做”时使用。
 ---
 
 # 口播科技片
@@ -21,10 +21,11 @@ description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博
 
 ## 先判断你走哪条路
 
-- **完整做法**（强模型、能长时间跑命令）：照 [工作流程](references/workflow.md) 全程走。可以写新的场景配方、新的效果。
-- **基本做法**（一般模型、上下文短、或者第一次用）：照 [基本做法](references/basic-mode.md) 走。只在示例工程上换文字、数据、素材和时间点，不改结构。起步工程目前是暗色光影底，不是默认的对焦台，开工前先跟创作者说清楚。
+- **完整做法**（强模型、能长时间跑命令、追求 3D/高定效果）：照 [工作流程](references/workflow.md) 全程走，用 HyperFrames + Three.js + Remotion。可以写新的场景配方、新的效果。
+- **基本做法**（一般模型、上下文短、或者第一次用 HyperFrames）：照 [基本做法](references/basic-mode.md) 走。只在示例工程上换文字、数据、素材和时间点，不改结构。起步工程目前是暗色光影底，不是默认的对焦台，开工前先跟创作者说清楚。
+- **轻量模式**（**没有视频生成模型、没有外部视频素材、或者不想装 Node.js / Chrome / HyperFrames**）：照 [轻量模式](references/lite-mode.md) 走，只要 **Python 3（Pillow）+ FFmpeg** 就能跑。支持三档无素材自适应（0 素材纯口播 / 静态截图变丝滑软件操作演示 / 外部素材混剪），并自带一键 `3:4` + `4:3` 封面生成脚本。
 
-两条路的底线一样。
+三条路的审美底线与平台合规要求一样（例外：轻量模式固定输出 1080p 30fps、默认深色科技网格底、不开启运动模糊，见 [轻量模式](references/lite-mode.md)）；涉及软件演示、商单与发布防限流时，开工前必读 [软件实操演示、封面与平台防限流质检](references/software-demo-and-compliance.md)。
 
 ## 底线（违反任何一条都会被打回来）
 
@@ -76,6 +77,8 @@ description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博
 - [网上的作品当素材](references/web-footage.md)：找素材、脱敏、播放量牌、挑最炫的几秒、正式版换高清
 - [工作流程](references/workflow.md)：从拿到口播到交片的完整步骤
 - [基本做法](references/basic-mode.md)：一般模型照着改就能出片的清单
+- [轻量模式](references/lite-mode.md)：纯 Python + FFmpeg，0 视频模型、0 外部素材也能出片，含三档自适应与 JSON 剧本格式
+- [软件实操演示、封面与平台防限流质检](references/software-demo-and-compliance.md)：静态图变丝滑演示、高对比前后对比、清除促销/网址 OCR 触发词、封面排版规矩
 - [画面系统](references/system.md)：图层、人物框的几种位置、圆形头像、章节条、转场、Three.js 层怎么接
 - [场景配方](references/scene-recipes.md)：现成场景，每种管什么口播、在哪个示例里、要改哪里
 - [两个工具一起用](references/tools.md)：HyperFrames 总装 + Remotion 单个镜头
@@ -90,4 +93,4 @@ description: 把一条真人口播（手机竖拍也行）包装成 AI 科技博
 
 卡点：`tools/cues.py` 把口播里的词变成时间点，模板里写 `@{名字}`，动效跟着词走（见 [工作流程](references/workflow.md) 的“词锚定”）。
 
-脚本：`scripts/setup.sh`（建工程、下载字体和运行库）、`scripts/setup_remotion.sh`（加 Remotion 副工程和镜头卡）、`scripts/sfx_find.py`（找音效）、`scripts/make_bgm.py`（合成原创配乐）、`scripts/motion_pick.py`（挑片段最炫的几秒）、`scripts/hd_align.py`（草稿片段换高清并对齐、脱敏）、`scripts/prepare_media.sh`（处理口播视频）、`scripts/qc.sh`（检查、截帧、渲染、质检）、`scripts/shot.mjs`（截新闻页）。运动模糊：`starter/assets/motion-blur.js`。
+脚本：`scripts/setup.sh`（建工程、下载字体和运行库）、`scripts/setup_remotion.sh`（加 Remotion 副工程和镜头卡）、`scripts/lite_mg_engine.py`（纯 Python + FFmpeg 轻量模式渲染与抽帧质检）、`scripts/make_cover.py`（一键生成 `3:4` + `4:3` 封面）、`scripts/sfx_find.py`（找音效）、`scripts/make_bgm.py`（合成原创配乐）、`scripts/motion_pick.py`（挑片段最炫的几秒）、`scripts/hd_align.py`（草稿片段换高清并对齐、脱敏）、`scripts/prepare_media.sh`（处理口播视频）、`scripts/qc.sh`（检查、截帧、渲染、质检）、`scripts/shot.mjs`（截新闻页）。运动模糊：`starter/assets/motion-blur.js`。
