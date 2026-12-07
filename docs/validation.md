@@ -1,3 +1,34 @@
+# 0.12.0 真动效 MG 规范、画中框实景证据、局部热替换与一键审核排雷
+
+## 改了什么
+
+- **新增局部热替换引擎（`skills/koubo-tech-video/scripts/patch_segment.py`）**：只重渲指定 `[start, end]` 区间（自动探测母片帧率并拦截不匹配 `--fps`，按关键帧包序号精确切分并用统一 `video_track_timescale` 的 MP4 concat 无损流拷贝拼接，兼容 B 帧 GOP、30fps/60fps 恒定帧率与无音轨母片；原地更新仅保留首次 `.bak` 原始母片备份，不覆盖原始文件）。
+- **新增审核排雷助手（`skills/koubo-tech-video/scripts/censor_helper.py`）**：提供 `beep`（按输出格式自动匹配编码器，支持 `.m4a/.mp3/.wav/.flac/.ogg/.opus`，校验区间不超出音频总长并捕获非数字输入）、`mosaic`（归一化打码并自动保留 RGBA PNG 透明通道）、`strip-captions`（默认保留 `_orig` 备份，处理 `.js/.json` 时仅替换字符串字面量内部，不破坏变量名和语法）。
+- **新增实战指南（`skills/koubo-tech-video/references/kinetic-mg-and-patch.md`）**：明确“全程右下角圆形头像（严格 `>= 300px`）”与“30fps 快出”的适用边界，沉淀真动效 MG、画中框实景证据、360px 预裁提速、隐藏 DOM 预加载零 Lint 警告做法以及局部热替换/审核排雷工作流。
+- **同步更新 `SKILL.md`、`README.md`、`THIRD-PARTY-NOTICES.md`、`scripts/check_package.py`、`.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json` 至 `0.12.0`**。
+
+## 怎么测的
+
+- 在真实 5 分 44 秒（10325 帧、1080p 30fps）HyperFrames 成片工程上实测：
+  1. `patch_segment.py` 仅改画面热替换与 `--replace-audio` 同步热替换（含 3 处哔声 + 字幕脱敏 + 两张官网打码截图），抽帧确认画面打码与字幕清理到位；
+- 针对独立审核员指出的全部边界场景补跑全量回归实测，全部通过：
+  1. 带 B 帧的 30fps（300 帧）与 60fps（600 帧）标准 H.264 母片热替换：合流后精确保持 `300` 帧（CFR `30/1`）与 `600` 帧（CFR `60/1`），零掉帧；
+  2. 无音轨 10s 母片 + 有音轨局部段未传 `--replace-audio`：保持完整 10s（300 帧）无截断；
+  3. 60fps 母片错误传入 `--fps 30`：直接返回非 0 并报错拦截；
+  4. 连续两次原地热替换：首次生成的 `.bak` 原始母片哈希不变、未被第二次覆盖；
+  5. `censor_helper.py beep` 对 `.m4a` / `.mp3` / `.wav` 分别实测，`ffprobe` 均校验为合法对应编码（`aac` / `mp3` / `pcm_s16le`）无报错；超长区间与非数字区间均友好报错返回非 0；
+  6. `censor_helper.py mosaic` 对透明背景 RGBA PNG 打码：输出仍为 RGBA 且透明区保持 `alpha=0`；
+  7. `censor_helper.py strip-captions` 对含 `const downloadUrl = "去下载";` 的 JS 文件替换 `download`：仅改字符串字面量，变量名完好、`node --check` 通过且生成 `_orig` 备份；
+  8. `python3 scripts/check_package.py` 通过（`version 0.12.0`）。
+
+## 没测到的
+
+- Windows、Linux 下的 Chrome 自动路径探测与局部热替换尚未在真机实测。
+- 不同编码参数母片与新渲染段混拼时，要求 `--fps` 与 `--quality` 与母片一致。
+- 不承诺播放量、涨粉或收入。
+
+---
+
 # 0.11.0 双引擎新增纯 Python + FFmpeg 轻量模式、三档无素材自适应与一键双尺寸封面
 
 ## 改了什么
